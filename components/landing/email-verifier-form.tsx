@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const EMAIL_RE =
@@ -18,62 +18,156 @@ function isValidEmail(value: string) {
   return EMAIL_RE.test(trimmed);
 }
 
+function detectUnsupportedBrowser() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent.toLowerCase();
+  const isSafari =
+    ua.includes("safari") &&
+    !ua.includes("chrome") &&
+    !ua.includes("chromium") &&
+    !ua.includes("android") &&
+    !ua.includes("firefox");
+  return isSafari || ua.includes("crios");
+}
+
 export function EmailVerifierForm() {
+  const uid = useId().replace(/:/g, "_");
+  const filterId = `gooey-email-${uid}`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState("");
   const [state, setState] = useState<VerifyState>({ status: "idle" });
+  const unsupported = useMemo(() => detectUnsupportedBrowser(), []);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [inputWidth, setInputWidth] = useState(176);
+
+  useEffect(() => {
+    if (step === 2) inputRef.current?.focus();
+  }, [step]);
+
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) return;
+
+    const measure = () => {
+      const available = shell.clientWidth;
+      if (step === 1) {
+        setInputWidth(Math.min(176, available));
+        return;
+      }
+      const verifyWidth = 104;
+      const gap = 12;
+      setInputWidth(Math.max(140, Math.min(420, available - verifyWidth - gap)));
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(shell);
+    return () => observer.disconnect();
+  }, [step]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (step === 1) {
+      setStep(2);
+      return;
+    }
     const trimmed = email.trim();
     if (!trimmed) return;
-
     setState({ status: "checking" });
     await new Promise((r) => setTimeout(r, 650));
-
-    setState({
-      status: "result",
-      valid: isValidEmail(trimmed),
-      email: trimmed,
-    });
+    setState({ status: "result", valid: isValidEmail(trimmed), email: trimmed });
   }
 
+  const checking = state.status === "checking";
+
   return (
-    <div className="w-full max-w-md justify-self-end lg:max-w-lg">
+    <div ref={shellRef} className="flex w-full min-w-0 max-w-xl flex-col items-center">
+      <style>{`
+        @keyframes gooeyEmailSpin { to { transform: rotate(180deg); } }
+        .gooey-email-spin { animation: gooeyEmailSpin 0.5s linear infinite; transform-origin: center; }
+      `}</style>
+      <svg aria-hidden="true" className="absolute h-0 w-0 overflow-hidden">
+        <defs>
+          <filter id={filterId}>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+            <feColorMatrix
+              in="blur"
+              type="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -15"
+              result="goo"
+            />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+
       <form
         onSubmit={onSubmit}
-        className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        className="relative flex w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-3"
+        style={{ filter: unsupported || step === 2 ? undefined : `url(#${filterId})` }}
       >
-        <label className="sr-only" htmlFor="email-verifier-input">
-          Email address
-        </label>
-        <input
-          id="email-verifier-input"
-          name="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="you@company.com"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (state.status === "result") setState({ status: "idle" });
-          }}
-          className="h-11 w-full min-w-0 flex-1 rounded-full border border-white/15 bg-white/[0.06] px-4 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] outline-none placeholder:text-white/40 focus:border-white/30 focus:bg-white/[0.08] focus:ring-2 focus:ring-white/15 sm:flex-[1_1_12rem]"
-        />
-        <Button
-          type="submit"
-          size="lg"
-          disabled={state.status === "checking" || !email.trim()}
-          className="h-11 shrink-0 rounded-full bg-white px-7 text-sm font-semibold text-neutral-900 shadow-[0_8px_28px_rgba(0,0,0,0.35)] hover:bg-white/95 disabled:opacity-60"
+        <motion.div
+          initial={false}
+          animate={{ width: inputWidth }}
+          transition={{ duration: 0.75, type: "spring", bounce: 0.15 }}
+          className="max-w-full overflow-hidden rounded-full bg-white text-neutral-900"
+          style={{ padding: unsupported ? "6px 16px" : "8px 28px" }}
         >
-          {state.status === "checking" ? "Checking…" : "Check"}
-        </Button>
+          {step === 1 ? (
+            <button
+              type="submit"
+              className="block w-full text-center text-base font-medium tracking-tight text-neutral-900/70"
+            >
+              Check
+            </button>
+          ) : (
+            <input
+              ref={inputRef}
+              id="email-verifier-input"
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              placeholder="email@example.com"
+              aria-label="Email address"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (state.status === "result") setState({ status: "idle" });
+              }}
+              className="w-full bg-transparent text-base text-neutral-900 outline-none placeholder:text-neutral-900/40"
+            />
+          )}
+        </motion.div>
+
+        <AnimatePresence>
+          {step === 2 ? (
+            <motion.button
+              key="check-bubble"
+              type="submit"
+              disabled={checking || !email.trim()}
+              initial={{ x: -24, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: -24, opacity: 0 }}
+              transition={{ delay: 0.1, duration: 0.85, type: "spring", bounce: 0.15 }}
+              aria-label="Verify email"
+              className="flex h-10 shrink-0 items-center justify-center rounded-full bg-white px-6 text-neutral-900 disabled:opacity-60"
+            >
+              {checking ? (
+                <span className="gooey-email-spin block size-4 rounded-full border-2 border-neutral-900/30 border-t-neutral-900" />
+              ) : (
+                <span className="text-base font-semibold">Verify</span>
+              )}
+            </motion.button>
+          ) : null}
+        </AnimatePresence>
       </form>
 
       {state.status === "result" ? (
         <p
           className={cn(
-            "mt-3 text-sm font-medium sm:text-right",
+            "mt-4 text-center text-sm font-medium",
             state.valid ? "text-emerald-300" : "text-red-300"
           )}
           role="status"

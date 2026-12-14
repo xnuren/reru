@@ -24,11 +24,16 @@ const reviews = [
 
 export function Reviews() {
   return (
-    <section id="reviews" className="border-t border-border bg-background py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-10 text-center">
-          <h2 className="text-2xl font-semibold tracking-tight">Customers</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+    <section id="reviews" className="scroll-mt-20 border-t border-white/10 bg-[#05070D] py-16 sm:py-20">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-10">
+        <div className="mb-10">
+          <p className="font-[family-name:var(--font-overused-grotesk)] text-xs font-medium tracking-[0.22em] text-[#0052ff] uppercase">
+            Customers
+          </p>
+          <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            Teams that stopped guessing.
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/60">
             Teams sending transactional and marketing mail at modest volume.
           </p>
         </div>
@@ -42,7 +47,7 @@ export function Reviews() {
               <p className="text-sm font-medium">{review.name}</p>
               <p className="text-xs text-muted-foreground">{review.role}</p>
               {index === 1 ? (
-                <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                <p className="mt-3 font-[family-name:var(--font-overused-grotesk)] text-[10px] font-medium tracking-[0.18em] text-[#0052ff] uppercase">
                   Verified sender
                 </p>
               ) : null}

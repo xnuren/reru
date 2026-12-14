@@ -7,11 +7,11 @@ const DESCRIPTION =
 export function AutomateWarmupBentoCell({ className = "" }: { className?: string }) {
   return (
     <article
-      className={`automate-warmup-bento relative flex min-h-[26rem] min-w-0 flex-col border-b border-white/10 bg-black p-0 sm:min-h-[28rem] md:min-h-[32rem] md:border-r md:border-b-0 lg:min-h-[34rem] ${className}`}
+      className={`automate-warmup-bento relative flex min-h-[24rem] min-w-0 flex-col bg-black p-0 sm:min-h-[26rem] md:h-full md:min-h-[28rem] ${className}`}
     >
       <div className="holo-product-grain-cell flex min-h-0 min-w-0 flex-1 flex-col p-0">
         <div className="min-w-0 px-4 pt-5 sm:px-5 sm:pt-6 md:px-5 md:pt-7">
-          <p className="holo-product-gradient-text max-w-full text-left">
+          <p className="automate-warmup-title holo-product-gradient-text max-w-full text-left font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight sm:text-4xl sm:leading-[1.08]">
             <span className="holo-product-gradient-text-fill">{TITLE}</span>
             <span className="holo-product-gradient-text-grain" aria-hidden>
               {TITLE}
@@ -21,8 +21,8 @@ export function AutomateWarmupBentoCell({ className = "" }: { className?: string
             {DESCRIPTION}
           </p>
         </div>
-        <div className="mt-auto w-full min-w-0 flex-1 pt-4 pb-2">
-          <WarmupVolumeScrollChart className="h-[min(340px,42vh)] min-h-[240px] w-full sm:min-h-[280px] md:min-h-[300px]" />
+        <div className="mt-auto w-full min-w-0 flex-1 px-0 pt-3 pb-0">
+          <WarmupVolumeScrollChart className="h-[min(260px,32vh)] min-h-[200px] w-full sm:min-h-[220px] md:min-h-[240px]" />
         </div>
       </div>
     </article>

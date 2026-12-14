@@ -1,0 +1,44 @@
+# dependencies (any level, incl. carbon-side-project/)
+node_modules/
+
+# next.js build output
+.next/
+out/
+
+# other build output
+dist/
+build/
+coverage/
+
+# environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# typescript / next generated
+*.tsbuildinfo
+next-env.d.ts
+
+# cursor / agents tooling
+.cursor/
+.agents/
+
+# vercel / misc caches
+.vercel/
+.cache/
+.eslintcache
+*.local
+
+# os / editor junk
+.DS_Store
+.idea/
+*.swp
+*.swo
+*~

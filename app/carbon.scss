@@ -1,0 +1,138 @@
+@use "@carbon/styles/scss/config" with (
+  $use-akamai-cdn: true
+);
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react";
+
+.carbon-landing-section {
+  padding-block: $spacing-10;
+  background-color: var(--cds-background);
+  color: var(--cds-text-primary);
+  border-block-start: 1px solid var(--cds-border-subtle-01);
+}
+
+.carbon-section-grid {
+  row-gap: $spacing-07;
+}
+
+.carbon-tile-grid {
+  row-gap: $spacing-05;
+  margin-block-start: $spacing-07;
+}
+
+.carbon-landing-section h2 {
+  @include type-style("heading-05");
+  color: var(--cds-text-primary);
+}
+
+.carbon-landing-section h3 {
+  @include type-style("heading-03");
+  color: var(--cds-text-primary);
+}
+
+.carbon-landing-kicker {
+  @include type-style("label-01");
+  color: var(--cds-text-secondary);
+}
+
+.carbon-landing-copy {
+  @include type-style("body-01");
+  color: var(--cds-text-secondary);
+}
+
+.carbon-landing-lede {
+  @include type-style("body-02");
+  color: var(--cds-text-secondary);
+  max-inline-size: 36rem;
+}
+
+.carbon-tile-fill {
+  block-size: 100%;
+}
+
+.carbon-plan-tile {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+  block-size: 100%;
+}
+
+.carbon-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-03;
+}
+
+.carbon-plan-amount {
+  @include type-style("heading-04");
+  color: var(--cds-text-primary);
+}
+
+.carbon-quote {
+  @include type-style("body-01");
+  color: var(--cds-text-primary);
+}
+
+.carbon-quote-meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  @include type-style("body-01");
+  color: var(--cds-text-secondary);
+}
+
+.carbon-quote-meta img {
+  inline-size: $spacing-07;
+  block-size: $spacing-07;
+  object-fit: cover;
+}
+
+.carbon-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-03;
+}
+
+.carbon-footer-title {
+  @include type-style("heading-01");
+  color: var(--cds-text-primary);
+  margin-block-end: $spacing-04;
+}
+
+.carbon-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-05;
+  margin-block-start: $spacing-09;
+  padding-block-end: $spacing-07;
+}
+
+.carbon-footer-status {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+}
+
+.carbon-newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.carbon-api-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.carbon-wordmark {
+  @include type-style("heading-06");
+  color: var(--cds-text-primary);
+  margin-block-end: $spacing-07;
+}

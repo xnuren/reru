@@ -1,13 +1,41 @@
 import type { Metadata } from "next";
-import { Mona_Sans } from "next/font/google";
+import localFont from "next/font/local";
+import { JetBrains_Mono, Manrope, Mona_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { LoadingScreen } from "@/components/landing/loading-screen";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 const monaSans = Mona_Sans({
   subsets: ["latin"],
   variable: "--font-mona-sans",
-  weight: "variable",
-  axes: ["wdth"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const overusedGrotesk = localFont({
+  src: "../public/fonts/OverusedGrotesk-VF.ttf",
+  variable: "--font-overused-grotesk",
+  display: "swap",
+  weight: "200 900",
+});
+
+const heming = localFont({
+  src: "../public/fonts/Heming Variable.ttf",
+  variable: "--font-heming",
   display: "swap",
 });
 
@@ -23,8 +51,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("dark", monaSans.variable)}>
+    <html
+      lang="en"
+      className={cn("dark", monaSans.variable, manrope.variable, jetbrainsMono.variable, overusedGrotesk.variable, heming.variable)}
+    >
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
+        <LoadingScreen />
         {children}
       </body>
     </html>

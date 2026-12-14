@@ -9,10 +9,10 @@ export function BuyWarmupBentoCell({ className = "" }: { className?: string }) {
   return (
     <article
       ref={articleRef}
-      className={`buy-warmup-bento bounce-bento-cell relative min-h-[14rem] w-full self-stretch overflow-hidden border-b-0 bg-black p-0 md:min-h-[18rem] ${className}`}
+      className={`buy-warmup-bento relative z-0 min-h-[14rem] w-full self-stretch overflow-hidden border-b-0 bg-black p-0 md:min-h-[18rem] ${className}`}
     >
       <BuyWarmupHolospot
-        className="absolute inset-0 min-h-[14rem]"
+        className="absolute inset-0 z-[1] min-h-[14rem]"
         scrollTargetRef={articleRef}
       />
     </article>

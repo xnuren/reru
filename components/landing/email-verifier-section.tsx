@@ -1,43 +1,59 @@
-import { AutomateWarmupBentoCell } from "@/components/landing/automate-warmup-bento-cell";
-import { BuyWarmupBentoCell } from "@/components/landing/buy-warmup-bento-cell";
-import { ProductHoloText } from "@/components/landing/product-holo-text";
-import { EmailVerifierForm } from "@/components/landing/email-verifier-form";
-import { BounceDecreaseBentoCell } from "@/components/landing/bounce-decrease-bento-cell";
+import { Suspense } from "react";
+import { Geist } from "next/font/google";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { SolutionsBento } from "@/components/landing/solutions-bento";
+import { PlatformFeatures } from "@/components/landing/platform-features";
+const geist = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
 
-function ProductHoloCell({ className = "" }: { className?: string }) {
-  return (
-    <article
-      className={`holo-product-grain-cell flex min-h-[17rem] min-w-0 flex-col justify-end self-stretch overflow-hidden border-b border-white/10 bg-transparent px-0 pt-5 pb-3 sm:min-h-[19rem] sm:pb-4 sm:pt-6 md:h-full md:min-h-0 md:border-r md:pb-4 md:pr-5 md:pt-7 ${className}`}
-    >
-      <ProductHoloText />
-    </article>
-  );
-}
+const VERIFY_STATS = [
+  { value: 24, decimals: 0, suffix: "K", label: "Placement Tests" },
+  { value: 4.8, decimals: 1, suffix: "M", label: "Emails Validated" },
+  { value: 2.5, decimals: 1, suffix: "K", label: "Domains Under Warmup" },
+] as const;
 
 export function EmailVerifierSection() {
   return (
-    <section id="verify" className="w-full bg-black pb-10 sm:pb-12">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16 md:px-10 md:py-20 lg:py-24">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,1fr)] lg:items-center lg:gap-10">
-          <header className="max-w-xl">
-            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-[2rem] md:leading-tight">
-              Check if the Email is valid?
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-white/75 sm:text-lg">
-              Try the Email verifier for free without signing in.
-            </p>
-          </header>
-          <EmailVerifierForm />
+    <section id="verify" className="w-full bg-[#05070D] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24">
+      <div className={`mx-auto w-full max-w-[1860px] px-5 sm:px-8 md:px-10 ${geist.className}`}>
+        <div data-reveal className="border-y border-white/15">
+          <dl className="grid grid-cols-1 sm:grid-cols-3">
+            {VERIFY_STATS.map((stat, index) => (
+              <div key={stat.label} className="relative px-4 py-7.5 sm:px-6 sm:py-10.5">
+                {index > 0 ? (
+                  <span
+                    aria-hidden
+                    className="absolute top-3 bottom-3 left-0 hidden w-px bg-white/20 sm:block"
+                  />
+                ) : null}
+                <dt className="text-[1.75rem] font-medium tracking-tight text-white sm:text-3xl sm:leading-none">
+                  <NumberTicker
+                    value={stat.value}
+                    decimalPlaces={stat.decimals}
+                    className="font-medium tracking-tight text-white"
+                  />
+                  {stat.suffix}
+                </dt>
+                <dd className="mt-1.5 text-sm font-normal text-white/45 sm:text-base">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </div>
 
-      <div className="mt-10 w-full px-5 sm:px-8 md:mt-12 md:px-10">
-        <div className="grid overflow-hidden rounded-b-xl border border-white/10 bg-black md:grid-cols-10">
-          <ProductHoloCell className="md:col-span-5 md:row-span-2" />
-          <BounceDecreaseBentoCell className="border-r-0 md:col-span-5 md:row-span-2" />
-          <AutomateWarmupBentoCell className="rounded-bl-xl md:col-span-6" />
-          <BuyWarmupBentoCell className="border-r-0 md:col-span-4" />
+        <div data-reveal className="pt-20 sm:pt-24 md:pt-32">
+          <h2 className="max-w-4xl font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight text-pretty text-white sm:text-4xl sm:leading-[1.08] md:text-5xl md:leading-[1.06]">
+            Pay for the emails you validate, not for a plan you might never use up.
+          </h2>
+
+          <Suspense fallback={<div className="mt-10 min-h-[16rem] border-t border-white/10 bg-[#141414] md:mt-12" />}>
+            <SolutionsBento />
+          </Suspense>
         </div>
+
+        <PlatformFeatures />
       </div>
     </section>
   );
