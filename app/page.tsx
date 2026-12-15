@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/landing/site-header";
 import { Hero } from "@/components/landing/hero";
 import { WarmupFeatureSection } from "@/components/landing/warmup-feature-section";
+import { VerifyActionSection } from "@/components/landing/verify-action-section";
 import { SpamCheckSection } from "@/components/landing/spam-check-section";
 import { EmailVerifierSection } from "@/components/landing/email-verifier-section";
 import { FaqSection } from "@/components/landing/faq-section";
@@ -21,6 +22,7 @@ export default function Home() {
         <div className="relative bg-[#05070D]">
           <div className="relative mx-auto w-full max-w-[1660px] border-x border-white/10">
             <WarmupFeatureSection />
+            <VerifyActionSection />
             <SpamCheckSection />
             <EmailVerifierSection />
             <FaqSection />

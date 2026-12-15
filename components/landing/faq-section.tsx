@@ -54,13 +54,35 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="scroll-mt-10 bg-[#05070D]">
+    <section id="faq" className="relative scroll-mt-10 bg-[#05070D]">
+      {/* Paired vertical dotted borders at the content edges, fading in at the
+          top (from the verify section above) and out at the bottom (into the footer) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 [mask-image:linear-gradient(to_bottom,transparent_0%,black_35%,black_78%,transparent_100%)]"
+      >
+        {[
+          "left-5 sm:left-8 md:left-10",
+          "left-11 sm:left-14 md:left-16",
+          "right-5 sm:right-8 md:right-10",
+          "right-11 sm:right-14 md:right-16",
+        ].map((pos) => (
+          <span
+            key={pos}
+            className={`absolute inset-y-0 ${pos} w-px`}
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+            }}
+          />
+        ))}
+      </div>
       <div data-reveal className="mx-auto w-full max-w-[1860px] px-5 py-24 sm:px-8 sm:py-28 md:px-10 md:py-36">
         <div className="flex flex-wrap items-start justify-between gap-6">
-          <h2 className="font-[family-name:var(--font-manrope)] text-5xl font-medium tracking-tight text-white sm:text-6xl">
+          <h2 className="ml-6 font-[family-name:var(--font-manrope)] text-5xl font-medium tracking-tight text-white sm:text-6xl">
             FAQ
           </h2>
-          <div className="flex items-center gap-3 pt-3">
+          <div className="mr-6 flex items-center gap-3 pt-3">
             <span className="text-sm font-normal text-white">Got more questions?</span>
             <a
               href="mailto:hello@reru.io"
@@ -78,7 +100,7 @@ export function FaqSection() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           {/* Left: Ask AI pill */}
           <div className="self-start lg:sticky lg:top-24">
-            <form onSubmit={onAsk} className="flex max-w-md items-stretch gap-1.5">
+            <form onSubmit={onAsk} className="ml-6 flex max-w-md items-stretch gap-1.5">
               <button
                 type="submit"
                 className="flex h-9 min-w-0 flex-1 items-center gap-2.5 bg-white px-3 text-left"
@@ -119,7 +141,7 @@ export function FaqSection() {
           </div>
 
           {/* Right: sharp-cornered question rows with animated open/close */}
-          <div className="-mr-5 space-y-1 sm:-mr-8 md:-mr-10">
+          <div className="mr-6 space-y-1">
             {FAQS.map((faq, index) => {
               const open = openIndex === index;
               return (

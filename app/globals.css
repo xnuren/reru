@@ -786,6 +786,60 @@ h1 .blue-grain-text,
   }
 }
 
+/* Result-card lines writing in, staggered by inline animation-delay */
+@keyframes write-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-write-in {
+  animation: write-in 0.3s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-write-in {
+    animation: none !important;
+  }
+}
+
+/* Result card assembling from pixels at the top, fast */
+@keyframes pixel-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-8px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+.animate-pixel-in {
+  animation: pixel-in 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-in {
+    animation: none !important;
+  }
+}
+
+/* Pixel-assemble when the enclosing [data-reveal] block scrolls into view */
+[data-reveal].is-revealed .spam-blocks-pixel-in {
+  animation: pixel-in 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].is-revealed .spam-blocks-pixel-in {
+    animation: none !important;
+  }
+}
+
 /* Bento showcase desktop template (four equal bands, two tiles spanning rows 1-2 / 3-4) */
 @media (min-width: 1024px) {
   .bento-grid-areas {

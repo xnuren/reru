@@ -8,7 +8,6 @@ const chivoMono = Chivo_Mono({
   weight: ["400", "500"],
   display: "swap",
 });
-
 function LineIcon({ children }: { children: ReactNode }) {
   return (
     <svg
@@ -108,85 +107,14 @@ const FEATURES = [
   },
 ] as const;
 
-/*
- * Desktop grid lines.
- *
- * Layout: 3 columns × 2 rows.
- * Gap: 20px.
- * Padding: 20px.
- *
- * Every boundary has a parallel pair of dotted lines
- * separated by 19px, including the outer edges.
- */
-
-const H_LINES = [
-  "0px",
-  "19px",
-  "calc(50% - 10px)",
-  "calc(50% + 9px)",
-  "calc(100% - 20px)",
-  "calc(100% - 1px)",
-];
-
-const V_LINES = [
-  "0px",
-  "19px",
-  "calc((100% - 80px) / 3 + 20px)",
-  "calc((100% - 80px) / 3 + 39px)",
-  "calc((200% - 160px) / 3 + 40px)",
-  "calc((200% - 160px) / 3 + 59px)",
-  "calc(100% - 20px)",
-  "calc(100% - 1px)",
-];
-
-
-
-function GridLines() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 hidden lg:block text-white/20"
-    >
-      {/* Horizontal dashed lines */}
-      {H_LINES.map((top) => (
-        <span
-          key={`h-${top}`}
-          className="absolute inset-x-0 h-px"
-          style={{
-            top,
-            backgroundImage:
-              "repeating-linear-gradient(to right, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)",
-          }}
-        />
-      ))}
-
-      {/* Vertical dashed lines */}
-      {V_LINES.map((left) => (
-        <span
-          key={`v-${left}`}
-          className="absolute inset-y-0 w-px"
-          style={{
-            left,
-            backgroundImage:
-              "repeating-linear-gradient(to bottom, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-
-
 export function PlatformFeatures() {
   return (
     <div data-reveal id="product" className="mt-20 scroll-mt-10 sm:mt-24 md:mt-32">
-      <h2 className="max-w-4xl font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight text-pretty text-white sm:text-4xl sm:leading-[1.08] md:text-5xl md:leading-[1.06]">
+      <h2 className="ml-8 max-w-4xl font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight text-pretty text-white sm:text-4xl sm:leading-[1.08] md:text-5xl md:leading-[1.06]">
         Built for teams who live in the inbox
       </h2>
 
-      <div className="relative mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 lg:gap-5 lg:p-5">
-        <GridLines />
+      <div className="relative mx-6 mt-12 grid grid-cols-1 gap-0.5 sm:grid-cols-2 md:gap-[3px] lg:grid-cols-3 lg:grid-rows-[repeat(2,auto)]">
 
         {/* Featured intro card */}
         <a

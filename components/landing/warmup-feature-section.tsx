@@ -208,14 +208,68 @@ export function WarmupFeatureSection() {
       aria-label="Domain warmup"
       className="relative scroll-mt-10 bg-[#05070D] text-white lg:h-[180vh]"
     >
+      {/* Outer vertical dotted pairs running the full section height, aligned
+          with the grid edges and continuing into the verify-action section below */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 bottom-[-40vh] z-30 [mask-image:linear-gradient(to_bottom,transparent_0%,black_35%,black_85%,transparent_100%)]"
+      >
+        {[
+          "left-5 sm:left-8 md:left-10",
+          "left-11 sm:left-14 md:left-16",
+          "right-5 sm:right-8 md:right-10",
+          "right-11 sm:right-14 md:right-16",
+        ].map((pos) => (
+          <span
+            key={pos}
+            className={`absolute inset-y-0 ${pos} w-px`}
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+            }}
+          />
+        ))}
+      </div>
+
       {/* Sticky viewport: section stays pinned while scroll drives the
           heading fill and block reveals, then releases into normal scroll. */}
       <div className="overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center">
         <div className="mx-auto w-full max-w-[1860px] px-5 py-20 sm:px-8 sm:py-24 md:px-10 md:py-28 lg:py-0">
-        <div className="grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
+        <div className="relative grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
+          {/* Dotted grid: paired verticals flanking the cards column (the outer
+              pairs run at section level, above), single horizontal lines at the
+              top and bottom of the grid */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
+            {[
+              "calc((100% - 64px) / 3 + 8px)",
+              "calc((100% - 64px) / 3 + 32px)",
+              "calc((200% - 128px) / 3 + 80px)",
+              "calc((200% - 128px) / 3 + 104px)",
+            ].map((left) => (
+              <span
+                key={left}
+                className="absolute inset-y-0 w-px"
+                style={{
+                  left,
+                  backgroundImage:
+                    "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                }}
+              />
+            ))}
+            {["top-0", "bottom-0"].map((pos) => (
+              <span
+                key={pos}
+                className={`absolute inset-x-0 ${pos} h-px`}
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(to right, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                }}
+              />
+            ))}
+          </div>
           {/* Left: heading + supporting copy */}
           <div className="relative flex flex-col md:col-span-2 lg:col-span-1">
-            <h2 className="py-8 font-[family-name:var(--font-manrope)] text-5xl leading-[1.05] font-medium tracking-tight xl:text-7xl">
+            <h2 className="ml-8 py-8 font-[family-name:var(--font-manrope)] text-5xl leading-[1.05] font-medium tracking-tight xl:text-7xl">
               {/* Fill line by line: first line completes, then the second */}
               {[
                 { text: "Warmup,", progress: clamp01(headerProgress * 2) },
@@ -242,7 +296,7 @@ export function WarmupFeatureSection() {
 
           {/* Middle: three stacked bento cards */}
           <ul
-            className="grid grid-rows-3 gap-4 will-change-transform"
+            className="grid grid-rows-3 gap-4 will-change-transform lg:-mr-12"
             style={{
               transform: `translateY(${(1 - cardsProgress) * 420}px)`,
             }}
@@ -266,7 +320,7 @@ export function WarmupFeatureSection() {
 
           {/* Right: gradient chart panel */}
           <div
-            className="will-change-transform"
+            className="will-change-transform lg:mr-6 lg:ml-10"
             style={{
               transform: `translateY(${(1 - chartProgress) * 420}px)`,
             }}

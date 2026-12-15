@@ -3,7 +3,28 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { Archivo_Narrow } from "next/font/google";
 import { Component as AiLoader } from "@/components/ui/ai-loader";
+import { SectionVerticals } from "@/components/landing/section-verticals";
+const archivoNarrow = Archivo_Narrow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+/** Faint pixel blocks scattered through the panel gradient (skyline along the
+ *  bottom glow, sparse clusters above) — [x, y, w, h, opacity] in a 1525x348 viewBox. */
+const BLOCKS: Array<[number, number, number, number, number]> = [
+  [90, 300, 58, 48, 0.1], [165, 272, 58, 76, 0.08], [240, 318, 58, 30, 0.12], [330, 258, 58, 90, 0.07],
+  [470, 296, 58, 52, 0.11], [560, 280, 58, 68, 0.08], [680, 306, 58, 42, 0.12], [790, 264, 58, 84, 0.07],
+  [900, 292, 58, 56, 0.1], [1015, 276, 58, 72, 0.08], [1130, 310, 58, 38, 0.12], [1245, 268, 58, 80, 0.07],
+  [1360, 298, 58, 50, 0.1], [1450, 282, 58, 66, 0.08],
+  [300, 36, 28, 28, 0.1], [330, 36, 28, 28, 0.06], [315, 66, 28, 28, 0.08],
+  [1255, 52, 26, 26, 0.09], [1255, 82, 26, 26, 0.06], [1255, 112, 26, 26, 0.08],
+  [210, 150, 28, 28, 0.07], [238, 150, 28, 28, 0.05], [224, 178, 28, 28, 0.06],
+  [1180, 150, 28, 28, 0.06], [1208, 178, 28, 28, 0.08],
+  [760, 60, 26, 26, 0.06], [1010, 120, 26, 26, 0.05],
+  [150, 210, 30, 30, 0.07], [180, 240, 30, 30, 0.09], [1330, 200, 30, 30, 0.07], [1360, 230, 30, 30, 0.09],
+];
 
 function randomHex(length: number) {
   let state = 42;
@@ -57,19 +78,49 @@ export function SpamCheckSection() {
       aria-label="Free spam checker"
       className="relative isolate scroll-mt-10 overflow-hidden bg-[#05070D] "
     >
-      <div className="relative mx-auto w-full max-w-[1860px] px-5 py-16 sm:px-8 sm:py-20 md:px-10 md:py-24 ">
+
+      <div className="relative mx-auto w-full max-w-[calc(100%-2.5rem)] px-5 py-16 sm:max-w-[calc(100%-4rem)] sm:px-8 sm:py-20 md:max-w-[calc(100%-5rem)] md:px-10 md:py-24 ">
+        <SectionVerticals />
         <div
           data-reveal
           className="relative -mx-5 px-8 pt-8 pb-24 text-left sm:-mx-8 sm:px-10 sm:pt-10 sm:pb-30 md:-mx-10 "
         >
-          {/* Solid brand blue clipped inside the inner dotted frame */}
-          <div aria-hidden className="absolute inset-6 rounded-[18px] bg-[#0052FF]" />
+          {/* Black-to-blue gradient clipped inside the inner dotted frame:
+              black at the top, brand blue glowing at the bottom edge */}
+          <div
+            aria-hidden
+            className="absolute inset-6 overflow-hidden rounded-[18px] bg-[#0052FF]"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, #000000 0%, #05070D 30%, #03152E 52%, #00349e 72%, #0052FF 88%, #7aa5ff 100%)",
+            }}
+          >
+            <svg
+              viewBox="0 0 1525 348"
+              preserveAspectRatio="xMidYMid slice"
+              className="spam-blocks-pixel-in absolute inset-0 h-full w-full"
+              aria-hidden="true"
+            >
+              {BLOCKS.map(([x, y, w, h, o], i) => (
+                <rect
+                  key={i}
+                  x={x}
+                  y={y}
+                  width={w}
+                  height={h}
+                  fill="#7aa5ff"
+                  fillOpacity={Math.min(o * 2.2, 0.28)}
+                />
+              ))}
+            </svg>
+          </div>
+
           <div className="relative z-10 pl-2">
           <h2 className="pt-4 font-[family-name:var(--font-manrope)] text-[26px] font-medium tracking-tight text-white sm:pt-0 sm:text-4xl">
             Need a quick spam check?
           </h2>
           <div className="mt-4">
-            <p className="text-sm text-white">Your Emails Are Tested On:</p>
+            <p className={`${archivoNarrow.className} text-sm text-white uppercase`}>We test across these inbox providers:</p>
             <ul className="mt-2 flex flex-nowrap items-center gap-x-3">
               {PROVIDERS.map((provider) => (
                 <li key={provider.src} className="flex items-center">
@@ -91,8 +142,8 @@ export function SpamCheckSection() {
             className="mt-10 flex flex-wrap items-stretch gap-3"
           >
             {/* Email address */}
-            <div className="flex h-9 min-w-[220px] items-center bg-white">
-              <span className="min-w-0 flex-1 truncate px-4 font-[family-name:var(--font-overused-grotesk)] text-[15px] font-normal tracking-tight text-black">
+            <div className="flex h-12 min-w-[220px] items-center bg-white">
+              <span className="min-w-0 flex-1 truncate px-4 font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-black">
                 {testEmail}
               </span>
 
@@ -113,7 +164,7 @@ export function SpamCheckSection() {
             {/* Main CTA - same design as the platform Learn more button */}
             <button
               type="submit"
-              className="group inline-flex h-9 items-center justify-center gap-1.5 bg-white px-4 font-[family-name:var(--font-overused-grotesk)] text-[15px] font-normal tracking-tight text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
+              className="group inline-flex h-12 items-center justify-center gap-1.5 bg-white px-4 font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
             >
               Check Status
               <ArrowUpRight
@@ -154,7 +205,7 @@ export function SpamCheckSection() {
                 className={`absolute inset-y-0 w-px ${pos}`}
                 style={{
                  
-backgroundImage: `repeating-linear-gradient(to right, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)`,
+backgroundImage: `repeating-linear-gradient(to bottom, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)`,
 
                 }}
               />

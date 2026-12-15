@@ -1,32 +1,30 @@
 "use client";
 import type { SVGProps } from "react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Archivo_Narrow } from "next/font/google";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
+
+const archivoNarrow = Archivo_Narrow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
 import {
   Activity,
   ArrowUpRight,
   BookOpen,
-  Bot,
   Briefcase,
   Building2,
-  CalendarClock,
-  Command,
   FileText,
   Gauge,
   Globe,
-  GraduationCap,
-  History,
   Lock,
   Mail,
-  Map,
   Menu,
   MessagesSquare,
-  Newspaper,
-  Radar,
   Rss,
   ShieldCheck,
-  Terminal,
-  Webhook,
   X,
   Zap,
   type LucideIcon,
@@ -67,74 +65,10 @@ interface PanelColumn {
 interface NavPanel {
   columns: PanelColumn[];
   featured: { title: string; text: string; cta: string; href: string };
-  motif: ReactNode;
-}
-
-/** A cropped 3D halftone sphere. Only its left half is visible at the menu edge. */
-function DottedSphereMotif({ variant = "products" }: { variant?: "products" | "resources" | "developers" | "company" }) {
-  const rows = 19;
-  const columns = 37;
-  const radius = 142;
-  const centerX = 300;
-  const centerY = 150;
-
-  const dots: Array<{ key: string; x: number; y: number; r: number; opacity: number }> = [];
-
-  for (let row = 0; row < rows; row += 1) {
-    const latitude = -Math.PI / 2 + (Math.PI * row) / (rows - 1);
-
-    for (let column = 0; column < columns; column += 1) {
-      const longitude = -Math.PI / 2 + (Math.PI * column) / (columns - 1);
-      const depth = Math.cos(latitude) * Math.cos(longitude);
-      const x = centerX + radius * Math.cos(latitude) * Math.sin(longitude);
-      const y = centerY - radius * Math.sin(latitude);
-      const light = Math.max(
-        0,
-        Math.min(1, depth * 0.72 + (1 - Math.abs(x - centerX) / radius) * 0.28),
-      );
-      const dotRadius = 0.75 + depth * 0.9;
-
-      if (dotRadius > 0.75) {
-        dots.push({
-          key: `${row}-${column}`,
-          x,
-          y,
-          r: dotRadius,
-          opacity: 0.12 + light * 0.72,
-        });
-      }
-    }
-  }
-
-  const rotation = variant === "resources" ? "rotate(-9 300 150)" : variant === "developers" ? "rotate(7 300 150)" : variant === "company" ? "rotate(14 300 150)" : undefined;
-
-  return (
-    <svg
-      viewBox="0 0 360 300"
-      className="pointer-events-none absolute right-[-60px] top-1/2 z-0 h-[300px] w-[360px] -translate-y-1/2"
-      fill="none"
-      aria-hidden="true"
-    >
-      <g transform={rotation}>
-        {dots.map((dot) => (
-          <circle
-            key={dot.key}
-            cx={dot.x}
-            cy={dot.y}
-            r={dot.r}
-            fill="#1470FF"
-            opacity={dot.opacity}
-          />
-        ))}
-        <circle cx={centerX} cy={centerY} r={radius + 1} stroke="#0052FF" strokeOpacity="0.10" strokeWidth="0.7" />
-      </g>
-    </svg>
-  );
 }
 
 const NAV_ITEMS = [
-  { label: "Products", href: "#product" },
-  { label: "Developers", href: "#verify" },
+  { label: "Products", href: "/" },
   { label: "Resources", href: "#faq" },
   { label: "Company", href: "#faq" },
   { label: "Pricing", href: "/pricing" },
@@ -185,27 +119,18 @@ export const TermsIcon = icon("M5 3h9l5 5v13H5z", "M14 3v5h5M8.500 12h7M8.500 15
 export const CommunityIcon = icon("M15.500 7h5v5h-5zM14.500 20v-5h7v5z", "M4 5h6.500v6.500H4zM2.500 20v-5.500h9.500V20");
 const NAV_PANELS: Record<string, NavPanel> = {
   Products: {
-    motif: <DottedSphereMotif variant="products" />,
     columns: [
       {
         heading: "Validate",
         items: [
-          { Icon: ShieldCheck, title: "Email Validator", description: "Syntax, MX, disposable & catch-all checks", href: "#verify" },
-          { Icon: Zap, title: "Spam Checker", description: "Free placement & spam-score test", href: "#spam-check" },
+          { Icon: ShieldCheck, title: "Email Validator", description: "Syntax, MX, disposable & catch-all checks", href: "/products/validator" },
+          { Icon: Zap, title: "Spam Checker", description: "Free placement & spam-score test", href: "/products/checker" },
         ],
       },
       {
         heading: "Warmup",
         items: [
-          { Icon: Gauge, title: "Domain Warmup", description: "Ramp domains to trusted senders", href: "#warmup" },
-          { Icon: History, title: "Pre-warmed Inboxes", description: "Inboxes with history, ready to send", href: "#verify" },
-        ],
-      },
-      {
-        heading: "Measure",
-        items: [
-          { Icon: Radar, title: "Inbox Placement", description: "See where mail lands, in real time", href: "#verify" },
-          { Icon: Globe, title: "Reputation Monitoring", description: "Track sender health day by day", href: "#warmup" },
+          { Icon: Gauge, title: "Domain Warmup", description: "Ramp domains to trusted senders", href: "/products/warmup" },
         ],
       },
     ],
@@ -213,67 +138,33 @@ const NAV_PANELS: Record<string, NavPanel> = {
       title: "Start with $1",
       text: "Run your first check run — no subscription required.",
       cta: "See pricing",
-      href: "#pricing",
-    },
-  },
-  Developers: {
-    motif: <DottedSphereMotif variant="developers" />,
-    columns: [
-      {
-        heading: "Build",
-        items: [
-          { Icon: Terminal, title: "REST API", description: "Check any address from your code", href: "#verify" },
-          { Icon: Bot, title: "MCP Server", description: "Validate from AI assistants", href: "#verify" },
-          { Icon: Command, title: "CLI", description: "Run checks from your terminal", href: "#verify" },
-        ],
-      },
-      {
-        heading: "Integrate",
-        items: [
-          { Icon: Webhook, title: "Webhooks", description: "Get results as lists change", href: "#faq" },
-          { Icon: CalendarClock, title: "Scheduled Cron Tests", description: "Re-validate lists on a schedule", href: "#faq" },
-        ],
-      },
-      {
-        heading: "Resources",
-        items: [
-          { Icon: BookOpen, title: "API Reference", description: "Endpoints, limits and errors", href: "#faq" },
-          { Icon: Activity, title: "Status", description: "All systems operational", href: "#faq" },
-        ],
-      },
-    ],
-    featured: {
-      title: "Keys in seconds",
-      text: "Provision an API key and make your first call in minutes.",
-      cta: "See pricing",
-      href: "#pricing",
+      href: "/pricing",
     },
   },
   Resources: {
-    motif: <DottedSphereMotif variant="resources" />,
     columns: [
       {
-        heading: "Learn",
+        heading: "API",
         items: [
-          { Icon: BookOpen, title: "Documentation", description: "Guides and tutorials", href: "#faq" },
-          { Icon: GraduationCap, title: "Guides", description: "Deliverability playbooks", href: "#faq" },
-          { Icon: Newspaper, title: "Blog", description: "News and engineering posts", href: "#faq" },
+          { Icon: BookOpen, title: "API Docs", description: "Guides and endpoints", href: "/" },
+          { Icon: Activity, title: "API Status", description: "Live system status", href: "/" },
+          { Icon: Gauge, title: "Uptime Report", description: "Uptime in the last 90 days", href: "/" },
         ],
       },
       {
-        heading: "Support",
+        heading: "Sales",
         items: [
-          { Icon: Activity, title: "Status", description: "All systems operational", href: "#faq" },
-          { Icon: MessagesSquare, title: "Chat with us", description: "Answers within a day", href: "#faq" },
-          { Icon: Mail, title: "Email us", description: "hello@reru.io", href: "mailto:hello@reru.io" },
+          { Icon: Mail, title: "Contact Sales", description: "Talk to our team", href: "mailto:hello@reru.io" },
+          { Icon: MessagesSquare, title: "Affiliate Program", description: "Earn by referring customers", href: "/" },
+          { Icon: Lock, title: "AML", description: "Compliance information", href: "/" },
         ],
       },
       {
-        heading: "Updates",
+        heading: "Legal",
         items: [
-          { Icon: History, title: "Changelog", description: "What shipped recently", href: "#faq" },
-          { Icon: Map, title: "Roadmap", description: "What we are building", href: "#faq" },
-          { Icon: Rss, title: "Releases", description: "Product updates, monthly", href: "#faq" },
+          { Icon: FileText, title: "Terms & Conditions", description: "Terms of service", href: "/" },
+          { Icon: Lock, title: "Privacy Policy", description: "How we handle your data", href: "/" },
+          { Icon: ShieldCheck, title: "Data Protection", description: "Security and compliance", href: "/" },
         ],
       },
     ],
@@ -281,33 +172,32 @@ const NAV_PANELS: Record<string, NavPanel> = {
       title: "New here?",
       text: "Start with the spam checker — no account needed.",
       cta: "Try the spam checker",
-      href: "#spam-check",
+      href: "/",
     },
   },
   Company: {
-    motif: <DottedSphereMotif variant="company" />,
     columns: [
       {
         heading: "About",
         items: [
-          { Icon: Building2, title: "About reru", description: "Who we are and why", href: "#faq" },
-          { Icon: Briefcase, title: "Careers", description: "Open roles, remote-first", href: "#faq" },
+          { Icon: Building2, title: "About reru", description: "Who we are and why", href: "/" },
+          { Icon: Briefcase, title: "Careers", description: "Open roles, remote-first", href: "/" },
           { Icon: Mail, title: "Contact", description: "hello@reru.io", href: "mailto:hello@reru.io" },
         ],
       },
       {
         heading: "Legal",
         items: [
-          { Icon: ShieldCheck, title: "Security", description: "How we protect your lists", href: "#faq" },
-          { Icon: Lock, title: "Privacy", description: "Data handling and retention", href: "#faq" },
-          { Icon: FileText, title: "Terms", description: "Terms of use", href: "#faq" },
+          { Icon: ShieldCheck, title: "Security", description: "How we protect your lists", href: "/" },
+          { Icon: Lock, title: "Privacy", description: "Data handling and retention", href: "/" },
+          { Icon: FileText, title: "Terms", description: "Terms of use", href: "/" },
         ],
       },
       {
         heading: "Connect",
         items: [
-          { Icon: Globe, title: "Community", description: "Senders helping senders", href: "#faq" },
-          { Icon: Rss, title: "Blog", description: "Notes and guides", href: "#faq" },
+          { Icon: Globe, title: "Community", description: "Senders helping senders", href: "/" },
+          { Icon: Rss, title: "Blog", description: "Notes and guides", href: "/" },
         ],
       },
     ],
@@ -315,7 +205,7 @@ const NAV_PANELS: Record<string, NavPanel> = {
       title: "Work with us",
       text: "Building email infrastructure, together.",
       cta: "See open roles",
-      href: "#faq",
+      href: "/",
     },
   },
 };
@@ -369,7 +259,7 @@ export function SiteHeader() {
           >
             {NAV_ITEMS.map((item) => (
               <Link
-                key={item.href}
+                key={item.label}
                 href={item.href}
                 onMouseEnter={() => setOpenPanel(NAV_PANELS[item.label] ? item.label : null)}
                 onClick={() => setOpenPanel(null)}
@@ -415,38 +305,38 @@ export function SiteHeader() {
           }`}
         >
           <div className="overflow-hidden">
-          {activePanel ? (
-            <div
-              key={renderedPanel}
-              className="animate-panel-swipe overflow-hidden border-b border-white/10 bg-[#05070D]"
-              onMouseEnter={() => setOpenPanel(openPanel)}
+            <LiquidGlass
+              radius={0}
+              scale={120}
+              aberration={20}
+              bevelDepth={60}
+              frost={4.9}
+              tint={0}
+              className="overflow-visible bg-[#05070D]/80"
             >
+              {activePanel ? (
+                <div
+                  key={renderedPanel}
+                  className="animate-panel-swipe overflow-hidden border-b border-white/10"
+                  onMouseEnter={() => setOpenPanel(openPanel)}
+                >
               <div className="relative mx-auto grid w-full max-w-[1660px] gap-10 overflow-hidden px-5 py-8 sm:px-8 md:px-10 lg:grid-cols-3">
-                {/* Cropped 3D dotted object at the far-right edge */}
-                {activePanel.motif}
               {activePanel.columns.map((column) => (
                 <div key={column.heading} className="relative z-10">
-                  <p className="text-[11px] font-medium tracking-[0.16em] text-white/40 uppercase">
+                  <p
+                    className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.16em] text-white/40 uppercase`}
+                  >
                     {column.heading}
                   </p>
                   <ul className="mt-4 flex flex-col gap-4">
                     {column.items.map((item) => (
                       <li key={item.title}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpenPanel(null)}
-                          className="group flex items-start gap-3"
-                        >
-                          <item.Icon
-                            className="mt-0.5 size-5 shrink-0 text-[#0052ff] transition-colors group-hover:text-white"
-                            strokeWidth={1.5}
-                            aria-hidden
-                          />
+                        <Link href={item.href} onClick={() => setOpenPanel(null)} className="block">
                           <span>
-                            <span className="block text-sm font-medium text-white">
-                              {item.title}
-                            </span>
-                            <span className="mt-0.5 block text-[13px] leading-snug text-white/50">
+                            <span className="block text-sm font-medium text-white">{item.title}</span>
+                            <span
+                              className={`${archivoNarrow.className} mt-0.5 block text-[13px] leading-snug tracking-[0.08em] text-white/50 uppercase`}
+                            >
                               {item.description}
                             </span>
                           </span>
@@ -457,9 +347,10 @@ export function SiteHeader() {
                 </div>
               ))}
 
-              </div>
-            </div>
-          ) : null}
+                  </div>
+                </div>
+              ) : null}
+            </LiquidGlass>
           </div>
         </div>
 
@@ -474,7 +365,7 @@ export function SiteHeader() {
               <div className="mx-auto flex w-full max-w-6xl flex-col px-5 py-2 sm:px-8">
                 {NAV_ITEMS.map((item) => (
                   <Link
-                    key={item.href}
+                    key={item.label}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     className="border-b border-white/5 py-3 text-sm font-medium text-white/80 transition-colors last:border-b-0 hover:text-white"

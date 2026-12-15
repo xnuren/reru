@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/landing/site-header";
+import { ScrollReveal } from "@/components/landing/scroll-reveal";
 import Footer01 from "@/components/ui/footer-01";
 
 const PLANS = [
@@ -95,6 +96,7 @@ export default function PricingPage() {
           <Footer01 />
         </div>
       </div>
+      <ScrollReveal />
     </div>
   );
 }

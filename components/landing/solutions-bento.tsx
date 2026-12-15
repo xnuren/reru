@@ -2,7 +2,6 @@
 
 import { ArrowRight } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
-
 type SolutionCard = {
   title: string;
   description: string;
@@ -229,7 +228,7 @@ export function SolutionsBento() {
   const [activeTitle, setActiveTitle] = useState<string | null>(null);
 
   return (
-    <div className="mt-10 grid gap-0.5 md:mt-12 md:grid-cols-4 md:gap-[3px]">
+    <div className="mx-6 mt-10 grid gap-0.5 md:mt-12 md:grid-cols-4 md:gap-[3px]">
       {SOLUTIONS.map((item) => {
         const active = activeTitle === item.title;
         const isSoon = item.title === "Pre Warmed Emails";

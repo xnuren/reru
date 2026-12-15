@@ -28,11 +28,12 @@ Current flow (`app/page.tsx`):
 | — | Header | `components/landing/site-header.tsx` | Sticky, full-width blue (see §10) |
 | 1 | Hero (`#solutions`) | `hero.tsx` + `rod-background.tsx` | Full-bleed, **outside** the frame |
 | 2 | Warmup feature | `warmup-feature-section.tsx` | Pinned scene on `lg` (see §12) |
-| 3 | Spam checker | `spam-check-section.tsx` | Card with test-address copy row |
-| 4 | Verify (`#verify`) | `email-verifier-section.tsx` | Stats band + solutions bento + pricing + platform features |
-| 5 | FAQ (`#faq`) | `faq-section.tsx` | Left header/Ask-AI, right accordion |
-| 6 | Pricing band (`#pricing`) | `validate-offer-heading.tsx` | Empty spacer band (footer art bleeds through it) |
-| 7 | Footer | `components/ui/footer-01.tsx` | Stub: brand, blurb, subscribe, socials |
+| 3 | Verify in action (`#verify-action`) | `verify-action-section.tsx` | Centered email-check demo (heading, white input bar, privacy note) |
+| 4 | Spam checker | `spam-check-section.tsx` | Card with test-address copy row |
+| 5 | Verify (`#verify`) | `email-verifier-section.tsx` | Stats band + solutions bento + pricing + platform features |
+| 6 | FAQ (`#faq`) | `faq-section.tsx` | Left header/Ask-AI, right accordion |
+| 7 | Pricing band (`#pricing`) | `validate-offer-heading.tsx` | Empty spacer band (footer art bleeds through it) |
+| 8 | Footer | `components/ui/footer-01.tsx` | Stub: brand, blurb, subscribe, socials |
 
 Global overlays: `LoadingScreen` (in `app/layout.tsx`), `ScrollReveal` (mounted last in `app/page.tsx`).
 
@@ -226,6 +227,7 @@ Canonical pattern (from the “Explore the dashboard” reference, adapted): **t
 | `components/landing/hero.tsx` | Rod scene portal, veil/dust intro, heading, segmented CTAs |
 | `components/landing/rod-background.tsx` | Seeded rod canvas artwork |
 | `components/landing/warmup-feature-section.tsx` | Pinned scroll scene, chart panel + grain, 3 numbered cards |
+| `components/landing/verify-action-section.tsx` | Centered verify-in-action demo: Manrope heading with blue word + sparkle, white sharp-corner email bar with blue segment button, privacy note, faint dotted backdrop |
 | `components/landing/spam-check-section.tsx` | Spam-check card, copy-address interaction |
 | `components/landing/email-verifier-section.tsx` | Stats band, solutions heading + bento slot, pricing/platform slots |
 | `components/landing/solutions-bento.tsx` | 4 isometric dotted cards, pointer glow, active shadow |
