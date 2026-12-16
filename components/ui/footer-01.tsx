@@ -177,9 +177,9 @@ export default function Footer01() {
             <ul className="space-y-2 text-[15px]">
               {[
                 { label: "Home", href: "/" },
-                { label: "Products", href: "#product" },
+                { label: "Products", href: "/products/validator" },
                 { label: "Pricing", href: "/pricing" },
-                { label: "FAQ", href: "#faq" },
+                { label: "FAQ", href: "/#faq" },
               ].map((item) => (
                 <li key={item.label}>
                   <a href={item.href} className="leading-6 text-white/75 transition-colors hover:text-white">
@@ -197,10 +197,10 @@ export default function Footer01() {
             </h3>
             <ul className="space-y-2 text-[15px]">
               {[
-                { label: "Email Validator", href: "#verify" },
-                { label: "Spam Checker", href: "#spam-check" },
-                { label: "Domain Warmup", href: "#warmup" },
-                { label: "Platform", href: "#product" },
+                { label: "Email Validator", href: "/products/validator" },
+                { label: "Spam Checker", href: "/products/checker" },
+                { label: "Domain Warmup", href: "/products/warmup" },
+                { label: "Platform", href: "/products/validator" },
               ].map((item) => (
                 <li key={item.label}>
                   <a href={item.href} className="leading-6 text-white/75 transition-colors hover:text-white">
@@ -249,12 +249,12 @@ export default function Footer01() {
         <div className={`${archivoNarrow.className} mt-14 grid grid-cols-1 gap-3 border-t border-dotted border-white/20 pt-5 text-[10px] tracking-[0.18em] text-white/40 uppercase sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_82px] lg:gap-8`}>
           <p>reru — Email infrastructure that lands in the inbox</p>
           <div className="flex flex-col gap-2 lg:col-start-4">
-            <a href="#" className="underline underline-offset-4 transition-colors hover:text-white">
+            <Link href="/legal/privacy" className="underline underline-offset-4 transition-colors hover:text-white">
               Privacy Policy
-            </a>
-            <a href="#" className="underline underline-offset-4 transition-colors hover:text-white">
+            </Link>
+            <Link href="/legal/terms" className="underline underline-offset-4 transition-colors hover:text-white">
               Terms of Use
-            </a>
+            </Link>
           </div>
         </div>
 

@@ -141,6 +141,69 @@
   }
 }
 
+.cms-prose {
+  max-width: 72ch;
+  color: #888888;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.cms-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.cms-prose h2,
+.cms-prose h3 {
+  color: #f5f5f5;
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.cms-prose h2 {
+  margin-top: 3rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.cms-prose h3 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.cms-prose ul,
+.cms-prose ol {
+  padding-left: 1.25rem;
+}
+
+.cms-prose ul {
+  list-style: disc;
+}
+
+.cms-prose ol {
+  list-style: decimal;
+}
+
+.cms-prose li + li {
+  margin-top: 0.65rem;
+}
+
+.cms-prose li::marker {
+  color: #0052ff;
+}
+
+.cms-prose a {
+  color: #f5f5f5;
+  text-decoration: underline;
+  text-decoration-color: #0052ff;
+  text-underline-offset: 0.2em;
+}
+
+.cms-prose strong {
+  color: #f5f5f5;
+  font-weight: 500;
+}
+
 /* Grain + tint: box interiors only — never full-bleed sections */
 .grain-panel {
   position: relative;

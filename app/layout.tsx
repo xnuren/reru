@@ -45,6 +45,10 @@ export const metadata: Metadata = {
     "Validate addresses, warm inboxes, test placement, preview across clients, and draft templates with AI.",
 };
 
+export const viewport = {
+  themeColor: "#05070D",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("dark", monaSans.variable, manrope.variable, jetbrainsMono.variable, overusedGrotesk.variable, heming.variable)}
+      className={cn("dark bg-background", monaSans.variable, manrope.variable, jetbrainsMono.variable, overusedGrotesk.variable, heming.variable)}
     >
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <LoadingScreen />

@@ -68,9 +68,9 @@ interface NavPanel {
 }
 
 const NAV_ITEMS = [
-  { label: "Products", href: "/" },
-  { label: "Resources", href: "#faq" },
-  { label: "Company", href: "#faq" },
+  { label: "Products", href: "/products/validator" },
+  { label: "Resources", href: "/resources/docs" },
+  { label: "Company", href: "/company/about" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
 export const ValidatorIcon = icon("M3 5h15v12H3z", "M3 5l7.5 6L18 5M13 18l2.500 2.500 6-6");
@@ -146,25 +146,25 @@ const NAV_PANELS: Record<string, NavPanel> = {
       {
         heading: "API",
         items: [
-          { Icon: BookOpen, title: "API Docs", description: "Guides and endpoints", href: "/" },
-          { Icon: Activity, title: "API Status", description: "Live system status", href: "/" },
-          { Icon: Gauge, title: "Uptime Report", description: "Uptime in the last 90 days", href: "/" },
+          { Icon: BookOpen, title: "API Docs", description: "Guides and endpoints", href: "/resources/docs" },
+          { Icon: Activity, title: "API Status", description: "Live system status", href: "/resources/status" },
+          { Icon: Gauge, title: "Uptime Report", description: "Uptime in the last 90 days", href: "/resources/uptime" },
         ],
       },
       {
         heading: "Sales",
         items: [
-          { Icon: Mail, title: "Contact Sales", description: "Talk to our team", href: "mailto:hello@reru.io" },
-          { Icon: MessagesSquare, title: "Affiliate Program", description: "Earn by referring customers", href: "/" },
-          { Icon: Lock, title: "AML", description: "Compliance information", href: "/" },
+          { Icon: Mail, title: "Contact Sales", description: "Talk to our team", href: "/company/contact-sales" },
+          { Icon: MessagesSquare, title: "Affiliate Program", description: "Earn by referring customers", href: "/resources/affiliate-program" },
+          { Icon: Lock, title: "AML", description: "Compliance information", href: "/resources/aml" },
         ],
       },
       {
         heading: "Legal",
         items: [
-          { Icon: FileText, title: "Terms & Conditions", description: "Terms of service", href: "/" },
-          { Icon: Lock, title: "Privacy Policy", description: "How we handle your data", href: "/" },
-          { Icon: ShieldCheck, title: "Data Protection", description: "Security and compliance", href: "/" },
+          { Icon: FileText, title: "Terms & Conditions", description: "Terms of service", href: "/legal/terms" },
+          { Icon: Lock, title: "Privacy Policy", description: "How we handle your data", href: "/legal/privacy" },
+          { Icon: ShieldCheck, title: "Data Protection", description: "Security and compliance", href: "/legal/data-protection" },
         ],
       },
     ],
@@ -172,7 +172,7 @@ const NAV_PANELS: Record<string, NavPanel> = {
       title: "New here?",
       text: "Start with the spam checker — no account needed.",
       cta: "Try the spam checker",
-      href: "/",
+      href: "/products/checker",
     },
   },
   Company: {
@@ -180,24 +180,24 @@ const NAV_PANELS: Record<string, NavPanel> = {
       {
         heading: "About",
         items: [
-          { Icon: Building2, title: "About reru", description: "Who we are and why", href: "/" },
-          { Icon: Briefcase, title: "Careers", description: "Open roles, remote-first", href: "/" },
-          { Icon: Mail, title: "Contact", description: "hello@reru.io", href: "mailto:hello@reru.io" },
+          { Icon: Building2, title: "About reru", description: "Who we are and why", href: "/company/about" },
+          { Icon: Briefcase, title: "Careers", description: "Open roles, remote-first", href: "/company/careers" },
+          { Icon: Mail, title: "Contact", description: "hello@reru.io", href: "/company/contact" },
         ],
       },
       {
         heading: "Legal",
         items: [
-          { Icon: ShieldCheck, title: "Security", description: "How we protect your lists", href: "/" },
-          { Icon: Lock, title: "Privacy", description: "Data handling and retention", href: "/" },
-          { Icon: FileText, title: "Terms", description: "Terms of use", href: "/" },
+          { Icon: ShieldCheck, title: "Security", description: "How we protect your lists", href: "/company/security" },
+          { Icon: Lock, title: "Privacy", description: "Data handling and retention", href: "/legal/privacy" },
+          { Icon: FileText, title: "Terms", description: "Terms of use", href: "/legal/terms" },
         ],
       },
       {
         heading: "Connect",
         items: [
-          { Icon: Globe, title: "Community", description: "Senders helping senders", href: "/" },
-          { Icon: Rss, title: "Blog", description: "Notes and guides", href: "/" },
+          { Icon: Globe, title: "Community", description: "Senders helping senders", href: "/community" },
+          { Icon: Rss, title: "Blog", description: "Notes and guides", href: "/blog" },
         ],
       },
     ],
@@ -205,7 +205,7 @@ const NAV_PANELS: Record<string, NavPanel> = {
       title: "Work with us",
       text: "Building email infrastructure, together.",
       cta: "See open roles",
-      href: "/",
+      href: "/company/careers",
     },
   },
 };
@@ -276,7 +276,7 @@ export function SiteHeader() {
 
           <div className="col-start-3 flex items-center justify-end gap-1.5">
             <Link
-              href="#verify"
+              href="/#verify"
               className="group inline-flex h-7 items-center justify-center gap-1.5 bg-white px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-black"
             >
               Get Started
@@ -361,17 +361,35 @@ export function SiteHeader() {
           }`}
         >
           <div className="overflow-hidden">
-            <nav aria-label="Mobile" className="border-t border-white/15 bg-[#00349e]">
+            <nav aria-label="Mobile" className="max-h-[70dvh] overflow-y-auto border-t border-white/15 bg-[#00349e]">
               <div className="mx-auto flex w-full max-w-6xl flex-col px-5 py-2 sm:px-8">
                 {NAV_ITEMS.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="border-b border-white/5 py-3 text-sm font-medium text-white/80 transition-colors last:border-b-0 hover:text-white"
+                    className="border-b border-white/10 py-3 text-sm font-medium text-white/90 transition-colors hover:text-white"
                   >
                     {item.label} <span aria-hidden="true" className="text-white">+</span>
                   </Link>
+                ))}
+                {Object.entries(NAV_PANELS).map(([section, panel]) => (
+                  <div key={section} className="border-b border-white/10 py-4 last:border-b-0">
+                    <p className="font-mono text-[10px] tracking-[0.16em] text-white/45 uppercase">{section}</p>
+                    <ul className="mt-2 grid grid-cols-2 gap-x-4">
+                      {panel.columns.flatMap((column) => column.items).map((item) => (
+                        <li key={`${item.title}-${item.href}`}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="block py-2 text-sm text-white/75 transition-colors hover:text-white"
+                          >
+                            {item.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
             </nav>

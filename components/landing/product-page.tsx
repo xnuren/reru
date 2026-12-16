@@ -1,19 +1,19 @@
-import { SiteHeader } from "@/components/landing/site-header";
-import { ScrollReveal } from "@/components/landing/scroll-reveal";
-import Footer01 from "@/components/ui/footer-01";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ContentPage } from "@/components/landing/content-page";
+import { getPageByPath } from "@/lib/cms";
 
-/** Empty product page shell: navbar + footer only, content to come. */
-export function ProductPage() {
-  return (
-    <div className="relative z-10 flex min-h-screen flex-col">
-      <SiteHeader />
-      <main className="flex-1" />
-      <div className="relative bg-[#05070D]">
-        <div className="relative mx-auto w-full max-w-[1660px] border-x border-white/10">
-          <Footer01 />
-        </div>
-      </div>
-      <ScrollReveal />
-    </div>
-  );
+export async function getProductPageMetadata(path: string): Promise<Metadata> {
+  const entry = await getPageByPath(path);
+  if (!entry) return {};
+  return {
+    title: `${entry.title} — reru.io`,
+    description: entry.data.description,
+  };
+}
+
+export async function ProductPage({ path }: { path: string }) {
+  const entry = await getPageByPath(path);
+  if (!entry) notFound();
+  return <ContentPage entry={entry} />;
 }
