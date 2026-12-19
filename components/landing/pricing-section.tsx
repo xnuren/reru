@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { Inter } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 
@@ -15,8 +14,6 @@ const inter = Inter({
 const CREDIT_PRICE = 1;
 /** Email validation: 1 credit per 1,000 emails. */
 const EMAILS_PER_CREDIT = 1000;
-
-const TICKS = 224;
 
 function plural(count: number, singular: string, pluralForm: string) {
   return count === 1 ? singular : pluralForm;
@@ -41,7 +38,6 @@ type CreditSliderProps = {
 function CreditSlider({ label, valueLabel, min, max, step, value, onChange }: CreditSliderProps) {
   const dragging = useRef(false);
   const fraction = (value - min) / (max - min);
-  const filled = Math.round(fraction * TICKS);
 
   const snap = (raw: number) =>
     Math.min(max, Math.max(min, Math.round((raw - min) / step) * step + min));
@@ -69,7 +65,7 @@ function CreditSlider({ label, valueLabel, min, max, step, value, onChange }: Cr
         aria-valuenow={value}
         aria-valuetext={valueLabel}
         aria-orientation="horizontal"
-        className="relative mt-2 flex h-[30px] touch-none items-center gap-[1px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0052FF]"
+        className="relative mt-2 h-[30px] touch-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0052FF]"
         onPointerDown={(event) => {
           dragging.current = true;
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -107,18 +103,30 @@ function CreditSlider({ label, valueLabel, min, max, step, value, onChange }: Cr
           }
         }}
       >
-        {Array.from({ length: TICKS }, (_, index) => (
-          <span
-            key={index}
-            aria-hidden
-            className={`h-[30px] flex-1 ${
-              index < filled ? "bg-[#0052FF]" : "bg-black/15 dark:bg-white/15"
-            }`}
-          />
-        ))}
+        {/* Track: repeating 3px lines with 4px spaces — identical at any width */}
         <span
           aria-hidden
-          className="absolute -bottom-1.5 size-[7px] -translate-x-1/2 rotate-45 bg-black dark:bg-white"
+          className="absolute inset-0 text-black/15 dark:text-white/15"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px)",
+          }}
+        />
+        {/* Filled portion: same line pattern clipped to the selected fraction */}
+        <span
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `linear-gradient(90deg, #0052FF ${fraction * 100}%, transparent ${fraction * 100}%)`,
+            maskImage:
+              "repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 7px)",
+            WebkitMaskImage:
+              "repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 7px)",
+          }}
+        />
+        <span
+          aria-hidden
+          className="absolute -top-1.5 size-[14px] -translate-x-1/2 rotate-45 bg-neutral-600 dark:bg-neutral-400"
           style={{ left: `${fraction * 100}%` }}
         />
       </div>
@@ -180,7 +188,7 @@ export function PricingSection() {
       </div>
 
       {/* Right: summary card with calculated total */}
-      <aside className="h-fit bg-[#F4F4F5] p-6 dark:bg-[#0D0F14] sm:p-8 lg:sticky lg:top-24">
+      <aside className="h-fit bg-[#F4F4F5] px-6 pt-6 pb-0 dark:bg-[#0D0F14] sm:px-8 sm:pt-8 sm:pb-0 lg:sticky lg:top-24">
         <h2 className="font-[family-name:var(--font-manrope)] text-2xl font-medium tracking-tight text-black dark:text-white sm:text-3xl">
           Your credits
         </h2>
@@ -208,19 +216,19 @@ export function PricingSection() {
             </span>
           </p>
         </div>
-        <p className={`${inter.className} mt-6 text-right text-4xl font-normal tracking-tight text-black dark:text-white`}>
+        <p className={`${inter.className} mt-6 text-right text-5xl font-normal tracking-tight text-black dark:text-white sm:text-6xl`}>
           {priceLabel}
         </p>
-        <Link
-          href="/#verify-action"
-          className="group mt-6 inline-flex h-11 w-full items-center justify-center gap-1.5 bg-[#0052FF] px-5 font-[family-name:var(--font-overused-grotesk)] text-base font-normal tracking-tight text-white transition-colors hover:bg-[#0047db] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
+        <a
+          href="https://auth.reru.io/signup"
+          className="group mt-6 -mx-6 flex h-11 items-center justify-center gap-1.5 bg-[#0052FF] px-5 font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-white transition-colors hover:bg-[#0047db] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] sm:-mx-8 sm:text-xl"
         >
           Get started
           <ArrowUpRight
             className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
             aria-hidden
           />
-        </Link>
+        </a>
       </aside>
     </div>
   );

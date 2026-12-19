@@ -9,9 +9,9 @@ import { useState } from "react";
  */
 
 const STEPS = [
-  { name: "Email", label: "1", title: "Email", desc: "Paste or forward the message you want checked. We read the headers, body and links." },
-  { name: "Score", label: "2", title: "Score", desc: "Authentication, content and links are each analysed and combined into a single score." },
-  { name: "Verdict", label: "3", title: "Verdict", desc: "A clear result: safe to read, or something to be careful with, with the reasons why." },
+  { name: "Email", label: "1", title: "Email", desc: "Send a test email from your own address, just like a real send." },
+  { name: "Check", label: "2", title: "Check", desc: "We check who sent it, what it says, and the links inside it." },
+  { name: "Result", label: "3", title: "Result", desc: "You get a clear answer — inbox, spam, or missing — and why." },
 ];
 
 // Theme
@@ -60,7 +60,7 @@ export function StrategyRiskReturn() {
           width="100%"
           style={{ display: "block" }}
           role="img"
-          aria-label="Three steps: Email, Score, Verdict"
+          aria-label="Three steps: Email, Check, Result"
         >
           <defs>
             <linearGradient id="sr-fade-grad" gradientUnits="userSpaceOnUse" x1="0" y1={BASE_Y - 90} x2="0" y2={BASE_Y + 5}>

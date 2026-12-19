@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -428,7 +427,7 @@ export function WarmupCuboidHero() {
               <Button
                 size="sm"
                 nativeButton={false}
-                render={<Link href="/pricing" />}
+                render={<a href="https://auth.reru.io/signup" />}
                 className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-white px-3 font-[family-name:var(--font-overused-grotesk)] text-sm font-normal tracking-tight text-black shadow-none hover:bg-white/90 sm:h-10 sm:px-4 sm:text-base"
               >
                 {/* blue bookend at the trailing edge, matching the button after it */}

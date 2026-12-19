@@ -19,21 +19,21 @@ const archivoNarrow = Archivo_Narrow({
 export const metadata: Metadata = {
   title: "Spam Checker — reru.io",
   description:
-    "Send one test email and see where it lands: inbox, spam, or missing across eight inbox providers, before your campaign does.",
+    "Send one test email and see where it lands — inbox, spam, or missing — across eight mail apps, before you send for real.",
 };
 
 const COLUMNS = [
   {
-    title: "Test the real email",
-    body: "Same tool, same settings, same template — the report only counts if the test leaves your system like the campaign will.",
+    title: "Send a real test",
+    body: "Use the same email you plan to send. The result only helps if the test goes out just like the real one.",
   },
   {
-    title: "Read every signal",
-    body: "Authentication, wording, links, images, and reputation — scored on the delivered message, with fixes in priority order.",
+    title: "See what's flagged",
+    body: "We check that your email is really from you, plus your words, links, and pictures — and show you what to fix first.",
   },
   {
-    title: "Fix, then re-test",
-    body: "Work the flagged issues first, send again to the private address, and confirm the verdict moved before production mail.",
+    title: "Fix it, test again",
+    body: "Fix the flagged items, send the test once more, and make sure it looks good before you send to everyone.",
   },
 ] as const;
 
@@ -71,8 +71,8 @@ export default function CheckerPage() {
                     <p
                       className={`${archivoNarrow.className} mt-5 max-w-xl text-base leading-relaxed tracking-[0.02em] text-black/60 uppercase sm:text-lg dark:text-white/60`}
                     >
-                      One email shows how filters read it — authentication, content, links, and
-                      reputation — before your campaign does.
+                      One test email shows how mail apps read yours — who sent it, what it
+                      says, and what&apos;s in it — before you send it for real.
                     </p>
                   </div>
 
@@ -85,10 +85,10 @@ export default function CheckerPage() {
                       aria-hidden
                       className={`${archivoNarrow.className} pointer-events-none absolute bottom-5 left-5 text-[11px] font-medium tracking-[0.22em] text-black/50 uppercase`}
                     >
-                      Email → Score → Verdict
+                      Email → Check → Result
                     </p>
                     <p className="sr-only">
-                      Flow diagram: your email is scored, then read provider by provider.
+                      How it works: we check your email, then show where it lands in each mail app.
                     </p>
                   </div>
 

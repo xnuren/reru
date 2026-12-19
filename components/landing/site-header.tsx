@@ -260,8 +260,8 @@ export function SiteHeader() {
           </nav>
 
           <div className="col-start-3 flex items-center justify-end gap-1.5">
-            <Link
-              href="#verify"
+            <a
+              href="https://auth.reru.io/signup"
               className="group inline-flex h-7 items-center justify-center gap-1.5 bg-[#0052FF] px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-white transition-colors hover:bg-[#0047db] dark:bg-white dark:text-black dark:hover:bg-white/90"
             >
               Get Started
@@ -269,7 +269,7 @@ export function SiteHeader() {
                 className="size-3.5 text-white transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#0052FF]"
                 aria-hidden
               />
-            </Link>
+            </a>
             <button
               type="button"
               className="inline-flex size-8 items-center justify-center text-black/70 transition-colors hover:text-black dark:text-white/80 dark:hover:text-white md:hidden"

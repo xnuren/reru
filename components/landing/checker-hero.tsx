@@ -265,7 +265,7 @@ export function CheckerHero() {
               >
                 {/* blue bookend at the trailing edge, matching the button after it */}
                 <span aria-hidden className="absolute inset-y-0 -right-3 w-1.5 bg-[#0052ff]" />
-                Run a free test
+                Try a free test
                 <ArrowUpRightNudge className="text-white dark:text-[#0052FF]" />
               </Button>
               <Button
@@ -274,7 +274,7 @@ export function CheckerHero() {
                 render={<a href="mailto:hello@reru.io" />}
                 className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-[#0052ff] px-4 font-[family-name:var(--font-overused-grotesk)] text-sm font-normal tracking-tight text-white opacity-0 shadow-none hover:bg-[#0047db] sm:h-10 sm:px-5 sm:text-base"
               >
-                Contact Sales
+                Talk to us
                 {/* blue bookend, detached so it reads as its own accent */}
                 <span aria-hidden className="absolute inset-y-0 -right-3 w-1.5 bg-[#0052ff]" />
               </Button>

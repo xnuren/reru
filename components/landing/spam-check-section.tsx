@@ -124,7 +124,7 @@ export function SpamCheckSection() {
             Test where your emails land
           </h2>
           <div className="mt-4">
-            <p className={`${archivoNarrow.className} text-sm text-black/70 dark:text-white/70 uppercase`}>Test placement across these inbox providers:</p>
+            <p className={`${archivoNarrow.className} text-sm text-black/70 dark:text-white/70 uppercase`}>We test with these mail apps:</p>
             <ul className="mt-2 flex flex-nowrap items-center gap-x-3">
               {PROVIDERS.map((provider) => (
                 <li key={provider.src} className="flex items-center">
@@ -180,9 +180,9 @@ export function SpamCheckSection() {
 
           {checked && (
             <p role="status" className="mt-4 text-sm leading-relaxed text-white/80">
-              Send a test email to{" "}
+              Please send a test email to{" "}
               <span className="font-mono text-white">{testEmail}</span> from your
-              sending address. This demo doesn&apos;t show placement results yet.
+              sending address. This demo doesn&apos;t show results yet.
             </p>
           )}
 

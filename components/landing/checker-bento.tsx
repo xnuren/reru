@@ -66,7 +66,7 @@ export function CheckerBento() {
         <h2 className="font-[family-name:var(--font-manrope)] text-4xl font-medium leading-[1.06] tracking-tight text-black sm:text-5xl dark:text-white lg:text-6xl">
           <span className="block">Inbox, spam, or missing —</span>
           <span className="block bg-gradient-to-b from-black/35 to-black bg-clip-text pb-[0.14em] -mb-[0.14em] text-transparent dark:from-white/35 dark:to-white">
-            see it per provider.
+            see it in every mail app.
           </span>
         </h2>
       </div>
@@ -88,17 +88,17 @@ export function CheckerBento() {
           </div>
           <h3 className={`relative z-10 max-w-md ${TITLE_CLASS}`}>
             <span className="text-white">Inbox, spam, or missing. </span>
-            <span className="text-white/60">One send, eight verdicts.</span>
+            <span className="text-white/60">One test, eight answers.</span>
           </h3>
           <p className={`relative z-10 mt-4 max-w-sm ${BODY_CLASS} text-white/70`}>
-            Every provider inbox waiting on your email — landed, filtered, or missing, provider
-            by provider.
+            We send your test to eight mail apps and show where each one puts it — inbox,
+            spam, or missing.
           </p>
         </article>
 
         {/* Provider icons — large grey marks only, drifting diagonally */}
         <article className={`${CARD_CLASS} relative flex flex-col overflow-hidden p-6 sm:p-8`}>
-          <TwoToneTitle strong="Eight inboxes." muted="One test address." />
+          <TwoToneTitle strong="Eight mail apps." muted="One test address." />
           <p className="sr-only">
             Tested across {PROVIDERS.map((provider) => provider.label).join(", ")}.
           </p>
@@ -124,7 +124,7 @@ export function CheckerBento() {
 
         {/* Verdict colours — full-bleed horizontal patches only */}
         <article className={`${CARD_CLASS} relative flex flex-col overflow-hidden p-6 sm:p-8`}>
-          <TwoToneTitle strong="Reading the result." muted="Three verdicts." />
+          <TwoToneTitle strong="Reading the result." muted="Three results." />
           <div aria-hidden className="-mx-6 -mb-6 mt-6 flex flex-1 flex-col sm:-mx-8 sm:-mb-8">
             {VERDICTS.map((verdict) => (
               <span key={verdict.name} className={`h-16 w-full flex-1 ${verdict.swatch}`} />
@@ -134,10 +134,10 @@ export function CheckerBento() {
 
         {/* Fix it before you send — wide card with segmented CTA */}
         <article className={`${CARD_CLASS} relative flex flex-col p-6 sm:p-8 md:col-span-2`}>
-          <TwoToneTitle strong="Fix it before you send." muted="Warm up, validate, then send." />
+          <TwoToneTitle strong="Fix it before you send." muted="Fix it, test it, send it." />
           <p className={`${BODY_CLASS} mt-4 max-w-xl text-black/55 dark:text-white/55`}>
-            A spam verdict is a signal, not a dead end — warm the address, clean the list, and
-            check again before the real campaign.
+            If it lands in spam, don&apos;t worry — fix the flagged bits, clean your list, warm up
+            your sending address, and test again before the real send.
           </p>
           <div className="mt-8">
             <Link
