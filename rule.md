@@ -6,7 +6,6 @@
 > frequently and may differ from older notes, summaries, or screenshots.
 >
 > Scope: the Next.js site at the repo root (`app/`, `components/landing/`, `components/ui/`).
-> The `carbon-side-project/` folder is a separate IBM Carbon experiment and does **not** follow these rules.
 
 ---
 
