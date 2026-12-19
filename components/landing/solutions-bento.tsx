@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { useDarkTheme } from "@/lib/use-dark-theme";
 import { useState, type CSSProperties, type ReactNode } from "react";
 type SolutionCard = {
   title: string;
@@ -48,6 +49,7 @@ type BoxProps = { x: number; y: number; z?: number; w: number; h: number };
 
 /** A dotted-outline box centred on (x, y); every visible edge is dotted. */
 function Box({ x, y, z = 0, w, h }: BoxProps) {
+  const dark = useDarkTheme();
   const a = w / 2;
   const top = z + h;
   const tN = iso(x - a, y - a, top);
@@ -60,10 +62,10 @@ function Box({ x, y, z = 0, w, h }: BoxProps) {
 
   return (
     <g>
-      {/* Opaque faces (card-white) so stacked boxes behind never show through */}
-      <path {...BOX_DOTS} fill="#171717" stroke="none" d={line([tW, tS, bS, bW])} />
-      <path {...BOX_DOTS} fill="#171717" stroke="none" d={line([tS, tE, bE, bS])} />
-      <path {...BOX_DOTS} fill="#171717" stroke="none" d={line([tW, tN, tE, tS])} />
+      {/* Opaque faces (card-grey) so stacked boxes behind never show through */}
+      <path {...BOX_DOTS} fill={dark ? "#171717" : "#F4F4F5"} stroke="none" d={line([tW, tS, bS, bW])} />
+      <path {...BOX_DOTS} fill={dark ? "#171717" : "#F4F4F5"} stroke="none" d={line([tS, tE, bE, bS])} />
+      <path {...BOX_DOTS} fill={dark ? "#171717" : "#F4F4F5"} stroke="none" d={line([tW, tN, tE, tS])} />
       <path {...BOX_DOTS} stroke="rgba(0,82,255,0.55)" d={`${line([tE, bE, bS, bW, tW])}${line([tS, bS])}`} />
       {/* Back edges are dimmer, front edges of the top face catch the light */}
       <path {...BOX_DOTS} stroke="rgba(0,82,255,0.7)" d={line([tW, tN, tE])} />
@@ -187,36 +189,36 @@ const SOLUTIONS: SolutionCard[] = [
   {
     title: "Email Validator",
     description:
-      "Catch bad addresses before they hit your list—syntax, MX, disposable, and catch-all checks in one pass.",
+      "Check syntax, mail-server records, disposable status, and catch-all behavior before adding addresses to a list.",
     hoverLabel: "Check a list",
-    href: "#placement",
+    href: "/products/validator",
     art: <ArtValidator />,
     artClassName: "top-[42%] left-[32%] h-[118%] w-[118%]",
   },
   {
     title: "Domain Warmup",
     description:
-      "Ramp domains from cold to trusted with engaged traffic, paced sends, and steady inbox reputation.",
+      "Ramp up sending volume gradually so providers see a steady, consistent sending history.",
     hoverLabel: "Start warmup",
-    href: "#placement",
+    href: "/products/warmup",
     art: <ArtWarmup />,
     // Higher in the card so the ramp isn't clipped at the bottom
     artClassName: "top-[18%] left-[6%] h-[115%] w-[125%]",
   },
   {
-    title: "Deliverability Placement",
+    title: "Inbox Placement",
     description:
-      "See where mail lands across providers so you know what reaches primary, spam, or nowhere.",
-    hoverLabel: "View placement",
-    href: "#placement",
+      "See whether your messages land in the inbox, a secondary tab, or spam. Results aren't available in the demo yet.",
+    hoverLabel: "Run a placement test",
+    href: "/products/checker",
     art: <ArtPlacement />,
     // Shift up so trays and marks stay in frame
     artClassName: "top-[16%] left-[8%] h-[118%] w-[124%]",
   },
   {
-    title: "Pre Warmed Emails",
+    title: "Pre-warmed Inboxes",
     description:
-      "Start from inboxes that already have history—skip the wait and send with established trust.",
+      "Inboxes that already have a sending history, so your team can start sending sooner.",
     hoverLabel: "See warmed inboxes",
     href: "#placement",
     art: <ArtPreWarmed />,
@@ -231,7 +233,7 @@ export function SolutionsBento() {
     <div className="mx-6 mt-10 grid gap-0.5 md:mt-12 md:grid-cols-4 md:gap-[3px]">
       {SOLUTIONS.map((item) => {
         const active = activeTitle === item.title;
-        const isSoon = item.title === "Pre Warmed Emails";
+        const isSoon = item.title === "Pre-warmed Inboxes";
 
         return (
           <article
@@ -263,8 +265,8 @@ export function SolutionsBento() {
             }}
             className={`group relative isolate flex aspect-square flex-col overflow-hidden p-5 sm:p-6 ${
               isSoon
-                ? "bg-[#01040d]"
-                : "bg-[#171717] group-data-[active=true]:shadow-[0_0_28px_rgba(0,82,255,0.35)]"
+                ? "bg-[#EAF1FF] dark:bg-[#01040d]"
+                : "bg-[#F4F4F5] dark:bg-[#171717] group-data-[active=true]:shadow-[0_0_28px_rgba(0,82,255,0.25)]"
             }`}
           >
             {/* Light that follows the pointer */}
@@ -282,7 +284,7 @@ export function SolutionsBento() {
                   className="absolute inset-0 opacity-35"
                   style={{
                     backgroundImage:
-                      "radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.4px)",
+                      "radial-gradient(rgba(0,82,255,0.20) 1px, transparent 1.4px)",
                     backgroundSize: "10px 10px",
                   }}
                 />
@@ -294,25 +296,25 @@ export function SolutionsBento() {
 
             {isSoon ? (
               <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-                <span className="font-[family-name:var(--font-manrope)] text-xl font-medium tracking-tight text-white">
+                <span className="font-[family-name:var(--font-manrope)] text-xl font-medium tracking-tight text-black dark:text-white">
                   Available Soon
                 </span>
               </div>
             ) : null}
 
             <div className={`relative z-10 flex min-h-0 flex-1 flex-col ${isSoon ? "opacity-35" : ""}`}>
-              <p className="font-[family-name:var(--font-manrope)] text-lg font-medium tracking-tight text-white sm:text-xl">
+              <p className="font-[family-name:var(--font-manrope)] text-lg font-medium tracking-tight text-black dark:text-white sm:text-xl">
                 {item.title}
               </p>
-              <p className="mt-3 max-w-[13.5rem] pb-14 text-sm leading-relaxed text-white/60 sm:max-w-[14.5rem]">
+              <p className="mt-3 max-w-[13.5rem] pb-14 text-sm leading-relaxed text-black/60 dark:text-white/60 sm:max-w-[14.5rem]">
                 {item.description}
               </p>
             </div>
 
             <div
-              className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-3 items-end justify-between bg-gradient-to-t from-[#171717] via-[#171717]/85 to-transparent px-5 pt-10 pb-5 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100 sm:px-6 sm:pb-6 ${isSoon ? "hidden" : ""}`}
+              className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-3 items-end justify-between bg-gradient-to-t from-[#F4F4F5] via-[#F4F4F5]/85 dark:from-[#171717] dark:via-[#171717]/85 to-transparent px-5 pt-10 pb-5 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100 sm:px-6 sm:pb-6 ${isSoon ? "hidden" : ""}`}
             >
-              <p className="pr-16 text-sm font-medium text-white">{item.hoverLabel}</p>
+              <p className="pr-16 text-sm font-medium text-black dark:text-white">{item.hoverLabel}</p>
             </div>
 
             {!isSoon ? (

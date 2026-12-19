@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import RodBackground from "@/components/landing/rod-background";
 
-const LINE = "Know where your email lands.";
+const LINE = "Check your list. Send with confidence.";
 
 export function Hero() {
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -194,7 +194,7 @@ export function Hero() {
   return (
     <section
       id="solutions"
-      className="relative -mt-[2.2rem] flex min-h-dvh w-full flex-col border-b border-white/10 bg-transparent"
+      className="relative -mt-[2.2rem] flex min-h-dvh w-full flex-col border-b border-black/10 bg-transparent dark:border-white/10"
     >
       <style>{`
         html:not([data-hero-ready]):not([data-loader-settled]) [data-site-header] {
@@ -215,8 +215,8 @@ export function Hero() {
       {sceneReady
         ? createPortal(
             <div ref={sceneRef} data-hero-scene className="pointer-events-none fixed inset-0 z-0">
-              <RodBackground bg="bg-[#05070D]" className="z-0" paused={scenePaused} />
-              <div ref={sceneVeilRef} data-hero-scene-veil className="absolute inset-0 bg-[#05070D]" />
+              <RodBackground bg="bg-white dark:bg-[#05070D]" className="z-0" paused={scenePaused} />
+              <div ref={sceneVeilRef} data-hero-scene-veil className="absolute inset-0 bg-white dark:bg-[#05070D]" />
             </div>,
             document.body,
           )
@@ -224,12 +224,12 @@ export function Hero() {
 
       <div className="relative z-10 flex min-h-dvh w-full flex-col">
         <div className="mt-auto w-full md:max-w-[50vw]">
-          <div className="border-b border-white/15">
+          <div className="border-b border-black/15 dark:border-white/15">
             <div className="overflow-hidden px-6 pt-5 pb-4 sm:px-8 sm:pb-5">
               <h1
                 ref={headingRef}
                 data-hero-heading
-                className="font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight text-white sm:text-4xl sm:leading-[1.08]"
+                className="font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight text-black dark:text-white sm:text-4xl sm:leading-[1.08]"
               >
                 {LINE}
               </h1>
@@ -251,20 +251,20 @@ export function Hero() {
                 size="sm"
                 nativeButton={false}
                 render={<a href="#verify" />}
-                className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-white px-3 font-[family-name:var(--font-overused-grotesk)] text-sm font-normal tracking-tight text-black opacity-0 shadow-none hover:bg-white/90 sm:h-10 sm:px-4 sm:text-base"
+                className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-black px-3 font-[family-name:var(--font-overused-grotesk)] text-sm font-normal tracking-tight text-white opacity-0 shadow-none hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 sm:h-10 sm:px-4 sm:text-base"
               >
                 {/* blue bookend at the trailing edge, matching the button after it */}
                 <span aria-hidden className="absolute inset-y-0 -right-3 w-1.5 bg-[#0052ff]" />
-                Get Started
-                <ArrowUpRightNudge className="text-[#0052ff]" />
+                Check an email
+                <ArrowUpRightNudge className="text-white dark:text-[#0052FF]" />
               </Button>
               <Button
                 size="sm"
                 nativeButton={false}
-                render={<a href="#pricing" />}
+                render={<a href="/pricing" />}
                 className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-[#0052ff] px-4 font-[family-name:var(--font-overused-grotesk)] text-sm font-normal tracking-tight text-white opacity-0 shadow-none hover:bg-[#0047db] sm:h-10 sm:px-5 sm:text-base"
               >
-                Contact Sales
+                See pricing
                 {/* blue bookend, detached so it reads as its own accent */}
                 <span aria-hidden className="absolute inset-y-0 -right-3 w-1.5 bg-[#0052ff]" />
               </Button>
@@ -298,7 +298,12 @@ function spawnDust(layer: HTMLDivElement) {
     dot.style.width = `${size}px`;
     dot.style.height = `${size}px`;
     dot.style.borderRadius = "999px";
-    dot.style.background = index % 3 === 0 ? "#FFFFFF" : "#0052ff";
+    dot.style.background =
+      index % 3 === 0
+        ? document.documentElement.classList.contains("dark")
+          ? "#FFFFFF"
+          : "#0A0A0A"
+        : "#0052ff";
     dot.style.pointerEvents = "none";
     layer.appendChild(dot);
     nodes.push(dot);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useDarkTheme } from "@/lib/use-dark-theme";
 
 // Top edge of the wave as [x, y] fractions of the canvas, traced left to right.
 const RIDGE = [
@@ -8,7 +9,11 @@ const RIDGE = [
   [0.57, 0.72], [0.66, 0.55], [0.75, 0.36], [0.82, 0.14], [0.89, 0.05], [1.15, 0],
 ];
 
-const COLORS = [
+const COLORS_LIGHT = [
+  "#0052FF", "#0052FF", "#0052FF", "#2E72FF", "#003BB8",
+  "#66A0FF", "#7AA5FF", "#A8D4FF", "#C9DCFF",
+];
+const COLORS_DARK = [
   "#0052FF", "#0052FF", "#0052FF", "#2E72FF", "#003BB8",
   "#001F66", "#000000", "#66A0FF", "#A8D4FF",
 ];
@@ -30,7 +35,8 @@ function seeded(seed: number) {
   };
 }
 
-function paintLayers(width: number, height: number, dpr: number) {
+function paintLayers(width: number, height: number, dpr: number, dark: boolean) {
+  const COLORS = dark ? COLORS_DARK : COLORS_LIGHT;
   const rand = seeded(42);
   const unit = Math.max(width, 800) / 1164;
   const layers = Array.from({ length: 3 }, () => {
@@ -75,8 +81,8 @@ function paintLayers(width: number, height: number, dpr: number) {
       ctx.lineTo(endX, endY);
       ctx.stroke();
 
-      // thin white highlight gives each rod its glossy 3D edge
-      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      // thin white highlight gives each rod its glossy 3D edge (visible over blue rods)
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.55)";
       ctx.lineWidth = 0.8 * unit;
       ctx.beginPath();
       ctx.moveTo(x + 1.4 * unit, y);
@@ -84,7 +90,7 @@ function paintLayers(width: number, height: number, dpr: number) {
       ctx.stroke();
 
       if (rand() > 0.55) {
-        ctx.fillStyle = "#FFFFFF";
+        ctx.fillStyle = dark ? "#FFFFFF" : "#003BB8";
         ctx.fillRect(x - 1.5 * unit, y - 1.5 * unit, 3.5 * unit, 3.5 * unit);
       }
     }
@@ -103,6 +109,7 @@ export default function RodBackground({
   /** Tailwind bg utility for the canvas base (the artwork is painted over it). */
   bg?: string;
 }) {
+  const dark = useDarkTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
@@ -136,7 +143,7 @@ export default function RodBackground({
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      layers = paintLayers(width, height, dpr);
+      layers = paintLayers(width, height, dpr, dark);
       draw();
     };
 
@@ -161,7 +168,7 @@ export default function RodBackground({
       observer.disconnect();
       visibility.disconnect();
     };
-  }, []);
+  }, [dark]);
 
   return (
     <canvas

@@ -17,8 +17,8 @@
   --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
   --font-heading: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
-  --color-surface: #100f0c;
-  --color-elevated: #111111;
+  --color-surface: #f4f4f5;
+  --color-elevated: #ffffff;
   --color-highlight: var(--highlight);
   --color-glow: var(--glow);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -92,9 +92,25 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Theme-switching helpers for inline styles (dotted rules, scroll fills) */
+  --dot-line: rgb(0 0 0 / 0.16);
+  --dot-line-strong: rgb(0 0 0 / 0.2);
+  --heading-fill: #000000;
+  --heading-rest: rgb(0 0 0 / 0.28);
+  --inactive-title: rgb(0 0 0 / 0.35);
+  --api-grey: #f4f4f5;
+  --hl-hi: rgb(0 0 0 / 0.9);
+  --hl-edge: rgb(0 0 0 / 0.65);
+  --hl-mid: rgb(0 0 0 / 0.4);
+  --hl-lo: rgb(0 0 0 / 0.22);
 }
 
+/* Dark theme tokens (the original dark design). The inline script in
+   app/layout.tsx toggles `.dark` from prefers-color-scheme pre-paint and
+   follows OS changes live, both ways. Components pair light utilities
+   with `dark:` variants; inline dotted/fill styles use the vars below. */
 .dark {
+  color-scheme: dark;
   --background: #05070d;
   --foreground: #f5f5f5;
   --card: #100f0c;
@@ -129,6 +145,16 @@
   --sidebar-ring: #333333;
   --highlight: color-mix(in oklab, #ffffff 8%, transparent);
   --glow: color-mix(in oklab, #1a6bff 22%, transparent);
+  --dot-line: rgb(255 255 255 / 0.16);
+  --dot-line-strong: rgb(255 255 255 / 0.2);
+  --heading-fill: #ffffff;
+  --heading-rest: rgb(255 255 255 / 0.28);
+  --inactive-title: rgb(255 255 255 / 0.35);
+  --api-grey: #171717;
+  --hl-hi: #ffffff;
+  --hl-edge: rgb(255 255 255 / 0.9);
+  --hl-mid: rgb(255 255 255 / 0.55);
+  --hl-lo: rgb(255 255 255 / 0.28);
 }
 
 @layer base {
@@ -137,7 +163,8 @@
   }
   html {
     @apply font-sans;
-    color-scheme: dark;
+    background-color: var(--background);
+    color-scheme: light dark;
   }
 }
 
@@ -146,7 +173,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(160deg, #111111 0%, #100f0c 45%, #0a0a0a 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f4f4f5 45%, #eceff5 100%);
 }
 
 .grain-panel::before {
@@ -160,10 +187,19 @@
 }
 
 .glass-panel {
-  border: 1px solid rgb(255 255 255 / 0.07);
-  background: rgb(16 15 12 / 0.52);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  background: rgb(255 255 255 / 0.62);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.dark .grain-panel {
+  background: linear-gradient(160deg, #111111 0%, #100f0c 45%, #0a0a0a 100%);
+}
+
+.dark .glass-panel {
+  border-color: rgb(255 255 255 / 0.07);
+  background: rgb(16 15 12 / 0.52);
 }
 
 @keyframes blue-gradient-pan-text {
@@ -229,12 +265,12 @@ h1 .blue-grain-text,
   background-color: #0052ff;
   background-attachment: fixed;
   background-image:
-    linear-gradient(to bottom, #000000 0%, #000000 18%, #030403 24%, #081008 30%, #101810 36%, #182818 42%, #244830 48%, #306838 54%, #39ff14 62%, #30a858 68%, #2890a0 74%, #2068c0 80%, #1248e8 86%, #0052ff 94%, #0052ff 100%),
-    linear-gradient(to bottom, #000000 0%, #000000 40%, #030403 44%, #081008 48%, #102018 52%, #183828 56%, #22c55e 60%, #1e9860 64%, #1878a8 68%, #1058d0 72%, #0052ff 78%, #0052ff 100%),
-    linear-gradient(to bottom, #000000 0%, #000000 32%, #040604 36%, #0a100c 40%, #121810 44%, #1a3020 48%, #285038 52%, #4ade80 60%, #3ab070 66%, #2c88a8 72%, #1e60d0 78%, #0052ff 88%, #0052ff 100%),
-    linear-gradient(to bottom, #000000 0%, #000000 20%, #040604 26%, #0a1410 32%, #122018 38%, #1a3830 44%, #245848 50%, #00e676 58%, #1eb888 66%, #1890b8 74%, #1068dc 82%, #0052ff 92%, #0052ff 100%),
-    linear-gradient(to bottom, #000000 0%, #000000 44%, #040604 48%, #0a120e 51%, #142818 54%, #1e4038 57%, #86efac 62%, #5ab888 66%, #3898b0 70%, #2078d8 74%, #0052ff 80%, #0052ff 100%),
-    linear-gradient(to bottom, #000000 0%, #000000 28%, #040806 34%, #0a1210 40%, #121c18 46%, #1a3830 52%, #2dd4bf 60%, #30a888 68%, #2880b8 76%, #1a58e0 84%, #0052ff 94%, #0052ff 100%);
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 18%, #eef3ff 30%, #d6e4ff 48%, #a8d4ff 62%, #7aa5ff 78%, #0052ff 94%, #0052ff 100%),
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 40%, #eef3ff 52%, #c9dcff 64%, #7aa5ff 74%, #0052ff 84%, #0052ff 100%),
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 32%, #eaf1ff 44%, #c9dcff 58%, #8fb3ff 70%, #2e72ff 82%, #0052ff 92%, #0052ff 100%),
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 20%, #eef3ff 34%, #d6e4ff 50%, #a8d4ff 64%, #5b8cff 76%, #0052ff 88%, #0052ff 100%),
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 44%, #eaf1ff 56%, #c9dcff 66%, #7aa5ff 76%, #0052ff 86%, #0052ff 100%),
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 28%, #eef3ff 40%, #d6e4ff 54%, #8fb3ff 68%, #2e72ff 80%, #0052ff 90%, #0052ff 100%);
   background-size: calc(var(--col) * (1 + var(--stripe-overlap))) 100dvh;
   background-position:
     calc(var(--col) * 0 - var(--col) * var(--stripe-overlap) * 0.5) 0,
@@ -247,11 +283,30 @@ h1 .blue-grain-text,
 }
 
 .hero-column-pattern {
+  background: #ffffff;
+}
+
+.dark .hero-column-pattern {
   background: #02030a;
 }
 
 .hero-column {
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffffff calc(12% + var(--shift)),
+    #eaf1ff calc(30% + var(--shift)),
+    #c9dcff calc(44% + var(--shift)),
+    #7aa5ff calc(58% + var(--shift)),
+    #2e72ff calc(72% + var(--shift)),
+    #0052ff calc(88% + var(--shift)),
+    #0047db 100%
+  );
+}
+
+.dark .hero-column {
+  border-right-color: rgba(255, 255, 255, 0.16);
   background: linear-gradient(
     to bottom,
     #02030a 0%,
@@ -640,10 +695,46 @@ h1 .blue-grain-text,
 .bento-sheen { animation: bento-sheen 4.6s ease-in-out infinite; }
 .bento-floaty { animation: bento-floaty 3.6s ease-in-out infinite alternate; }
 
+/* Warmup bento: provider tiles drifting slowly upward on a loop */
+@keyframes warmup-tile-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.warmup-tile-scroll { animation: warmup-tile-scroll 28s linear infinite; }
+
+/* Validator bento: integration tiles drifting slowly sideways on a loop */
+@keyframes bento-marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.bento-marquee-x { animation: bento-marquee-x 44s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bento-marquee-x { animation: none !important; }
+}
+
+/* Warmup bento band: radial gradient centred below the section, so the
+   boundary arcs upward (∩) and spreads over the whole band. Dissolved
+   multi-stop blend with no plateaus — white → pale blue tints → #0052FF →
+   deep navy → pure black — stretched over a tall ellipse so transitions
+   melt gradually; black runs the full top width, attached to the hero.
+   Dark mode: solid #05070D, no gradient. */
+.warmup-bento-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.82) 26%, rgba(0, 0, 0, 0.38) 48%, transparent 72%),
+    radial-gradient(ellipse 130% 95% at 50% 112%, #FFFFFF 0%, #FFFFFF 38%, #EAF1FF 46%, #D9E6FF 52%, #C9DCFF 58%, #A1C0FF 64%, #7AA5FF 70%, #3D7BFF 74%, #0052FF 78%, #0043CE 82%, #00349E 86%, #002980 90%, #001F62 93%, #010B26 96%, #000000 98%, #000000 100%),
+    linear-gradient(180deg, transparent 62%, #FFFFFF 92%);
+}
+.dark .warmup-bento-bg {
+  background-color: #05070d;
+  background-image: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bento-ring, .bento-flow, .bento-shard, .bento-streak,
   .bento-knob, .bento-fall, .bento-draw, .bento-pulsedot,
-  .bento-scan, .bento-drawline, .bento-headfade, .bento-sheen, .bento-floaty {
+  .bento-scan, .bento-drawline, .bento-headfade, .bento-sheen, .bento-floaty,
+  .warmup-tile-scroll {
     animation: none !important;
   }
 }
@@ -672,6 +763,22 @@ h1 .blue-grain-text,
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Shared legal pages: compact Inter typography and consistent reading width. */
+.legal-policy article > div { max-width: 56rem; }
+.legal-policy article h1,
+.legal-policy article h2,
+.legal-policy article p,
+.legal-policy article li {
+  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif !important;
+}
+.legal-policy article h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); letter-spacing: -0.045em; }
+.legal-policy article h2 { font-size: clamp(1.25rem, 2.5vw, 1.65rem); letter-spacing: -0.025em; }
+.legal-policy article > div > p:nth-of-type(2) { font-size: 1rem; line-height: 1.7; }
+.legal-policy article section { margin-top: 2.25rem !important; }
+.legal-policy article section p,
+.legal-policy article section li { font-size: 0.9375rem; line-height: 1.72; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;
@@ -733,17 +840,6 @@ h1 .blue-grain-text,
 
 .animate-loaderLetter {
   animation: loaderLetter 3s infinite;
-}
-
-@media (prefers-color-scheme: dark) {
-  .animate-loaderCircle {
-    box-shadow:
-      0 6px 12px 0 #4b5563 inset,
-      0 12px 18px 0 #6b7280 inset,
-      0 36px 36px 0 #9ca3af inset,
-      0 0 3px 1.2px rgba(107, 114, 128, 0.3),
-      0 0 6px 1.8px rgba(156, 163, 175, 0.2);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

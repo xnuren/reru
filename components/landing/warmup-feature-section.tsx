@@ -14,7 +14,7 @@ function Art({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 160 160"
-      className="pointer-events-none absolute -right-[18%] -bottom-[38%] h-[135%] w-auto text-white/25"
+      className="pointer-events-none absolute -right-[18%] -bottom-[38%] h-[135%] w-auto text-black/25 dark:text-white/25"
       fill="none"
       stroke="currentColor"
       strokeWidth="1"
@@ -40,9 +40,9 @@ const ProgressChartArt = (
       strokeOpacity="0.9"
     />
     {/* Completed first 10% (solid, bright) */}
-    <path d="M16 128L32 123" stroke="#ffffff" strokeDasharray="none" strokeWidth="1.6" />
+    <path d="M16 128L32 123" stroke="#0052FF" strokeDasharray="none" strokeWidth="1.6" />
     {/* Progress endpoint marker */}
-    <circle cx="32" cy="123" r="3" fill="#ffffff" stroke="none" />
+    <circle cx="32" cy="123" r="3" fill="#0052FF" stroke="none" />
   </Art>
 );
 
@@ -84,9 +84,9 @@ const CalendarArt = (
 );
 
 const CARDS = [
-  { index: "01", title: "Warmed since day one", art: ProgressChartArt },
-  { index: "02", title: "Enhanced sender reputation", art: MedalArt },
-  { index: "03", title: "Trackable day by day", art: CalendarArt },
+  { index: "01", title: "Start warming up right away", art: ProgressChartArt },
+  { index: "02", title: "Build a steady sending history", art: MedalArt },
+  { index: "03", title: "Track progress over time", art: CalendarArt },
 ];
 
 /** Decorative curve, not live data. Coordinates are in a 100 x 100 box. */
@@ -114,7 +114,7 @@ linear-gradient(
 ),
 linear-gradient(
   180deg,
-  #000000 0%,
+  #010b26 0%,
   #010b26 30%,
   #00349e 58%,
   #0052FF 82%,
@@ -125,8 +125,8 @@ linear-gradient(
       }}
     >
       <div className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.16em] text-white uppercase`}>
-        <p className="border-b border-dashed border-white/15 pb-8">Warmup volume</p>
-        <p className="pt-8">Email Delivered</p>
+        <p className="border-b border-dashed border-white/15 pb-8">Daily warmup volume</p>
+        <p className="pt-8">Emails sent</p>
       </div>
 
       <div className="relative mt-10 mb-8 flex-1" aria-hidden>
@@ -206,7 +206,7 @@ export function WarmupFeatureSection() {
       ref={sectionRef}
       id="warmup"
       aria-label="Domain warmup"
-      className="relative scroll-mt-10 bg-[#05070D] text-white lg:h-[180vh]"
+      className="relative scroll-mt-10 bg-white text-black dark:bg-[#05070D] dark:text-white lg:h-[180vh]"
     >
       {/* Outer vertical dotted pairs running the full section height, aligned
           with the grid edges and continuing into the verify-action section below */}
@@ -225,7 +225,7 @@ export function WarmupFeatureSection() {
             className={`absolute inset-y-0 ${pos} w-px`}
             style={{
               backgroundImage:
-                "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                "repeating-linear-gradient(to bottom, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
             }}
           />
         ))}
@@ -252,7 +252,7 @@ export function WarmupFeatureSection() {
                 style={{
                   left,
                   backgroundImage:
-                    "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                    "repeating-linear-gradient(to bottom, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
                 }}
               />
             ))}
@@ -262,7 +262,7 @@ export function WarmupFeatureSection() {
                 className={`absolute inset-x-0 ${pos} h-px`}
                 style={{
                   backgroundImage:
-                    "repeating-linear-gradient(to right, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                    "repeating-linear-gradient(to right, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
                 }}
               />
             ))}
@@ -272,8 +272,8 @@ export function WarmupFeatureSection() {
             <h2 className="ml-8 py-8 font-[family-name:var(--font-manrope)] text-5xl leading-[1.05] font-medium tracking-tight xl:text-7xl">
               {/* Fill line by line: first line completes, then the second */}
               {[
-                { text: "Warmup,", progress: clamp01(headerProgress * 2) },
-                { text: "perfected.", progress: clamp01(headerProgress * 2 - 1) },
+                { text: "Warm up,", progress: clamp01(headerProgress * 2) },
+                { text: "then scale.", progress: clamp01(headerProgress * 2 - 1) },
               ].map((line) => {
                 const fill = `${line.progress * 100}%`;
                 return (
@@ -281,7 +281,7 @@ export function WarmupFeatureSection() {
                     key={line.text}
                     className="block"
                     style={{
-                      backgroundImage: `linear-gradient(90deg, #ffffff ${fill}, rgba(255,255,255,0.28) ${fill})`,
+                      backgroundImage: `linear-gradient(90deg, var(--heading-fill) ${fill}, var(--heading-rest) ${fill})`,
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       color: "transparent",
@@ -304,10 +304,10 @@ export function WarmupFeatureSection() {
             {CARDS.map((card) => (
               <li
                 key={card.index}
-                className="relative min-h-[176px] overflow-hidden bg-[#171717] p-6"
+                className="relative min-h-[176px] overflow-hidden bg-[#F4F4F5] dark:bg-[#171717] p-6"
               >
-                <span className="inline-flex items-center gap-1 bg-white px-1.5 py-1 font-mono text-[11px] leading-none text-black">
-                  <span aria-hidden className="size-1 bg-black" />
+                <span className="inline-flex items-center gap-1 bg-black px-1.5 py-1 font-mono text-[11px] leading-none text-white">
+                  <span aria-hidden className="size-1 bg-white" />
                   {card.index}
                 </span>
                 <h3 className="relative mt-4 max-w-[55%] text-lg leading-snug font-medium tracking-tight">
@@ -333,11 +333,11 @@ export function WarmupFeatureSection() {
             instead of cutting hard at the pinned viewport edges. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-28 bg-gradient-to-b from-[#05070D] to-transparent lg:block"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-28 bg-gradient-to-b from-white to-transparent dark:from-[#05070D] lg:block"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-28 bg-gradient-to-t from-[#05070D] to-transparent lg:block"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-28 bg-gradient-to-t from-white to-transparent dark:from-[#05070D] lg:block"
         />
       </div>
     </section>

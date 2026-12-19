@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Archivo_Narrow } from "next/font/google";
 import { Component as AiLoader } from "@/components/ui/ai-loader";
 import { SectionVerticals } from "@/components/landing/section-verticals";
+import { useDarkTheme } from "@/lib/use-dark-theme";
 const archivoNarrow = Archivo_Narrow({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -47,6 +48,7 @@ const PROVIDERS = [
 ] as const;
 
 export function SpamCheckSection() {
+  const dark = useDarkTheme();
   const [testEmail] = useState(() => `ft-${randomHex(8)}-${randomHex(8)}@reru.io`);
   const [copied, setCopied] = useState(false);
   const [checked, setChecked] = useState(false);
@@ -75,8 +77,8 @@ export function SpamCheckSection() {
   return (
     <section
       id="spam-check"
-      aria-label="Free spam checker"
-      className="relative isolate scroll-mt-10 overflow-hidden bg-[#05070D] "
+      aria-label="Spam checker demo"
+      className="relative isolate scroll-mt-10 overflow-hidden bg-white dark:bg-[#05070D] "
     >
 
       <div className="relative mx-auto w-full max-w-[calc(100%-2.5rem)] px-5 py-16 sm:max-w-[calc(100%-4rem)] sm:px-8 sm:py-20 md:max-w-[calc(100%-5rem)] md:px-10 md:py-24 ">
@@ -85,14 +87,16 @@ export function SpamCheckSection() {
           data-reveal
           className="relative -mx-5 px-8 pt-8 pb-24 text-left sm:-mx-8 sm:px-10 sm:pt-10 sm:pb-30 md:-mx-10 "
         >
-          {/* Black-to-blue gradient clipped inside the inner dotted frame:
-              black at the top, brand blue glowing at the bottom edge */}
+          {/* White-to-blue gradient clipped inside the inner dotted frame:
+              fades from white at the top (blending into the page) through
+              pale blue into brand blue glowing at the bottom edge */}
           <div
             aria-hidden
             className="absolute inset-6 overflow-hidden rounded-[18px] bg-[#0052FF]"
             style={{
-              backgroundImage:
-                "linear-gradient(180deg, #000000 0%, #05070D 30%, #03152E 52%, #00349e 72%, #0052FF 88%, #7aa5ff 100%)",
+              backgroundImage: dark
+                ? "linear-gradient(180deg, #000000 0%, #05070D 30%, #03152E 52%, #00349e 72%, #0052FF 88%, #7aa5ff 100%)"
+                : "linear-gradient(180deg, #ffffff 0%, #ffffff 12%, #eaf1ff 30%, #c9dcff 48%, #7aa5ff 68%, #2e72ff 84%, #0052ff 100%)",
             }}
           >
             <svg
@@ -116,11 +120,11 @@ export function SpamCheckSection() {
           </div>
 
           <div className="relative z-10 pl-2">
-          <h2 className="pt-4 font-[family-name:var(--font-manrope)] text-[26px] font-medium tracking-tight text-white sm:pt-0 sm:text-4xl">
-            Need a quick spam check?
+          <h2 className="pt-4 font-[family-name:var(--font-manrope)] text-[26px] font-medium tracking-tight text-black dark:text-white sm:pt-0 sm:text-4xl">
+            Test where your emails land
           </h2>
           <div className="mt-4">
-            <p className={`${archivoNarrow.className} text-sm text-white uppercase`}>We test across these inbox providers:</p>
+            <p className={`${archivoNarrow.className} text-sm text-black/70 dark:text-white/70 uppercase`}>Test placement across these inbox providers:</p>
             <ul className="mt-2 flex flex-nowrap items-center gap-x-3">
               {PROVIDERS.map((provider) => (
                 <li key={provider.src} className="flex items-center">
@@ -166,7 +170,7 @@ export function SpamCheckSection() {
               type="submit"
               className="group inline-flex h-12 items-center justify-center gap-1.5 bg-white px-4 font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
             >
-              Check Status
+              Start test
               <ArrowUpRight
                 className="size-5 text-[#0052ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden
@@ -175,21 +179,20 @@ export function SpamCheckSection() {
           </form>
 
           {checked && (
-            <p role="status" className="mt-4 text-sm leading-relaxed text-white/60">
+            <p role="status" className="mt-4 text-sm leading-relaxed text-white/80">
               Send a test email to{" "}
-              <span className="font-mono text-white">{testEmail}</span> from
-              your sending address — demo only, results are not generated yet.
+              <span className="font-mono text-white">{testEmail}</span> from your
+              sending address. This demo doesn&apos;t show placement results yet.
             </p>
           )}
 
           </div>
 
-          {/* Dashed frame lines (outer + inner), aligned flush at card edges */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 text-white/20"
-          >
-            {["top-0", "top-6", "bottom-6", "bottom-0"].map((pos) => (
+          {/* Dashed frame lines (outer + inner), aligned flush at card edges.
+              Outer lines sit on the white page; inner lines sit on the
+              white-to-blue panel — black dashes read on both ends. */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 text-black/20 dark:text-white/20">
+            {["top-0", "bottom-0"].map((pos) => (
               <span
                 key={pos}
                 className={`absolute inset-x-0 h-px ${pos}`}
@@ -199,14 +202,35 @@ export function SpamCheckSection() {
                 }}
               />
             ))}
-            {["left-0", "left-6", "right-6", "right-0"].map((pos) => (
+            {["left-0", "right-0"].map((pos) => (
               <span
                 key={pos}
                 className={`absolute inset-y-0 w-px ${pos}`}
                 style={{
-                 
-backgroundImage: `repeating-linear-gradient(to bottom, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)`,
-
+                  backgroundImage:
+                    "repeating-linear-gradient(to bottom, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)",
+                }}
+              />
+            ))}
+          </div>
+          <div aria-hidden className="pointer-events-none absolute inset-0 text-black/20 dark:text-white/20">
+            {["top-6", "bottom-6"].map((pos) => (
+              <span
+                key={pos}
+                className={`absolute inset-x-0 h-px ${pos}`}
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(to right, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)",
+                }}
+              />
+            ))}
+            {["left-6", "right-6"].map((pos) => (
+              <span
+                key={pos}
+                className={`absolute inset-y-0 w-px ${pos}`}
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(to bottom, currentColor 0px, currentColor 2px, transparent 2px, transparent 6px)",
                 }}
               />
             ))}

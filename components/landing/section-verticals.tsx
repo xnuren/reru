@@ -18,7 +18,7 @@ export function SectionVerticals({ fadeTop = false }: { fadeTop?: boolean }) {
           className={`absolute inset-y-0 ${pos} w-px`}
           style={{
             backgroundImage:
-              "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+              "repeating-linear-gradient(to bottom, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
           }}
         />
       ))}

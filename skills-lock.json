@@ -22,6 +22,20 @@
       "skillPath": "skills/hairline-create/SKILL.md",
       "source": "lucasmarkes/hairline",
       "sourceType": "github"
+    },
+    "inspiration-art-direction": {
+      "commit": "f278ff4d32f91fe4f75606f32d510042cefddf35",
+      "computedHash": "0fc1b6b9b236de6d0300a07738a8d2a2728dafe3e3499c22993bbf2304c7d854",
+      "skillPath": "skills/inspiration-art-direction/SKILL.md",
+      "source": "huseyingayiran/inspiration-skills",
+      "sourceType": "github"
+    },
+    "inspiration-brand-kit": {
+      "commit": "f278ff4d32f91fe4f75606f32d510042cefddf35",
+      "computedHash": "06a851e080afd339b52023ce03922e69d8a2e169874b2069bf197f0d4fafd6fd",
+      "skillPath": "skills/inspiration-brand-kit/SKILL.md",
+      "source": "huseyingayiran/inspiration-skills",
+      "sourceType": "github"
     }
   },
   "version": 2

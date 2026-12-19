@@ -29,8 +29,8 @@ function ResultRow({ label, value, delay }: { label: string; value: string; dela
       className="animate-write-in flex items-baseline justify-between gap-6 py-1.5"
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
     >
-      <span className={`${archivoNarrow.className} text-[12px] tracking-[0.08em] text-white/45 uppercase`}>{label}</span>
-      <span className="text-right text-sm text-white/85">{value}</span>
+      <span className={`${archivoNarrow.className} text-[12px] tracking-[0.08em] text-black/50 dark:text-white/50 uppercase`}>{label}</span>
+      <span className="text-right text-sm text-black/85 dark:text-white/85">{value}</span>
     </div>
   );
 }
@@ -53,10 +53,10 @@ function ResultCard({
   const yn = (v?: string) => (v ? (v.toLowerCase() === "yes" ? "Yes" : v.toLowerCase() === "no" ? "No" : v) : "—");
   const mxFailed = !!data && !data.mx_records?.length && !!data.mx_check?.detail?.includes("no MX");
   const disposable = mxFailed ? "Not checked" : yn(data?.disposable);
-  const heading = "mt-6 font-[family-name:var(--font-manrope)] text-lg font-medium tracking-tight text-white";
+  const heading = "mt-6 font-[family-name:var(--font-manrope)] text-lg font-medium tracking-tight text-black dark:text-white";
 
   return (
-    <div className="animate-pixel-in relative h-full bg-black p-6">
+    <div className="animate-pixel-in relative h-full bg-[#F4F4F5] p-6 dark:bg-black">
       {/* Film grain over the blue wash, same treatment as the warmup chart panel */}
       <div
         aria-hidden
@@ -67,21 +67,21 @@ function ResultCard({
         }}
       />
       {[
-        "inset-x-0 bottom-0 h-px [background-image:repeating-linear-gradient(to_right,rgba(255,255,255,0.16)_0px,rgba(255,255,255,0.16)_2px,transparent_2px,transparent_8px)]",
-        "inset-y-0 left-0 w-px [background-image:repeating-linear-gradient(to_bottom,rgba(255,255,255,0.16)_0px,rgba(255,255,255,0.16)_2px,transparent_2px,transparent_8px)]",
-        "inset-y-0 right-0 w-px [background-image:repeating-linear-gradient(to_bottom,rgba(255,255,255,0.16)_0px,rgba(255,255,255,0.16)_2px,transparent_2px,transparent_8px)]",
+        "inset-x-0 bottom-0 h-px text-black/20 dark:text-white/20 [background-image:repeating-linear-gradient(to_right,currentColor_0px,currentColor_2px,transparent_2px,transparent_8px)]",
+        "inset-y-0 left-0 w-px text-black/20 dark:text-white/20 [background-image:repeating-linear-gradient(to_bottom,currentColor_0px,currentColor_2px,transparent_2px,transparent_8px)]",
+        "inset-y-0 right-0 w-px text-black/20 dark:text-white/20 [background-image:repeating-linear-gradient(to_bottom,currentColor_0px,currentColor_2px,transparent_2px,transparent_8px)]",
       ].map((edge) => (
         <span key={edge} aria-hidden className={`absolute ${edge}`} />
       ))}
       {/* Corner marks: T at the top corners, ⊥ at the bottom corners */}
-      <span aria-hidden className="absolute top-0 left-0 h-px w-[18px] -translate-x-1/2 bg-white/60" />
-      <span aria-hidden className="absolute top-0 left-0 h-[9px] w-px bg-white/60" />
-      <span aria-hidden className="absolute top-0 right-0 h-px w-[18px] translate-x-1/2 bg-white/60" />
-      <span aria-hidden className="absolute top-0 right-0 h-[9px] w-px bg-white/60" />
-      <span aria-hidden className="absolute bottom-0 left-0 h-px w-[18px] -translate-x-1/2 bg-white/60" />
-      <span aria-hidden className="absolute bottom-0 left-0 h-[9px] w-px bg-white/60" />
-      <span aria-hidden className="absolute right-0 bottom-0 h-px w-[18px] translate-x-1/2 bg-white/60" />
-      <span aria-hidden className="absolute right-0 bottom-0 h-[9px] w-[2px] bg-white/80" />
+      <span aria-hidden className="absolute top-0 left-0 h-px w-[18px] -translate-x-1/2 bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute top-0 left-0 h-[9px] w-px bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute top-0 right-0 h-px w-[18px] translate-x-1/2 bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute top-0 right-0 h-[9px] w-px bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute bottom-0 left-0 h-px w-[18px] -translate-x-1/2 bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute bottom-0 left-0 h-[9px] w-px bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute right-0 bottom-0 h-px w-[18px] translate-x-1/2 bg-black/40 dark:bg-white/60" />
+      <span aria-hidden className="absolute right-0 bottom-0 h-[9px] w-[2px] bg-black/50 dark:bg-white/80" />
       <div className="animate-write-in -mx-6 -mt-6 mb-5 bg-[#0052FF] px-6 py-4">
         <p className="min-w-0 flex-1 truncate text-lg font-medium text-white uppercase">
           {displayEmail || "No email checked yet"}
@@ -89,7 +89,7 @@ function ResultCard({
       </div>
 
       {error ? (
-        <p className="animate-write-in mt-5 text-sm leading-relaxed text-white/55">{error}</p>
+        <p className="animate-write-in mt-5 text-sm leading-relaxed text-black/60 dark:text-white/60">{error}</p>
       ) : data ? (
         <>
           <h3 className={`${heading} animate-write-in`} style={{ animationDelay: "45ms" }}>
@@ -107,7 +107,7 @@ function ResultCard({
           <ResultRow label="MX Records" value={data?.mx_records ? `${data.mx_records.length} records` : "—"} delay={360} />
           {data?.mx_check?.detail ? (
             <p
-              className="animate-write-in mt-2 text-xs leading-relaxed break-words text-white/40"
+              className="animate-write-in mt-2 text-xs leading-relaxed break-words text-black/50 dark:text-white/50"
               style={{ animationDelay: "405ms" }}
             >
               {data.mx_check.detail}
@@ -160,7 +160,7 @@ export function VerifyActionSection() {
       if (!res.ok) throw new Error(`Validator responded ${res.status}`);
       setApiData((await res.json()) as ValidateResponse);
     } catch {
-      setApiError("Couldn't reach the validator. Check the API is running, then try again.");
+      setApiError("Couldn't reach the validator. Make sure the API is running, then try again.");
     } finally {
       const wait = Math.max(0, 900 - (Date.now() - started));
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
@@ -171,7 +171,7 @@ export function VerifyActionSection() {
   return (
     <section
       id="verify-action"
-      className="relative isolate flex min-h-svh scroll-mt-10 flex-col overflow-hidden bg-[#05070D]"
+      className="relative isolate flex min-h-svh scroll-mt-10 flex-col overflow-hidden bg-white dark:bg-[#05070D]"
     >
 
       <div className="relative mx-auto flex w-full max-w-[calc(100%-2.5rem)] flex-1 flex-col justify-end px-5 py-20 sm:max-w-[calc(100%-4rem)] sm:px-8 sm:py-24 md:max-w-[calc(100%-5rem)] md:px-10 md:py-28">
@@ -183,26 +183,26 @@ export function VerifyActionSection() {
             className="relative -ml-10 h-px w-screen sm:-ml-16 md:-ml-20"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(to right, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                "repeating-linear-gradient(to right, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
             }}
           />
 
           <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-12">
             <div className="flex w-full max-w-3xl flex-col items-start">
-          <h2 className="mt-8 max-w-2xl font-[family-name:var(--font-manrope)] text-3xl leading-[1.08] font-medium tracking-tight text-pretty text-white sm:text-4xl md:text-5xl md:leading-[1.06]">
-            Discover it in action — verify an email address.
+          <h2 className="mt-8 max-w-2xl font-[family-name:var(--font-manrope)] text-3xl leading-[1.08] font-medium tracking-tight text-pretty text-black dark:text-white sm:text-4xl md:text-5xl md:leading-[1.06]">
+            Check an email before it reaches your list.
           </h2>
 
           <p
-            className={`${archivoNarrow.className} mt-5 max-w-xl text-left text-[12px] leading-relaxed tracking-[0.08em] text-white/40 uppercase sm:text-sm`}
+            className={`${archivoNarrow.className} mt-5 max-w-xl text-left text-[12px] leading-relaxed tracking-[0.08em] text-black/40 dark:text-white/40 uppercase sm:text-sm`}
           >
-            Enter an email address below to test our email verification and reverse email lookup
-            tool for free, instantly and without registration.
+            We test syntax, mail-server records, and deliverability signals. Try one address
+            free, no account needed.
           </p>
 
           <form
             onSubmit={onSubmit}
-            className="mt-20 flex h-12 w-full max-w-xl items-stretch bg-white sm:mt-24"
+            className="mt-20 flex h-12 w-full max-w-xl items-stretch bg-[#F4F4F5] dark:bg-white sm:mt-24"
           >
             <label htmlFor="verify-action-email" className="sr-only">
               Email address
@@ -240,7 +240,7 @@ export function VerifyActionSection() {
               onClick={() => {
                 if (btnRef.current) setBtnWidth(btnRef.current.offsetWidth);
               }}
-              className={`group relative inline-flex h-full items-center justify-center gap-1.5 overflow-hidden bg-white font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-black transition-[width,border-radius] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] motion-reduce:transition-none ${
+              className={`group relative inline-flex h-full items-center justify-center gap-1.5 overflow-hidden bg-black font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-white transition-[width,border-radius] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] motion-reduce:transition-none ${
                 loading ? "w-12 rounded-full px-0" : "rounded-none px-5"
               }`}
               style={btnWidth ? { width: loading ? 48 : btnWidth } : undefined}
@@ -252,13 +252,13 @@ export function VerifyActionSection() {
               >
                 Check Email
                 <ArrowUpRight
-                  className="size-5 text-[#0052ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="size-5 text-[#7aa5ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden
                 />
               </span>
               <Loader2
                 aria-hidden
-                className={`absolute size-5 text-[#0052FF] transition-opacity duration-300 ${
+                className={`absolute size-5 text-white transition-opacity duration-300 ${
                   loading ? "animate-spin opacity-100 delay-150 motion-reduce:animate-none" : "opacity-0"
                 }`}
               />
@@ -268,16 +268,17 @@ export function VerifyActionSection() {
           {result ? (
             <p
               role="status"
-              className={`mt-5 max-w-xl text-sm leading-relaxed ${result.ok ? "text-white/70" : "text-white/55"}`}
+              className={`mt-5 max-w-xl text-sm leading-relaxed ${result.ok ? "text-black/70" : "text-black/55"}`}
             >
               {result.message}
             </p>
           ) : null}
 
           <p
-            className={`${archivoNarrow.className} mt-4 text-[12px] leading-relaxed tracking-[0.08em] text-white/40 uppercase`}
+            className={`${archivoNarrow.className} mt-4 text-[12px] leading-relaxed tracking-[0.08em] text-black/40 dark:text-white/40 uppercase`}
           >
-            We do not store or reuse the emails you test.
+            Your check data is encrypted and deleted within 10 days unless you ask us to keep it.
+            Our service providers may process submitted addresses under their own retention policies.
           </p>
             </div>
 
@@ -292,7 +293,7 @@ export function VerifyActionSection() {
             className="relative -ml-10 mt-8 h-px w-screen sm:-ml-16 md:-ml-20"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(to right, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                "repeating-linear-gradient(to right, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
             }}
           />
         </div>

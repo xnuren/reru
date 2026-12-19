@@ -86,10 +86,11 @@ export function LoadingScreen() {
     const dx = logoRect.left + Number.parseFloat(logoStyle.paddingLeft) - wordRect.left;
     const dy = logoRect.top + Number.parseFloat(logoStyle.paddingTop) - wordRect.top;
     const logoColor = logoStyle.color || "#171717";
+    const startColor = document.documentElement.classList.contains("dark") ? "#ffffff" : "#000000";
 
     const move = animate(
       word,
-      { x: dx, y: dy, color: ["#ffffff", "#ffffff", logoColor] },
+      { x: dx, y: dy, color: [startColor, startColor, logoColor] },
       { duration: MOVE_MS / 1000, times: [0, 0.45, 1], ease: [0.22, 1, 0.36, 1] },
     );
     if (ring) {
@@ -127,7 +128,7 @@ export function LoadingScreen() {
         role="status"
         aria-live="polite"
         aria-label="Loading reru.io"
-        className="fixed inset-0 z-[100] bg-[#000]"
+        className="fixed inset-0 z-[100] bg-white dark:bg-black"
       />
       <motion.div
         initial={{ x: "72vw", opacity: 0 }}
@@ -136,10 +137,10 @@ export function LoadingScreen() {
         className="pointer-events-none fixed inset-0 z-[101] flex items-center justify-center"
       >
         <div className="flex items-center gap-1.5 text-sm font-semibold tracking-tight">
-          <p ref={wordRef} className="m-0 text-white">
+          <p ref={wordRef} className="m-0 text-black dark:text-white">
             reru.io
           </p>
-          <span ref={ringRef} className="inline-flex text-white">
+          <span ref={ringRef} className="inline-flex text-black dark:text-white">
             <ConcentricRing className="size-[1em]" />
           </span>
         </div>

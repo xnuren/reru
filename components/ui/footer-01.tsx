@@ -93,13 +93,13 @@ const socials = [
 
 export default function Footer01() {
   return (
-    <footer className="font-[family-name:var(--font-overused-grotesk)] relative z-30 w-full overflow-hidden bg-[#05070D] text-white">
+    <footer className="font-[family-name:var(--font-overused-grotesk)] relative z-30 w-full overflow-hidden bg-white text-black dark:bg-[#05070D] dark:text-white">
       {/* Hero's rod artwork, contained to a strip at the footer's bottom edge.
           It never bleeds above the footer into the sections above. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0px,black_80px)]">
-        <RodBackground bg="bg-[#05070D]" className="z-0" />
-        {/* Dim the artwork so white footer text stays readable over it */}
-        <div aria-hidden className="absolute inset-0 bg-[#05070D]/70" />
+        <RodBackground bg="bg-white dark:bg-[#05070D]" className="z-0" />
+        {/* Wash the artwork so footer text stays readable over it */}
+        <div aria-hidden className="absolute inset-0 bg-white/70 dark:bg-[#05070D]/70" />
       </div>
 
       {/* Dotted grid lines running the full height of the footer, fading
@@ -122,7 +122,7 @@ export default function Footer01() {
             style={{
               left,
               backgroundImage:
-                "repeating-linear-gradient(to bottom, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 8px)",
+                "repeating-linear-gradient(to bottom, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
             }}
           />
         ))}
@@ -134,17 +134,17 @@ export default function Footer01() {
           <div className="flex max-w-sm flex-col gap-5">
             <Link
               href="/"
-              className="shrink-0 self-start font-[family-name:var(--font-heming)] text-sm font-medium tracking-tight text-white"
+              className="shrink-0 self-start font-[family-name:var(--font-heming)] text-sm font-medium tracking-tight text-black dark:text-white"
             >
               reru
             </Link>
             <p
-              className={`${archivoNarrow.className} text-[12px] leading-relaxed tracking-[0.08em] text-white/40 uppercase`}
+              className={`${archivoNarrow.className} text-[12px] leading-relaxed tracking-[0.08em] text-black/40 dark:text-white/40 uppercase`}
             >
-              Email infrastructure that lands in the inbox. Subscribe to get product updates, once
-              a month. No spam.
+              Tools to validate email lists and improve deliverability. One product update a month,
+              never spam.
             </p>
-            <form className="flex items-center gap-3 border-b border-white/25 pb-2.5" action="#">
+            <form className="flex items-center gap-3 border-b border-black/25 dark:border-white/25 pb-2.5" action="#">
               <label htmlFor="footer-01-email" className="sr-only">
                 Email address
               </label>
@@ -154,15 +154,15 @@ export default function Footer01() {
                 required
                 placeholder="Enter your email"
                 autoComplete="email"
-                className="h-8 flex-1 bg-transparent px-0 text-[15px] text-white placeholder:text-white/35 focus-visible:ring-0"
+                className="h-8 flex-1 bg-transparent px-3 text-[15px] text-black placeholder:text-black/35 dark:bg-transparent dark:text-white dark:placeholder:text-white/35 focus-visible:ring-0"
               />
               <button
                 type="submit"
-                className="group inline-flex h-7 items-center justify-center gap-1.5 bg-white px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-black"
+                className="group inline-flex h-7 items-center justify-center gap-1.5 bg-black px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-white transition-colors hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90"
               >
                 Sign up
                 <ArrowUpRight
-                  className="size-3.5 text-[#0052ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="size-3.5 text-[#7aa5ff] dark:text-[#0052FF] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden
                 />
               </button>
@@ -171,7 +171,7 @@ export default function Footer01() {
 
           {/* Navigation */}
           <nav aria-label="Footer" className="flex flex-col gap-3">
-            <h3 className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-white/40 uppercase`}>
+            <h3 className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-black/40 dark:text-white/40 uppercase`}>
               Navigation
             </h3>
             <ul className="space-y-2 text-[15px]">
@@ -182,7 +182,7 @@ export default function Footer01() {
                 { label: "FAQ", href: "#faq" },
               ].map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="leading-6 text-white/75 transition-colors hover:text-white">
+                  <a href={item.href} className="leading-6 text-black/75 dark:text-white/75 transition-colors hover:text-black dark:hover:text-white">
                     {item.label}
                   </a>
                 </li>
@@ -192,18 +192,18 @@ export default function Footer01() {
 
           {/* Product */}
           <nav aria-label="Product" className="flex flex-col gap-3">
-            <h3 className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-white/40 uppercase`}>
+            <h3 className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-black/40 dark:text-white/40 uppercase`}>
               Product
             </h3>
             <ul className="space-y-2 text-[15px]">
               {[
-                { label: "Email Validator", href: "#verify" },
-                { label: "Spam Checker", href: "#spam-check" },
-                { label: "Domain Warmup", href: "#warmup" },
+                { label: "Email Validator", href: "/products/validator" },
+                { label: "Spam Checker", href: "/products/checker" },
+                { label: "Domain Warmup", href: "/products/warmup" },
                 { label: "Platform", href: "#product" },
               ].map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="leading-6 text-white/75 transition-colors hover:text-white">
+                  <a href={item.href} className="leading-6 text-black/75 dark:text-white/75 transition-colors hover:text-black dark:hover:text-white">
                     {item.label}
                   </a>
                 </li>
@@ -213,7 +213,7 @@ export default function Footer01() {
 
           {/* Social */}
           <div className="flex flex-col gap-3">
-            <h3 className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-white/40 uppercase`}>
+            <h3 className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-black/40 dark:text-white/40 uppercase`}>
               Social
             </h3>
             <div className="flex items-center gap-1">
@@ -224,7 +224,7 @@ export default function Footer01() {
                   aria-label={name}
                   className="group inline-flex size-8 items-center justify-center rounded-none transition-colors"
                 >
-                  <Icon className="size-4 text-white/50 transition-colors group-hover:text-[#0052ff]" />
+                  <Icon className="size-4 text-black/50 dark:text-white/50 transition-colors group-hover:text-[#0052ff]" />
                 </a>
               ))}
             </div>
@@ -232,13 +232,13 @@ export default function Footer01() {
 
           {/* Back to top */}
           <div className="flex flex-col gap-3 sm:items-end">
-            <span className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-white/40 uppercase`}>
+            <span className={`${archivoNarrow.className} text-[10px] font-medium tracking-[0.2em] text-black/40 dark:text-white/40 uppercase`}>
               Back to top
             </span>
             <a
               href="#"
               aria-label="Back to top"
-              className="flex size-8 items-center justify-center bg-white/10 text-white/70 transition-colors hover:bg-white/15 hover:text-white"
+              className="flex size-8 items-center justify-center bg-black/[0.06] text-black/70 transition-colors hover:bg-black/10 hover:text-black dark:hover:text-white dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/15 dark:hover:text-white"
             >
               <ArrowUp className="size-4" aria-hidden />
             </a>
@@ -246,13 +246,23 @@ export default function Footer01() {
         </div>
 
         {/* Bottom bar */}
-        <div className={`${archivoNarrow.className} mt-14 grid grid-cols-1 gap-3 border-t border-dotted border-white/20 pt-5 text-[10px] tracking-[0.18em] text-white/40 uppercase sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_82px] lg:gap-8`}>
-          <p>reru — Email infrastructure that lands in the inbox</p>
+        <div className={`${archivoNarrow.className} relative mt-14 grid grid-cols-1 gap-3 pt-5 text-[10px] tracking-[0.18em] text-black/40 dark:text-white/40 uppercase sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_82px] lg:gap-8`}>
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-px"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to right, var(--dot-line-strong) 0px, var(--dot-line-strong) 2px, transparent 2px, transparent 8px)",
+              maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%)",
+            }}
+          />
+              <p>reru — Email validation and deliverability tools</p>
           <div className="flex flex-col gap-2 lg:col-start-4">
-            <a href="#" className="underline underline-offset-4 transition-colors hover:text-white">
+            <a href="#" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
               Privacy Policy
             </a>
-            <a href="#" className="underline underline-offset-4 transition-colors hover:text-white">
+            <a href="#" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
               Terms of Use
             </a>
           </div>
@@ -261,7 +271,7 @@ export default function Footer01() {
         {/* Giant wordmark, cropped at the footer's bottom edge */}
         <div
           aria-hidden
-          className="pointer-events-none -mb-[0.3em] mt-6 select-none text-center font-[family-name:var(--font-heming)] text-[clamp(7rem,24vw,24rem)] leading-[0.8] tracking-tight text-transparent bg-gradient-to-b from-white/30 via-white/10 to-transparent bg-clip-text"
+          className="pointer-events-none -mb-[0.3em] mt-6 select-none text-center font-[family-name:var(--font-heming)] text-[clamp(7rem,24vw,24rem)] leading-[0.8] tracking-tight text-transparent bg-gradient-to-b from-black/30 via-black/10 dark:from-white/30 dark:via-white/10 to-transparent bg-clip-text"
         >
           reru
         </div>

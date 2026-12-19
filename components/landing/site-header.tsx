@@ -3,28 +3,22 @@ import type { SVGProps } from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Archivo_Narrow } from "next/font/google";
-import { LiquidGlass } from "@/components/ui/liquid-glass";
-
 const archivoNarrow = Archivo_Narrow({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
 });
 import {
-  Activity,
   ArrowUpRight,
   BookOpen,
-  Briefcase,
-  Building2,
   FileText,
+  Check,
+  ChevronRight,
   Gauge,
-  Globe,
   Lock,
-  Mail,
   Menu,
-  MessagesSquare,
-  Rss,
   ShieldCheck,
+  Terminal,
   X,
   Zap,
   type LucideIcon,
@@ -65,12 +59,18 @@ interface PanelColumn {
 interface NavPanel {
   columns: PanelColumn[];
   featured: { title: string; text: string; cta: string; href: string };
+  status?: {
+    heading: string;
+    title: string;
+    services: readonly { name: string; status: string }[];
+    cta: string;
+    href: string;
+  };
 }
 
 const NAV_ITEMS = [
   { label: "Products", href: "/" },
   { label: "Resources", href: "#faq" },
-  { label: "Company", href: "#faq" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
 export const ValidatorIcon = icon("M3 5h15v12H3z", "M3 5l7.5 6L18 5M13 18l2.500 2.500 6-6");
@@ -124,19 +124,19 @@ const NAV_PANELS: Record<string, NavPanel> = {
         heading: "Validate",
         items: [
           { Icon: ShieldCheck, title: "Email Validator", description: "Syntax, MX, disposable & catch-all checks", href: "/products/validator" },
-          { Icon: Zap, title: "Spam Checker", description: "Free placement & spam-score test", href: "/products/checker" },
+          { Icon: Zap, title: "Spam Checker", description: "Inbox placement & spam-score tests", href: "/products/checker" },
         ],
       },
       {
         heading: "Warmup",
         items: [
-          { Icon: Gauge, title: "Domain Warmup", description: "Ramp domains to trusted senders", href: "/products/warmup" },
+          { Icon: Gauge, title: "Domain Warmup", description: "Build sender reputation gradually", href: "/products/warmup" },
         ],
       },
     ],
     featured: {
       title: "Start with $1",
-      text: "Run your first check run — no subscription required.",
+      text: "Run your first check. No subscription required.",
       cta: "See pricing",
       href: "/pricing",
     },
@@ -147,27 +147,30 @@ const NAV_PANELS: Record<string, NavPanel> = {
         heading: "API",
         items: [
           { Icon: BookOpen, title: "API Docs", description: "Guides and endpoints", href: "/" },
-          { Icon: Activity, title: "API Status", description: "Live system status", href: "/" },
-          { Icon: Gauge, title: "Uptime Report", description: "Uptime in the last 90 days", href: "/" },
-        ],
-      },
-      {
-        heading: "Sales",
-        items: [
-          { Icon: Mail, title: "Contact Sales", description: "Talk to our team", href: "mailto:hello@reru.io" },
-          { Icon: MessagesSquare, title: "Affiliate Program", description: "Earn by referring customers", href: "/" },
-          { Icon: Lock, title: "AML", description: "Compliance information", href: "/" },
+          { Icon: Terminal, title: "MCP", description: "Connect your agent", href: "/products/validator" },
         ],
       },
       {
         heading: "Legal",
         items: [
-          { Icon: FileText, title: "Terms & Conditions", description: "Terms of service", href: "/" },
-          { Icon: Lock, title: "Privacy Policy", description: "How we handle your data", href: "/" },
-          { Icon: ShieldCheck, title: "Data Protection", description: "Security and compliance", href: "/" },
+          { Icon: FileText, title: "Terms & Conditions", description: "Terms of service", href: "/legal/terms-and-conditions" },
+          { Icon: Lock, title: "Privacy Policy", description: "How we handle your data", href: "/legal/privacy-policy" },
+          { Icon: Lock, title: "AML", description: "Compliance information", href: "/legal/aml" },
+          { Icon: ShieldCheck, title: "Data Protection", description: "Security and compliance", href: "/legal/data-protection" },
         ],
       },
     ],
+    status: {
+      heading: "Status",
+      title: "All Systems Operational",
+      services: [
+        { name: "Validator API", status: "4/4" },
+        { name: "Spam Checker API", status: "5/5" },
+        { name: "Platform", status: "2/2" },
+      ],
+      cta: "View Status",
+      href: "/",
+    },
     featured: {
       title: "New here?",
       text: "Start with the spam checker — no account needed.",
@@ -175,43 +178,11 @@ const NAV_PANELS: Record<string, NavPanel> = {
       href: "/",
     },
   },
-  Company: {
-    columns: [
-      {
-        heading: "About",
-        items: [
-          { Icon: Building2, title: "About reru", description: "Who we are and why", href: "/" },
-          { Icon: Briefcase, title: "Careers", description: "Open roles, remote-first", href: "/" },
-          { Icon: Mail, title: "Contact", description: "hello@reru.io", href: "mailto:hello@reru.io" },
-        ],
-      },
-      {
-        heading: "Legal",
-        items: [
-          { Icon: ShieldCheck, title: "Security", description: "How we protect your lists", href: "/" },
-          { Icon: Lock, title: "Privacy", description: "Data handling and retention", href: "/" },
-          { Icon: FileText, title: "Terms", description: "Terms of use", href: "/" },
-        ],
-      },
-      {
-        heading: "Connect",
-        items: [
-          { Icon: Globe, title: "Community", description: "Senders helping senders", href: "/" },
-          { Icon: Rss, title: "Blog", description: "Notes and guides", href: "/" },
-        ],
-      },
-    ],
-    featured: {
-      title: "Work with us",
-      text: "Building email infrastructure, together.",
-      cta: "See open roles",
-      href: "/",
-    },
-  },
 };
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobilePanel, setMobilePanel] = useState<string | null>(null);
   const [openPanel, setOpenPanel] = useState<string | null>(null);
   // Keep the last panel mounted while the close animation runs, then unmount.
   const [renderedPanel, setRenderedPanel] = useState<string | null>(null);
@@ -241,14 +212,14 @@ export function SiteHeader() {
       ) : null}
       <header
         data-site-header
-        className="sticky top-0 z-50 w-full border-0 border-b-0 bg-[#0052FF] text-white"
+        className="sticky top-0 z-50 w-full border-b border-black/10 bg-white text-black dark:border-transparent dark:bg-[#0052FF] dark:text-white"
         onMouseLeave={() => setOpenPanel(null)}
       >
         <div className="relative z-50 mx-auto grid h-[2.2rem] w-full max-w-[1660px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 md:px-10">
           <Link
             href="/"
             data-site-logo
-            className="shrink-0 font-[family-name:var(--font-heming)] text-sm font-medium tracking-tight text-white"
+            className="shrink-0 font-[family-name:var(--font-heming)] text-sm font-medium tracking-tight text-black dark:text-white"
           >
             reru
           </Link>
@@ -261,15 +232,29 @@ export function SiteHeader() {
               <Link
                 key={item.label}
                 href={item.href}
-                onMouseEnter={() => setOpenPanel(NAV_PANELS[item.label] ? item.label : null)}
-                onClick={() => setOpenPanel(null)}
+                onMouseEnter={() => {
+                  // Hover only opens on fine pointers; touch taps toggle via click.
+                  if (!window.matchMedia("(hover: hover)").matches) return;
+                  setOpenPanel(NAV_PANELS[item.label] ? item.label : null);
+                }}
+                onClick={(event) => {
+                  if (
+                    NAV_PANELS[item.label] &&
+                    window.matchMedia("(hover: none)").matches
+                  ) {
+                    event.preventDefault();
+                    setOpenPanel((current) => (current === item.label ? null : item.label));
+                    return;
+                  }
+                  setOpenPanel(null);
+                }}
                 className={`text-[0.8rem] font-medium transition-colors ${
                   openPanel === item.label
-                    ? "text-white underline underline-offset-4"
-                    : "text-white/70 hover:text-white"
+                    ? "text-black underline underline-offset-4 dark:text-white"
+                    : "text-black/60 hover:text-black dark:text-white/70 dark:hover:text-white"
                 }`}
               >
-                {item.label} <span aria-hidden="true" className="text-white">+</span>
+                {item.label}{NAV_PANELS[item.label] ? <span aria-hidden="true" className="text-[#0052FF] dark:text-white"> +</span> : null}
               </Link>
             ))}
           </nav>
@@ -277,20 +262,23 @@ export function SiteHeader() {
           <div className="col-start-3 flex items-center justify-end gap-1.5">
             <Link
               href="#verify"
-              className="group inline-flex h-7 items-center justify-center gap-1.5 bg-white px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-black"
+              className="group inline-flex h-7 items-center justify-center gap-1.5 bg-[#0052FF] px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-white transition-colors hover:bg-[#0047db] dark:bg-white dark:text-black dark:hover:bg-white/90"
             >
               Get Started
               <ArrowUpRight
-                className="size-3.5 text-[#0052ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="size-3.5 text-white transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#0052FF]"
                 aria-hidden
               />
             </Link>
             <button
               type="button"
-              className="inline-flex size-8 items-center justify-center text-white/80 transition-colors hover:text-white md:hidden"
+              className="inline-flex size-8 items-center justify-center text-black/70 transition-colors hover:text-black dark:text-white/80 dark:hover:text-white md:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={() => {
+                setMobilePanel(null);
+                setMenuOpen((open) => !open);
+              }}
             >
               {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
@@ -305,26 +293,18 @@ export function SiteHeader() {
           }`}
         >
           <div className="overflow-hidden">
-            <LiquidGlass
-              radius={0}
-              scale={120}
-              aberration={20}
-              bevelDepth={60}
-              frost={4.9}
-              tint={0}
-              className="overflow-visible bg-[#05070D]/80"
-            >
+            <div className="bg-[#F4F4F5] dark:bg-[#111113]">
               {activePanel ? (
                 <div
                   key={renderedPanel}
-                  className="animate-panel-swipe overflow-hidden border-b border-white/10"
+                  className="animate-panel-swipe overflow-hidden border-b border-black/10 dark:border-white/10"
                   onMouseEnter={() => setOpenPanel(openPanel)}
                 >
               <div className="relative mx-auto grid w-full max-w-[1660px] gap-10 overflow-hidden px-5 py-8 sm:px-8 md:px-10 lg:grid-cols-3">
               {activePanel.columns.map((column) => (
                 <div key={column.heading} className="relative z-10">
                   <p
-                    className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.16em] text-white/40 uppercase`}
+                    className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.16em] text-black/55 uppercase dark:text-white/55`}
                   >
                     {column.heading}
                   </p>
@@ -333,9 +313,9 @@ export function SiteHeader() {
                       <li key={item.title}>
                         <Link href={item.href} onClick={() => setOpenPanel(null)} className="block">
                           <span>
-                            <span className="block text-sm font-medium text-white">{item.title}</span>
+                            <span className="block text-sm font-medium text-black dark:text-white">{item.title}</span>
                             <span
-                              className={`${archivoNarrow.className} mt-0.5 block text-[13px] leading-snug tracking-[0.08em] text-white/50 uppercase`}
+                              className={`${archivoNarrow.className} mt-0.5 block text-[13px] leading-snug tracking-[0.08em] text-black/60 uppercase dark:text-white/60`}
                             >
                               {item.description}
                             </span>
@@ -347,10 +327,68 @@ export function SiteHeader() {
                 </div>
               ))}
 
+              {activePanel.status ? (
+                <div className="relative z-10">
+                  <p
+                    className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.16em] text-black/55 uppercase dark:text-white/55`}
+                  >
+                    {activePanel.status.heading}
+                  </p>
+                  <p className="mt-4 flex items-center gap-2 text-sm font-medium text-black dark:text-white">
+                    <Check aria-hidden className="size-4 shrink-0 text-[#0052FF] dark:text-[#7AA5FF]" strokeWidth={2} />
+                    {activePanel.status.title}
+                  </p>
+                  <div aria-hidden className="mt-3 flex items-end gap-[2px]">
+                    {Array.from({ length: 96 }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`h-[21px] flex-1 ${
+                          i % 11 === 0 ? "bg-black/25 dark:bg-white/25" : "bg-[#0052FF]"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <ul className="mt-4">
+                    {activePanel.status.services.map((service) => (
+                      <li
+                        key={service.name}
+                        className="flex items-center justify-between border-t border-dotted border-black/20 py-2.5 dark:border-white/20"
+                      >
+                        <span className="flex items-center gap-2">
+                          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#0052FF]" />
+                          <span className="text-sm font-medium text-black dark:text-white">
+                            {service.name}
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <span
+                            className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.14em] text-black/50 uppercase dark:text-white/50`}
+                          >
+                            {service.status}
+                          </span>
+                          <ChevronRight aria-hidden className="size-3.5 text-black/35 dark:text-white/35" />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={activePanel.status.href}
+                    onClick={() => setOpenPanel(null)}
+                    className="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-black transition-colors hover:text-[#0052FF] dark:text-white dark:hover:text-[#7AA5FF]"
+                  >
+                    {activePanel.status.cta}
+                    <ArrowUpRight
+                      aria-hidden
+                      className="size-4 text-[#0052FF] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#7AA5FF]"
+                    />
+                  </Link>
+                </div>
+              ) : null}
+
                   </div>
                 </div>
               ) : null}
-            </LiquidGlass>
+            </div>
           </div>
         </div>
 
@@ -361,18 +399,86 @@ export function SiteHeader() {
           }`}
         >
           <div className="overflow-hidden">
-            <nav aria-label="Mobile" className="border-t border-white/15 bg-[#00349e]">
+            <nav aria-label="Mobile" className="border-t border-black/10 bg-[#F4F4F5] dark:border-white/15 dark:bg-[#111113]">
               <div className="mx-auto flex w-full max-w-6xl flex-col px-5 py-2 sm:px-8">
-                {NAV_ITEMS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="border-b border-white/5 py-3 text-sm font-medium text-white/80 transition-colors last:border-b-0 hover:text-white"
-                  >
-                    {item.label} <span aria-hidden="true" className="text-white">+</span>
-                  </Link>
-                ))}
+                {NAV_ITEMS.map((item) => {
+                  const panel = NAV_PANELS[item.label];
+                  if (!panel) {
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="border-b border-black/5 py-3 text-sm font-medium text-black/80 transition-colors last:border-b-0 hover:text-black dark:border-white/5 dark:text-white/80 dark:hover:text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  const expanded = mobilePanel === item.label;
+                  return (
+                    <div key={item.label} className="border-b border-black/5 dark:border-white/5">
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        onClick={() => setMobilePanel(expanded ? null : item.label)}
+                        className="flex w-full items-center py-3 text-left text-sm font-medium text-black/80 transition-colors hover:text-black dark:text-white/80 dark:hover:text-white"
+                      >
+                        <span>
+                          {item.label}{" "}
+                          <span
+                            aria-hidden="true"
+                            className={`inline-block text-[#0052FF] transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-white ${expanded ? "rotate-45" : ""}`}
+                          >
+                            +
+                          </span>
+                        </span>
+                      </button>
+                      <div
+                        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+                          expanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="pb-4">
+                            {panel.columns.map((column) => (
+                              <div key={column.heading} className="mt-3">
+                                <p
+                                  className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.16em] text-black/55 uppercase dark:text-white/55`}
+                                >
+                                  {column.heading}
+                                </p>
+                                <ul className="mt-2 flex flex-col">
+                                  {column.items.map((sub) => (
+                                    <li key={sub.title}>
+                                      <Link
+                                        href={sub.href}
+                                        onClick={() => {
+                                          setMenuOpen(false);
+                                          setMobilePanel(null);
+                                        }}
+                                        className="block py-1.5"
+                                      >
+                                        <span className="block text-sm font-medium text-black dark:text-white">
+                                          {sub.title}
+                                        </span>
+                                        <span
+                                          className={`${archivoNarrow.className} mt-0.5 block text-[12px] leading-snug tracking-[0.08em] text-black/60 uppercase dark:text-white/60`}
+                                        >
+                                          {sub.description}
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </nav>
           </div>

@@ -15,12 +15,12 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        {/* Framed column below the hero: light hairline borders left/right,
-            backgrounds contained to max-w-6xl. The full-width layer behind
-            is deep blue-black so outside the borders is solid, not the
+        {/* Framed column below the hero: hairline borders left/right,
+            backgrounds contained to the column. The full-width layer behind
+            is solid white so outside the borders is solid, not the
             transparent rod artwork showing through. */}
-        <div className="relative bg-[#05070D]">
-          <div className="relative mx-auto w-full max-w-[1660px] border-x border-white/10">
+        <div className="relative bg-white dark:bg-[#05070D]">
+          <div className="relative mx-auto w-full max-w-[1660px] border-x border-black/10 dark:border-white/10">
             <WarmupFeatureSection />
             <VerifyActionSection />
             <SpamCheckSection />
@@ -30,8 +30,8 @@ export default function Home() {
           </div>
         </div>
       </main>
-      <div className="relative bg-[#05070D]">
-        <div className="relative mx-auto w-full max-w-[1660px] border-x border-white/10">
+      <div className="relative bg-white dark:bg-[#05070D]">
+        <div className="relative mx-auto w-full max-w-[1660px] border-x border-black/10 dark:border-white/10">
           <Footer01 />
         </div>
       </div>
