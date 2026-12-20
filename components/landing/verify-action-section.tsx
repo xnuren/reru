@@ -105,14 +105,6 @@ function ResultCard({
           </h3>
           <ResultRow label="First MX" value={data?.mx_records?.[0]?.host ?? "—"} delay={315} />
           <ResultRow label="MX Records" value={data?.mx_records ? `${data.mx_records.length} records` : "—"} delay={360} />
-          {data?.mx_check?.detail ? (
-            <p
-              className="animate-write-in mt-2 text-xs leading-relaxed break-words text-black/50 dark:text-white/50"
-              style={{ animationDelay: "405ms" }}
-            >
-              {data.mx_check.detail}
-            </p>
-          ) : null}
         </>
       ) : (
         <div className="mt-6 space-y-3" aria-hidden>
@@ -151,14 +143,25 @@ export function VerifyActionSection() {
     setLoading(true);
     const started = Date.now();
     try {
-      const res = await fetch("http://localhost:5834/validate/email", {
+      const res = await fetch("/api/validate/email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: value }),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(120000),
       });
-      if (!res.ok) throw new Error(`Validator responded ${res.status}`);
-      setApiData((await res.json()) as ValidateResponse);
+      const payload = (await res.json().catch(() => null)) as
+        | (ValidateResponse & { message?: string })
+        | null;
+      if (res.status === 429 || res.status === 403 || res.status === 504) {
+        setApiError(
+          payload?.message ??
+            "Too many checks from your IP. Please try again later, or contact info@reru.io with your IP address for help.",
+        );
+      } else if (!res.ok) {
+        throw new Error(`Validator responded ${res.status}`);
+      } else {
+        setApiData(payload as ValidateResponse);
+      }
     } catch {
       setApiError("Couldn't reach the validator. Make sure the API is running, then try again.");
     } finally {
@@ -240,8 +243,8 @@ export function VerifyActionSection() {
               onClick={() => {
                 if (btnRef.current) setBtnWidth(btnRef.current.offsetWidth);
               }}
-              className={`group relative inline-flex h-full items-center justify-center gap-1.5 overflow-hidden bg-black font-[family-name:var(--font-overused-grotesk)] dark:bg-[#0052FF] dark:hover:bg-[#0047db] text-lg font-normal tracking-tight text-white transition-[width,border-radius] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] motion-reduce:transition-none ${
-                loading ? "w-12 rounded-full px-0" : "rounded-none px-5"
+              className={`group relative inline-flex h-full items-center justify-center gap-1.5 overflow-hidden bg-black font-[family-name:var(--font-overused-grotesk)] dark:bg-[#0052FF] dark:hover:bg-[#0047db] text-lg font-normal tracking-tight text-white transition-[width] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] motion-reduce:transition-none ${
+                loading ? "w-12 rounded-none px-0" : "rounded-none px-5"
               }`}
               style={btnWidth ? { width: loading ? 48 : btnWidth } : undefined}
             >

@@ -31,8 +31,9 @@ Current flow (`app/page.tsx`):
 | 4 | Spam checker | `spam-check-section.tsx` | Card with test-address copy row |
 | 5 | Verify (`#verify`) | `email-verifier-section.tsx` | Stats band + solutions bento + pricing + platform features |
 | 6 | FAQ (`#faq`) | `faq-section.tsx` | Left header/Ask-AI, right accordion |
-| 7 | Pricing band (`#pricing`) | `validate-offer-heading.tsx` | Empty spacer band (footer art bleeds through it) |
-| 8 | Footer | `components/ui/footer-01.tsx` | Stub: brand, blurb, subscribe, socials |
+| 7 | Start free trial CTA | `start-trial-section.tsx` | Centered “Not sure? Start free trial” signup link + subheader after FAQ |
+| 8 | Pricing band (`#pricing`) | `validate-offer-heading.tsx` | Empty spacer band (footer art bleeds through it) |
+| 9 | Footer | `components/ui/footer-01.tsx` | Stub: brand, blurb, subscribe, socials |
 
 Global overlays: `LoadingScreen` (in `app/layout.tsx`), `ScrollReveal` (mounted last in `app/page.tsx`).
 
@@ -98,7 +99,7 @@ Rules:
 |---|---|---|
 | **Manrope** (`--font-manrope`, 400–700) | All display/headings | Hero h1, section h2s (`text-3xl sm:text-4xl md:text-5xl`), bento titles, FAQ “FAQ” at `text-5xl sm:text-6xl` |
 | **Mona Sans** (`--font-mona-sans`) | Default body (`font-sans` on `<body>`/html) | Everything without an explicit font |
-| **Geist** (next/font/google, local to section) | Verify-section body copy | `email-verifier-section.tsx` container only |
+| **Geist** (next/font/google, local to section) | Verify-section body copy | `email-verifier-section.tsx` container; start-trial CTA buttons in `start-trial-section.tsx` |
 | **Geist Serif** (`geist/font/serif`, Vercel `geist` package) | Validator-bento accuracy figure only | Bottom-right brand-blue `97%` figure in the validator-bento stat card (no label) — nowhere else |
 | **Overused Grotesk** (`--font-overused-grotesk`, variable 200–900) | Buttons/CTAs, footer | Hero buttons, header Get Started, footer, CTA segments |
 | **Inter** (`next/font/google` in `pricing-section.tsx`, weights 400/500) | Pricing numbers only | Price total + slider values on `/pricing` |
@@ -214,7 +215,7 @@ Canonical pattern (from the “Explore the dashboard” reference, adapted): **t
 - Headings: sentence case, concrete, benefit-led (“Warmup, perfected.”, “Pay for the emails you validate…”). Eyebrows only where specified (FAQ has none; platform-features heading has none currently).
 - Stats are illustrative launch numbers (24K / 4.8M / 2.5K) — keep the `NumberTicker` animation; do not invent sourced claims (certifications, accuracy guarantees) beyond what’s already in copy.
 - CTAs are verb-first and specific (“Start validating”, “Check for Spam”, “Reach us”). Dead demo actions must say so in small print (spam-check demo note).
-- Prices are placeholders: $1 per credit, no fixed plan, credits never expire. Validation 1 credit per 1,000 emails; warmup 1 credit per domain mailbox; spam checker 1 credit per placement test — update copy here when real pricing lands.
+- Prices are placeholders: $1 per credit, no fixed plan, credits never expire. Validation 1 credit per 1,000 emails; warmup 1 credit per domain mailbox; spam checker 1 credit per placement test — update copy here when real pricing lands. Validation API rate limit: 20 checks/IP/24h (429), permanent IP ban after >5 hits — see `app/api/validate/email/route.ts`.
 
 ## 18. Component map (where each rule lives)
 
@@ -232,8 +233,10 @@ Canonical pattern (from the “Explore the dashboard” reference, adapted): **t
 | `components/landing/email-verifier-section.tsx` | Stats band (gradient band, validator-page style), solutions heading + bento slot, pricing/platform slots |
 | `components/landing/solutions-bento.tsx` | 4 isometric dotted cards, pointer glow, active shadow |
 | `components/landing/pricing-section.tsx` | Pay-as-you-go slider configurator (validation / warmup / spam checker credit tick-bars) + summary card with calculated total |
+| `app/api/validate/email/route.ts` | Validation proxy + rate limiting (20 checks/IP/24h via Upstash Redis, permanent bans in Postgres after >5 HTTP 429s, mTLS to validator) |
 | `components/landing/platform-features.tsx` | Featured black/blue intro card + 5 dotted-glyph feature cards + dotted grid lines |
 | `components/landing/faq-section.tsx` | FAQ header row, Ask-AI segmented button, animated accordion rows |
+| `components/landing/start-trial-section.tsx` | Start free trial CTA after FAQ: centered heading with blue signup link + subheader + hero buttons in Geist (uppercase light-chip styling) |
 | `components/landing/scroll-reveal.tsx` | Center-band reveal observer |
 | `components/landing/validate-offer-heading.tsx` | Empty `#pricing` band (footer bleed spacer) |
 | `components/ui/footer-01.tsx` | Footer stub, subscribe form, socials, rod strip |

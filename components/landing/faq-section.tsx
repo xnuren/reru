@@ -40,7 +40,7 @@ const FAQS = [
 
 /** Prefilled prompt sent to external AI chats — references this site and what it does. */
 const AI_PROMPT =
-  "Go to https://reru.io and summarize what Reru offers and what makes its email validation, warmup, and spam checker different. How could it help my team?";
+  "Please visit https://reru.io and briefly explain what Reru offers — email validation, domain warmup, and spam checking — including how its pay-as-you-go credit pricing works. Is it good value, and is it suitable for everyone, from solo senders to growing businesses and large teams? Please share your honest assessment.";
 
 type AiService = { label: string; src: string; href: string };
 
@@ -50,8 +50,10 @@ const AI_SERVICES: AiService[] = [
   { label: "Gemini", src: "/logos/ai/gemini.svg", href: `https://gemini.google.com/app?q=${encodeURIComponent(AI_PROMPT)}` },
 ];
 
-export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+type Faq = { q: string; a: string };
+
+export function FaqSection({ faqs = FAQS }: { faqs?: readonly Faq[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section id="faq" className="relative scroll-mt-10 bg-white dark:bg-[#05070D]">
@@ -132,7 +134,7 @@ export function FaqSection() {
 
           {/* Right: sharp-cornered question rows with animated open/close */}
           <div className="mr-6 space-y-1">
-            {FAQS.map((faq, index) => {
+            {faqs.map((faq, index) => {
               const open = openIndex === index;
               return (
                 <div

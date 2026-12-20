@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { Archivo_Narrow } from "next/font/google";
 
-import { Input } from "@/components/ui/input";
 import RodBackground from "@/components/landing/rod-background";
 import { cn } from "@/lib/utils";
 
@@ -130,7 +129,7 @@ export default function Footer01() {
 
       <Container data-reveal className="relative z-10 pt-12 sm:pt-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:gap-8">
-          {/* Brand, blurb and signup */}
+          {/* Brand */}
           <div className="flex max-w-sm flex-col gap-5">
             <Link
               href="/"
@@ -138,35 +137,6 @@ export default function Footer01() {
             >
               reru
             </Link>
-            <p
-              className={`${archivoNarrow.className} text-[12px] leading-relaxed tracking-[0.08em] text-black/40 dark:text-white/40 uppercase`}
-            >
-              Tools to validate email lists and improve deliverability. One product update a month,
-              never spam.
-            </p>
-            <form className="flex items-center gap-3 border-b border-black/25 dark:border-white/25 pb-2.5" action="#">
-              <label htmlFor="footer-01-email" className="sr-only">
-                Email address
-              </label>
-              <Input
-                id="footer-01-email"
-                type="email"
-                required
-                placeholder="Enter your email"
-                autoComplete="email"
-                className="h-8 flex-1 bg-transparent px-3 text-[15px] text-black placeholder:text-black/35 dark:bg-transparent dark:text-white dark:placeholder:text-white/35 focus-visible:ring-0"
-              />
-              <button
-                type="submit"
-                className="group inline-flex h-7 items-center justify-center gap-1.5 bg-black px-3 font-[family-name:var(--font-overused-grotesk)] text-[13px] font-normal tracking-tight text-white transition-colors hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90"
-              >
-                Sign up
-                <ArrowUpRight
-                  className="size-3.5 text-[#7aa5ff] dark:text-[#0052FF] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden
-                />
-              </button>
-            </form>
           </div>
 
           {/* Navigation */}
@@ -200,7 +170,6 @@ export default function Footer01() {
                 { label: "Email Validator", href: "/products/validator" },
                 { label: "Spam Checker", href: "/products/checker" },
                 { label: "Domain Warmup", href: "/products/warmup" },
-                { label: "Platform", href: "#product" },
               ].map((item) => (
                 <li key={item.label}>
                   <a href={item.href} className="leading-6 text-black/75 dark:text-white/75 transition-colors hover:text-black dark:hover:text-white">
@@ -259,10 +228,10 @@ export default function Footer01() {
           />
               <p>reru — Email validation and deliverability tools</p>
           <div className="flex flex-col gap-2 lg:col-start-4">
-            <a href="#" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
+            <a href="/legal/privacy-policy" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
               Privacy Policy
             </a>
-            <a href="#" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
+            <a href="/legal/terms-and-conditions" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
               Terms of Use
             </a>
           </div>

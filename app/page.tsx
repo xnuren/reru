@@ -5,6 +5,7 @@ import { VerifyActionSection } from "@/components/landing/verify-action-section"
 import { SpamCheckSection } from "@/components/landing/spam-check-section";
 import { EmailVerifierSection } from "@/components/landing/email-verifier-section";
 import { FaqSection } from "@/components/landing/faq-section";
+import { StartTrialSection } from "@/components/landing/start-trial-section";
 import { ValidateOfferHeading } from "@/components/landing/validate-offer-heading";
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
 import Footer01 from "@/components/ui/footer-01";
@@ -26,6 +27,7 @@ export default function Home() {
             <SpamCheckSection />
             <EmailVerifierSection />
             <FaqSection />
+            <StartTrialSection />
             <ValidateOfferHeading />
           </div>
         </div>

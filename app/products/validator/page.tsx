@@ -42,6 +42,33 @@ const STATS = [
   { value: 24, decimals: 0, suffix: "K", label: "Placement Tests" },
 ] as const;
 
+const VALIDATOR_FAQS = [
+  {
+    q: "How accurate is email validation?",
+    a: "We check each address several ways — its format, its mail server records, whether it is a temporary address, and whether the domain accepts all mail. No check can guarantee delivery or stop every bounce, and results can change over time.",
+  },
+  {
+    q: "What does one credit cover?",
+    a: "One validation credit covers 1,000 emails. Credits cost $1 each, never expire, and there is no fixed plan — you only pay for the checks you actually run.",
+  },
+  {
+    q: "How long does a large list take?",
+    a: "It depends on the size of your list and how quickly each mail server responds. As a guide, checking 10,000 addresses takes about 3 minutes.",
+  },
+  {
+    q: "Can I use the validator in my own tools?",
+    a: "Yes. Connect through our API and validate at signup, import, or send time. API checks use your validation credits with no separate API fee, and API access needs a paid credit balance.",
+  },
+  {
+    q: "Is my email list safe?",
+    a: "Check data is encrypted and automatically deleted within 10 days unless you ask us to keep it. Our service providers may process submitted addresses under their own retention policies, and payment details are handled by payment providers, not stored by Reru.",
+  },
+  {
+    q: "Will this stop every bounce?",
+    a: "No. Validation lowers your risk by removing addresses that look invalid before you send, but bounces can still happen. It is worth re-checking before each big send, because results can change.",
+  },
+] as const;
+
 const VALIDATOR_BENTO: ValidatorBentoData = {
   headingLines: ["Cheapest, most accurate,", "pay as you go."],
   featured: {
@@ -324,7 +351,7 @@ export default function ValidatorPage() {
 
             {/* FAQ — same design as the home page FAQ */}
             <div className="relative">
-              <FaqSection />
+              <FaqSection faqs={VALIDATOR_FAQS} />
               <span
                 aria-hidden
                 className="absolute inset-x-0 bottom-0 h-px"

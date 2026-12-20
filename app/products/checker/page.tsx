@@ -37,6 +37,33 @@ const COLUMNS = [
   },
 ] as const;
 
+const CHECKER_FAQS = [
+  {
+    q: "How does the spam checker work?",
+    a: "You send one test email from your own address, just like a real send. We then show where it lands — inbox, spam, or missing — in each of the eight mail apps we test.",
+  },
+  {
+    q: "How accurate is the test?",
+    a: "A result only describes the mail app accounts we tested at that moment, so it cannot promise placement for every recipient. Right now the demo walks you through sending a test email but does not show results yet.",
+  },
+  {
+    q: "Which mail apps do you test?",
+    a: "Gmail, Outlook, Yahoo, Proton, AOL, Zoho Mail, Web.de, and GMX — eight in all.",
+  },
+  {
+    q: "What should I do if my email lands in spam?",
+    a: "Fix the flagged items first — for example, how your email is signed, its words, links, or pictures. Then clean your list, warm up your sending address if needed, and test again before your real send.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "One credit per placement test, at $1 per credit. There is no fixed plan, credits never expire, and you only pay for the tests you run.",
+  },
+  {
+    q: "Does a good result guarantee inbox placement?",
+    a: "No. Providers change their filtering all the time, and a test can only speak for the accounts tested. Use it as a guide before a real send, not as a promise.",
+  },
+] as const;
+
 /** Horizontal dotted rule used between sections (2px dots, 8px pitch). */
 const DOTTED_RULE_STYLE = {
   backgroundImage:
@@ -126,7 +153,7 @@ export default function CheckerPage() {
 
             {/* FAQ — same design as the home page FAQ */}
             <div className="relative">
-              <FaqSection />
+              <FaqSection faqs={CHECKER_FAQS} />
               <span
                 aria-hidden
                 className="absolute inset-x-0 bottom-0 h-px"
