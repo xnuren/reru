@@ -118,7 +118,7 @@ export function PlatformFeatures() {
 
         {/* Featured intro card */}
         <a
-          href="/pricing"
+          href="/products/validator"
           className="group relative flex min-h-[210px] flex-col rounded-[18px] bg-[#0052ff] p-6"
         >
           <div>

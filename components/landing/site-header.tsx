@@ -13,7 +13,6 @@ import {
   BookOpen,
   FileText,
   Check,
-  ChevronRight,
   Gauge,
   Lock,
   Menu,
@@ -354,19 +353,11 @@ export function SiteHeader() {
                         key={service.name}
                         className="flex items-center justify-between border-t border-dotted border-black/20 py-2.5 dark:border-white/20"
                       >
-                        <span className="flex items-center gap-2">
-                          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#0052FF]" />
-                          <span className="text-sm font-medium text-black dark:text-white">
-                            {service.name}
-                          </span>
+                        <span className="text-sm font-medium text-black dark:text-white">
+                          {service.name}
                         </span>
-                        <span className="flex items-center gap-1">
-                          <span
-                            className={`${archivoNarrow.className} text-[11px] font-medium tracking-[0.14em] text-black/50 uppercase dark:text-white/50`}
-                          >
-                            {service.status}
-                          </span>
-                          <ChevronRight aria-hidden className="size-3.5 text-black/35 dark:text-white/35" />
+                        <span className="text-sm font-medium text-black/50 dark:text-white/50">
+                          {service.status}
                         </span>
                       </li>
                     ))}

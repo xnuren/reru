@@ -206,7 +206,7 @@ export function WarmupFeatureSection() {
       ref={sectionRef}
       id="warmup"
       aria-label="Domain warmup"
-      className="relative scroll-mt-10 bg-white text-black dark:bg-[#05070D] dark:text-white lg:h-[180vh]"
+      className="relative scroll-mt-10 bg-white text-black dark:bg-[#05070D] dark:text-white lg:h-[160vh]"
     >
       {/* Outer vertical dotted pairs running the full section height, aligned
           with the grid edges and continuing into the verify-action section below */}

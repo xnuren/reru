@@ -166,7 +166,7 @@ Canonical pattern (from the “Explore the dashboard” reference, adapted): **t
 - **Loader** (`loading-screen.tsx`): white overlay, black wordmark, minimum 1.7s visible (200ms reduced-motion), wordmark morphs into the header logo; locks body scroll meanwhile. Do not shorten without checking hero sequencing (hero waits for `[aria-label="Loading reru.io"]` to disappear).
 - **Hero intro** (`hero.tsx`): scene veil lifts, dust particles burst behind buttons, buttons reveal — triggered by the first wheel/touch gesture **or automatically 500ms after the loader** (never gate CTAs behind scroll alone). Keyboard-focusable elements must never stay invisible. Reduced motion: settled final state immediately.
 - **Scroll reveal** (`scroll-reveal.tsx` + globals): `[data-reveal]` blocks start at `translateY(88px)`, opacity 0, and transition (1.1s) when they enter the **center band** of the viewport (`rootMargin -25%`). One-shot (unobserve after reveal). Reduced motion: everything visible, no transform.
-- **Warmup pin** (`lg` only): section track is `lg:h-[180vh]`; inner viewport is `lg:sticky lg:h-screen`. Scroll phases inside the pin:
+- **Warmup pin** (`lg` only): section track is `lg:h-[160vh]`; inner viewport is `lg:sticky lg:h-screen`. Scroll phases inside the pin:
   1. Heading fills grey→black **line by line** (first line completes, then the second) over 0–30% of pin travel.
   2. Cards rise from 420px below (clipped by the sticky frame) over 30–70%.
   3. Chart panel rises over 45–85%.

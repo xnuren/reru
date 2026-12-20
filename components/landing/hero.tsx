@@ -250,7 +250,7 @@ export function Hero() {
               <Button
                 size="sm"
                 nativeButton={false}
-                render={<a href="#verify" />}
+                render={<a href="#verify-action" />}
                 className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-black px-3 font-[family-name:var(--font-overused-grotesk)] text-sm font-normal tracking-tight text-white opacity-0 shadow-none hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 sm:h-10 sm:px-4 sm:text-base"
               >
                 {/* blue bookend at the trailing edge, matching the button after it */}

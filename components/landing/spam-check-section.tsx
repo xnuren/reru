@@ -154,7 +154,7 @@ export function SpamCheckSection() {
               <button
                 type="button"
                 onClick={onCopy}
-                className="flex h-full shrink-0 items-center gap-2 bg-black px-4 font-[family-name:var(--font-overused-grotesk)] text-sm text-white transition-colors hover:bg-[#0052FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
+                className="flex h-full shrink-0 items-center gap-2 bg-black px-4 font-[family-name:var(--font-overused-grotesk)] text-sm text-white transition-colors hover:bg-[#0052FF] dark:bg-[#0052FF] dark:hover:bg-[#0047db] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
               >
                 {copied ? (
                   <Check className="size-4" strokeWidth={1.5} aria-hidden />

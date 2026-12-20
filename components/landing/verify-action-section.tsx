@@ -171,10 +171,10 @@ export function VerifyActionSection() {
   return (
     <section
       id="verify-action"
-      className="relative isolate flex min-h-svh scroll-mt-10 flex-col overflow-hidden bg-white dark:bg-[#05070D]"
+      className="relative isolate flex scroll-mt-10 flex-col overflow-hidden bg-white dark:bg-[#05070D]"
     >
 
-      <div className="relative mx-auto flex w-full max-w-[calc(100%-2.5rem)] flex-1 flex-col justify-end px-5 py-20 sm:max-w-[calc(100%-4rem)] sm:px-8 sm:py-24 md:max-w-[calc(100%-5rem)] md:px-10 md:py-28">
+      <div className="relative mx-auto flex w-full max-w-[calc(100%-2.5rem)] flex-1 flex-col justify-end px-5 pt-12 pb-20 sm:max-w-[calc(100%-4rem)] sm:px-8 sm:pt-16 sm:pb-24 md:max-w-[calc(100%-5rem)] md:px-10 md:pt-20 md:pb-28">
       <SectionVerticals fadeTop />
         <div data-reveal className="flex w-full flex-col items-start py-8 text-left">
           {/* Horizontal dotted line above the block, full section width, intersecting the verticals */}
@@ -240,7 +240,7 @@ export function VerifyActionSection() {
               onClick={() => {
                 if (btnRef.current) setBtnWidth(btnRef.current.offsetWidth);
               }}
-              className={`group relative inline-flex h-full items-center justify-center gap-1.5 overflow-hidden bg-black font-[family-name:var(--font-overused-grotesk)] text-lg font-normal tracking-tight text-white transition-[width,border-radius] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] motion-reduce:transition-none ${
+              className={`group relative inline-flex h-full items-center justify-center gap-1.5 overflow-hidden bg-black font-[family-name:var(--font-overused-grotesk)] dark:bg-[#0052FF] dark:hover:bg-[#0047db] text-lg font-normal tracking-tight text-white transition-[width,border-radius] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] motion-reduce:transition-none ${
                 loading ? "w-12 rounded-full px-0" : "rounded-none px-5"
               }`}
               style={btnWidth ? { width: loading ? 48 : btnWidth } : undefined}
@@ -252,7 +252,7 @@ export function VerifyActionSection() {
               >
                 Check Email
                 <ArrowUpRight
-                  className="size-5 text-[#7aa5ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="size-5 text-[#7aa5ff] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-white"
                   aria-hidden
                 />
               </span>

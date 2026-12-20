@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { useDarkTheme } from "@/lib/use-dark-theme";
 import { useState, type CSSProperties, type ReactNode } from "react";
 type SolutionCard = {
@@ -318,13 +319,13 @@ export function SolutionsBento() {
             </div>
 
             {!isSoon ? (
-              <a
+              <Link
                 href={item.href}
                 aria-label={`Learn more about ${item.title}`}
-                className="absolute right-0 bottom-0 z-20 inline-flex size-[3.375rem] items-center justify-center bg-[#0052ff] text-[#000000] transition-colors duration-300 hover:bg-[#0052ff]"
+                className="absolute right-0 bottom-0 z-20 inline-flex size-[3.375rem] items-center justify-center bg-[#0052ff] text-[#000000] transition-colors duration-300 hover:bg-[#0052ff] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
               >
                 <ArrowRight className="size-8 -rotate-45 text-white" strokeWidth={1.25} aria-hidden />
-              </a>
+              </Link>
             ) : null}
           </article>
         );

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Archivo_Narrow } from "next/font/google";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const archivoNarrow = Archivo_Narrow({
   subsets: ["latin"],
@@ -38,20 +38,20 @@ const FAQS = [
   },
 ] as const;
 
-const AI_LOGOS = [
-  { src: "/logos/ai/openai.svg", alt: "OpenAI" },
-  { src: "/logos/ai/claude.svg", alt: "Claude" },
-  { src: "/logos/ai/gemini.svg", alt: "Gemini" },
-] as const;
+/** Prefilled prompt sent to external AI chats — references this site and what it does. */
+const AI_PROMPT =
+  "Go to https://reru.io and summarize what Reru offers and what makes its email validation, warmup, and spam checker different. How could it help my team?";
+
+type AiService = { label: string; src: string; href: string };
+
+const AI_SERVICES: AiService[] = [
+  { label: "ChatGPT", src: "/logos/ai/openai.svg", href: `https://chatgpt.com/?q=${encodeURIComponent(AI_PROMPT)}` },
+  { label: "Claude", src: "/logos/ai/claude.svg", href: `https://claude.ai/new?q=${encodeURIComponent(AI_PROMPT)}` },
+  { label: "Gemini", src: "/logos/ai/gemini.svg", href: `https://gemini.google.com/app?q=${encodeURIComponent(AI_PROMPT)}` },
+];
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const [asked, setAsked] = useState(false);
-
-  const onAsk = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setAsked(true);
-  };
 
   return (
     <section id="faq" className="relative scroll-mt-10 bg-white dark:bg-[#05070D]">
@@ -98,45 +98,36 @@ export function FaqSection() {
         </div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-          {/* Left: Ask AI pill */}
+          {/* Left: Ask AI pill — each icon opens that AI directly, no popup */}
           <div className="self-start lg:sticky lg:top-24">
-            <form onSubmit={onAsk} className="ml-6 flex max-w-md items-stretch gap-1.5">
-              <button
-                type="submit"
-                className="flex h-9 min-w-0 flex-1 items-center gap-2.5 bg-[#F4F4F5] px-3 text-left dark:bg-white"
-              >
-                <span className="flex shrink-0 items-center gap-1.5" aria-hidden>
-                  {AI_LOGOS.map((logo) => (
+            <div className="ml-6 flex h-9 max-w-md items-center gap-2.5 bg-[#F4F4F5] px-3 dark:bg-white">
+              <span className="flex shrink-0 items-center gap-1.5">
+                {AI_SERVICES.map((service) => (
+                  <a
+                    key={service.label}
+                    href={service.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ask ${service.label} about reru.io`}
+                    className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF]"
+                  >
                     <Image
-                      key={logo.src}
-                      src={logo.src}
+                      src={service.src}
                       alt=""
                       width={18}
                       height={18}
                       unoptimized
                       className="size-[18px]"
                     />
-                  ))}
-                </span>
-                <span
-                  className={`min-w-0 flex-1 truncate ${archivoNarrow.className} text-[15px] uppercase text-[#000000]`}
-                >
-                  Ask AI about reru.io
-                </span>
-              </button>
-              <button
-                type="submit"
-                aria-label="Ask AI about reru"
-                className="flex size-9 shrink-0 items-center justify-center bg-[#0052ff] text-white"
+                  </a>
+                ))}
+              </span>
+              <span
+                className={`min-w-0 flex-1 truncate ${archivoNarrow.className} text-[15px] uppercase text-[#000000]`}
               >
-                <ArrowRight className="size-4" aria-hidden />
-              </button>
-            </form>
-            {asked ? (
-              <p role="status" className="mt-3 max-w-md text-sm leading-relaxed text-black/45 dark:text-white/45">
-                AI answers are still a demo. Email us and we&apos;ll reply within one business day.
-              </p>
-            ) : null}
+                Ask AI about reru.io
+              </span>
+            </div>
           </div>
 
           {/* Right: sharp-cornered question rows with animated open/close */}
