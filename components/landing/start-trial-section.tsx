@@ -49,7 +49,7 @@ export function StartTrialSection() {
             size="sm"
             nativeButton={false}
             render={<a href="https://auth.reru.io/signup" />}
-            className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-black/[0.04] px-4 text-base font-normal uppercase tracking-[0.04em] text-black/60 shadow-none transition-colors hover:bg-black/[0.08] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] dark:bg-white/[0.06] dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white sm:h-10 sm:px-5 sm:text-lg"
+            className="group relative h-9 min-w-0 shrink-0 justify-center gap-2 bg-white px-4 text-base font-normal uppercase tracking-[0.04em] text-black shadow-none transition-colors hover:bg-[#0052FF] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052FF] dark:bg-black dark:text-white dark:hover:bg-[#0052FF] sm:h-10 sm:px-5 sm:text-lg"
           >
             Start Free Trial
           </Button>

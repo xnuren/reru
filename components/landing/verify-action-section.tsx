@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Archivo_Narrow } from "next/font/google";
 import { ArrowUpRight, Loader2 } from "lucide-react";
+import { validateEmailAction, type ValidateResponse } from "@/app/actions/validate-email";
 import { SectionVerticals } from "@/components/landing/section-verticals";
 
 const archivoNarrow = Archivo_Narrow({
@@ -12,16 +13,6 @@ const archivoNarrow = Archivo_Narrow({
 });
 
 type Result = { ok: boolean; message: string };
-
-type ValidateResponse = {
-  email?: string;
-  valid?: boolean;
-  bounce?: string;
-  disposable?: string;
-  mx_records?: Array<{ preference: number; host: string }>;
-  mx_check?: { status?: string; code?: number; host?: string; detail?: string };
-  smtp_check?: { status?: string; code?: number };
-};
 
 function ResultRow({ label, value, delay }: { label: string; value: string; delay?: number }) {
   return (
@@ -143,24 +134,11 @@ export function VerifyActionSection() {
     setLoading(true);
     const started = Date.now();
     try {
-      const res = await fetch("/api/validate/email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value }),
-        signal: AbortSignal.timeout(120000),
-      });
-      const payload = (await res.json().catch(() => null)) as
-        | (ValidateResponse & { message?: string })
-        | null;
-      if (res.status === 429 || res.status === 403 || res.status === 504) {
-        setApiError(
-          payload?.message ??
-            "Too many checks from your IP. Please try again later, or contact info@reru.io with your IP address for help.",
-        );
-      } else if (!res.ok) {
-        throw new Error(`Validator responded ${res.status}`);
+      const actionResult = await validateEmailAction(value);
+      if (actionResult.ok) {
+        setApiData(actionResult.data);
       } else {
-        setApiData(payload as ValidateResponse);
+        setApiError(actionResult.message);
       }
     } catch {
       setApiError("Couldn't reach the validator. Make sure the API is running, then try again.");
@@ -282,6 +260,8 @@ export function VerifyActionSection() {
           >
             Your check data is encrypted and deleted within 10 days unless you ask us to keep it.
             Our service providers may process submitted addresses under their own retention policies.
+            A security cookie and short-lived abuse logs help prevent trial abuse — no email is
+            stored with them.
           </p>
             </div>
 
