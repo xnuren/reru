@@ -38,13 +38,13 @@ const DATA: LegalPageData = {
     {
       heading: "Cookies",
       paragraphs: [
-        "We use essential cookies to keep you signed in and the site working, and a small set of analytics cookies to understand which features are used. You can block or clear cookies in your browser settings; essential features may stop working if you do.",
+        "We use essential cookies to keep you signed in and the site working, and a small set of analytics cookies to understand which features are used. For the free email-check trial, we also set a first-party security cookie (reru_session) to prevent abuse of the trial; it lasts 30 days and is used only for fraud and abuse prevention. You can block or clear cookies in your browser settings; essential features may stop working if you do.",
       ],
     },
     {
       heading: "Retention",
       paragraphs: [
-        "Email inputs, test messages, and result data are automatically deleted within 10 days after a check unless you ask us to keep them longer. When you delete your account, we delete associated account data from systems we control and request deletion from relevant providers where available. Providers may retain records where required for legal, security, or dispute reasons.",
+        "Email inputs, test messages, and result data are automatically deleted within 10 days after a check unless you ask us to keep them longer. Abuse-prevention logs tied to the trial (IP address, a short hash of your browser user-agent, and language — never the email address itself) are kept for 90 days. When you delete your account, we delete associated account data from systems we control and request deletion from relevant providers where available. Providers may retain records where required for legal, security, or dispute reasons.",
       ],
     },
     {

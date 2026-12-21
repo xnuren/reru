@@ -1,11 +1,10 @@
 "use server";
 
-import fs from "node:fs";
-import https from "node:https";
 import { randomBytes, createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { headers } from "next/headers";
 import { Pool } from "pg";
+import { callValidator } from "@/lib/validator";
 
 /**
  * Free-trial email validation, as a Next.js server action. The browser
@@ -24,6 +23,15 @@ const CHECK_LIMIT = 20;
 const MAX_STRIKES = 5;
 const WINDOW_SECONDS = 24 * 60 * 60;
 const CONTACT_EMAIL = "info@reru.io";
+
+/**
+ * Development (`next dev`) never enforces bans: local testing shares one
+ * IP bucket, so strike-based permanent bans would lock out the developer.
+ * The 20-check rate limit (429s) still applies in dev; only the permanent
+ * ban — and presenting a validator 403 as "banned" — is disabled. Note the
+ * validator service keeps its own ban list: restart it to clear a dev ban.
+ */
+const isDevelopment = process.env.NODE_ENV === "development";
 
 export type ValidateResponse = {
   email?: string;
@@ -122,6 +130,7 @@ async function isBanned(ip: string): Promise<boolean> {
   try {
     const cached = await redisPipeline([["GET", `ban:${ip}`]]);
     if (cached?.[0]?.result === "1" || cached?.[0]?.result === 1) return true;
+    if (cached?.[0]?.result === "0" || cached?.[0]?.result === 0) return false;
   } catch (error) {
     console.error("Redis ban check failed", error);
   }
@@ -137,6 +146,12 @@ async function isBanned(ip: string): Promise<boolean> {
         // Redis mirror is best-effort; Postgres stays authoritative.
       }
       return true;
+    }
+    // Negative-cache the allowed verdict briefly so repeat checks skip Postgres.
+    try {
+      await redisPipeline([["SET", `ban:${ip}`, "0", "EX", 60]]);
+    } catch {
+      // Best-effort only.
     }
   } catch (error) {
     console.error("Postgres ban check failed", error);
@@ -192,71 +207,6 @@ function formatDuration(totalSeconds: number): string {
 }
 
 
-type ValidatorResult = { status: number; text: string; retryAfter: string | null };
-
-async function callValidator(email: string, ip: string): Promise<ValidatorResult> {
-  const base = (process.env.VALIDATOR_API_URL ?? "http://localhost:5834").replace(/\/$/, "");
-  const url = `${base}/validate/email`;
-  const payload = JSON.stringify({ email });
-  const certPath = process.env.MTLS_CLIENT_CERT_PATH;
-  const keyPath = process.env.MTLS_CLIENT_KEY_PATH;
-  const caPath = process.env.MTLS_CA_PATH;
-  const apiKey = process.env.VALIDATOR_API_KEY;
-
-  if (url.startsWith("https://") && certPath && keyPath) {
-    return await new Promise<ValidatorResult>((resolve, reject) => {
-      const req = https.request(
-        url,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Content-Length": Buffer.byteLength(payload),
-            "X-Forwarded-For": ip,
-            "X-Real-IP": ip,
-            ...(apiKey ? { "X-API-Key": apiKey } : {}),
-          },
-          cert: fs.readFileSync(certPath),
-          key: fs.readFileSync(keyPath),
-          ca: caPath ? fs.readFileSync(caPath) : undefined,
-          rejectUnauthorized: true,
-          timeout: 90000,
-        },
-        (res) => {
-          const chunks: Buffer[] = [];
-          res.on("data", (chunk) => chunks.push(chunk as Buffer));
-          res.on("end", () =>
-            resolve({
-            status: res.statusCode ?? 502,
-            text: Buffer.concat(chunks).toString("utf8"),
-            retryAfter: (Array.isArray(res.headers["retry-after"])
-              ? res.headers["retry-after"][0]
-              : res.headers["retry-after"]) ?? null,
-          }),
-          );
-        },
-      );
-      req.on("timeout", () => req.destroy(new Error("Validator request timed out")));
-      req.on("error", reject);
-      req.end(payload);
-    });
-  }
-
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Forwarded-For": ip,
-      "X-Real-IP": ip,
-      ...(apiKey ? { "X-API-Key": apiKey } : {}),
-    },
-    body: payload,
-    signal: AbortSignal.timeout(90000),
-    cache: "no-store",
-  });
-  return { status: res.status, text: await res.text(), retryAfter: res.headers.get("retry-after") };
-}
-
 /**
  * Client IP from proxy headers. Only trust these when the app runs behind a
  * proxy/edge that sets them — otherwise clients can spoof the values.
@@ -297,7 +247,7 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
   );
   const bannedMessage = `Your IP address (${ip}) has been permanently blocked after repeated rate-limit violations. Contact ${CONTACT_EMAIL} with your IP address (${ip}) to remove restrictions.`;
 
-  if (limiterOn || getPool()) {
+  if (!isDevelopment && (limiterOn || getPool())) {
     if (await isBanned(ip)) {
       await logCheck(ip, false);
       return { ok: false, kind: "banned", message: bannedMessage };
@@ -334,7 +284,7 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
       // Only the IP path can become a permanent ban. Session strikes just
       // keep returning 429: the cookie is rotatable from a raw client, so
       // it is a correlation signal, never grounds for a permanent ban.
-      if (overIp && strikes !== null && strikes > MAX_STRIKES) {
+      if (!isDevelopment && overIp && strikes !== null && strikes > MAX_STRIKES) {
         await registerBan(ip, strikes);
         await logCheck(ip, false);
         return { ok: false, kind: "banned", message: bannedMessage };
@@ -345,30 +295,43 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
         ok: false,
         kind: "rate_limited",
         message: overIp
-          ? `Limit reached: ${CHECK_LIMIT} checks per IP per 24 hours. Please try again in ${formatDuration(retryAfter)}. Repeated violations can lead to a permanent IP ban — contact ${CONTACT_EMAIL} with your IP address (${ip}) for help.`
-          : `Limit reached: ${CHECK_LIMIT} checks per session per 24 hours. Please try again in ${formatDuration(retryAfter)}. Repeated violations can lead to a permanent ban — contact ${CONTACT_EMAIL} for help.`,
+          ? `Limit reached: ${CHECK_LIMIT} checks per IP per 24 hours. Please try again in ${formatDuration(retryAfter)}.${isDevelopment ? "" : ` Repeated violations can lead to a permanent IP ban — contact ${CONTACT_EMAIL} with your IP address (${ip}) for help.`}`
+          : `Limit reached: ${CHECK_LIMIT} checks per session per 24 hours. Please try again in ${formatDuration(retryAfter)}.${isDevelopment ? "" : ` Repeated violations can lead to a permanent ban — contact ${CONTACT_EMAIL} for help.`}`,
       };
     }
 
     // Abuse log: short UA hash + language only, never the email (90-day TTL).
-    try {
-      const uaHash = createHash("sha256")
-        .update(headersList.get("user-agent") ?? "")
-        .digest("hex")
-        .slice(0, 16);
-      const lang = (headersList.get("accept-language") ?? "").split(",")[0]?.trim().slice(0, 32) ?? "";
-      const day = new Date().toISOString().slice(0, 10);
-      const record = JSON.stringify({ uaHash, lang, ts: new Date().toISOString() });
-      await redisPipeline([
-        ["RPUSH", `abuse:${ip}:${day}`, record],
-        ["EXPIRE", `abuse:${ip}:${day}`, 90 * 24 * 60 * 60, "NX"],
-      ]);
-    } catch (error) {
-      console.error("Abuse log failed", error);
-    }
+    // Fire-and-forget: it runs alongside the Go probe instead of adding its
+    // round-trip to the critical path.
+    const uaHash = createHash("sha256")
+      .update(headersList.get("user-agent") ?? "")
+      .digest("hex")
+      .slice(0, 16);
+    const lang = (headersList.get("accept-language") ?? "").split(",")[0]?.trim().slice(0, 32) ?? "";
+    const day = new Date().toISOString().slice(0, 10);
+    const record = JSON.stringify({ uaHash, lang, ts: new Date().toISOString() });
+    void redisPipeline([
+      ["RPUSH", `abuse:${ip}:${day}`, record],
+      ["EXPIRE", `abuse:${ip}:${day}`, 90 * 24 * 60 * 60, "NX"],
+    ]).catch((error) => console.error("Abuse log failed", error));
   }
 
-  await logCheck(ip, true);
+  void logCheck(ip, true);
+
+  // Result cache: repeats of the same address skip the Go probes entirely
+  // (still counted above). Keyed by hash — the email itself is never stored.
+  const emailHash = createHash("sha256").update(email).digest("hex");
+  if (limiterOn) {
+    try {
+      const cached = await redisPipeline([["GET", `result:${emailHash}`]]);
+      const raw = cached?.[0]?.result;
+      if (typeof raw === "string" && raw) {
+        return { ok: true, data: JSON.parse(raw) as ValidateResponse };
+      }
+    } catch (error) {
+      console.error("Redis result cache read failed", error);
+    }
+  }
 
   try {
     const { status, text, retryAfter } = await callValidator(email, ip);
@@ -381,11 +344,30 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
     const parsedObj = parsed as { message?: string; error?: string } | null;
     const message = parsedObj?.message ?? parsedObj?.error;
     if (status === 401) {
-      console.error("Validator rejected the API key (401) — check VALIDATOR_API_KEY");
+      console.error("Validator rejected the API key (401) — check VALIDATOR_API_KEY_HASH");
       return { ok: false, kind: "unavailable", message: "Validator unavailable. Please try again later." };
     }
-    if (status === 200 && parsed) return { ok: true, data: parsed as ValidateResponse };
-    if (status === 403) return { ok: false, kind: "banned", message: message ?? bannedMessage };
+    if (status === 200 && parsed) {
+      if (limiterOn) {
+        try {
+          await redisPipeline([["SET", `result:${emailHash}`, JSON.stringify(parsed), "EX", 600]]);
+        } catch (error) {
+          console.error("Redis result cache write failed", error);
+        }
+      }
+      return { ok: true, data: parsed as ValidateResponse };
+    }
+    if (status === 403) {
+      // Dev never surfaces a ban (see isDevelopment above). The validator
+      // may still have this IP on its own ban list — restart it to clear.
+      if (isDevelopment) {
+        console.error(
+          "Validator returned 403 (its own ban list) in development — restart the validator to clear the local IP ban.",
+        );
+        return { ok: false, kind: "unavailable", message: "Validator unavailable. Please try again later." };
+      }
+      return { ok: false, kind: "banned", message: message ?? bannedMessage };
+    }
     if (status === 429) {
       return {
         ok: false,
