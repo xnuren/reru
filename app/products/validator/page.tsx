@@ -60,10 +60,6 @@ const VALIDATOR_FAQS = [
     a: "Yes. Connect through our API and validate at signup, import, or send time. API checks use your validation credits with no separate API fee, and API access needs a paid credit balance.",
   },
   {
-    q: "Is my email list safe?",
-    a: "Check data is encrypted and automatically deleted within 10 days unless you ask us to keep it. Our service providers may process submitted addresses under their own retention policies, and payment details are handled by payment providers, not stored by Reru.",
-  },
-  {
     q: "Will this stop every bounce?",
     a: "No. Validation lowers your risk by removing addresses that look invalid before you send, but bounces can still happen. It is worth re-checking before each big send, because results can change.",
   },

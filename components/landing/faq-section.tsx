@@ -25,10 +25,6 @@ const FAQS = [
     a: "There is no separate API fee. API checks use your validation credits, and API access requires a paid credit balance.",
   },
   {
-    q: "Is my email list safe?",
-    a: "Your check data is encrypted and automatically deleted within 10 days unless you ask us to keep it. Service providers process submitted addresses and may have their own retention policies. Payment details and billing addresses are handled by payment providers, not stored by Reru.",
-  },
-  {
     q: "How accurate is the spam test?",
     a: "The checker demo currently shows how to send a test message; it does not generate placement results yet. A future test result would only describe the provider accounts tested and could not guarantee placement for every recipient.",
   },

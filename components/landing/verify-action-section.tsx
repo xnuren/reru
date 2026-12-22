@@ -255,14 +255,6 @@ export function VerifyActionSection() {
             </p>
           ) : null}
 
-          <p
-            className={`${archivoNarrow.className} mt-4 text-[12px] leading-relaxed tracking-[0.08em] text-black/40 dark:text-white/40 uppercase`}
-          >
-            Your check data is encrypted and deleted within 10 days unless you ask us to keep it.
-            Our service providers may process submitted addresses under their own retention policies.
-            A security cookie and short-lived abuse logs help prevent trial abuse — no email is
-            stored with them.
-          </p>
             </div>
 
             <div className="w-full max-w-md lg:-mb-8 lg:w-[420px] lg:shrink-0">

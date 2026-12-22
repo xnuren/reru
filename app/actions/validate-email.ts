@@ -344,7 +344,7 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
     const parsedObj = parsed as { message?: string; error?: string } | null;
     const message = parsedObj?.message ?? parsedObj?.error;
     if (status === 401) {
-      console.error("Validator rejected the API key (401) — check VALIDATOR_API_KEY_HASH");
+      console.error("Validator rejected the API key (401) — check VALIDATOR_API_KEY / VALIDATOR_API_KEY_HASH");
       return { ok: false, kind: "unavailable", message: "Validator unavailable. Please try again later." };
     }
     if (status === 200 && parsed) {
