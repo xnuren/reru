@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { Archivo_Narrow } from "next/font/google";
 import Script from "next/script";
 import { CompactEncrypt, importX509 } from "jose";
-import { VALIDATOR_ENCRYPTION_CERT_PEM } from "@/lib/validator-encryption-cert";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import { validateEmailAction, type ValidateResponse } from "@/app/actions/validate-email";
 import { SectionVerticals } from "@/components/landing/section-verticals";
@@ -32,14 +31,26 @@ declare global {
 
 let browserEncryptionKeyPromise: ReturnType<typeof importX509> | null = null;
 
+/** Fetches the public encryption cert from the server (secure/ on disk) and imports it once. */
+function loadBrowserEncryptionKey(): ReturnType<typeof importX509> {
+  browserEncryptionKeyPromise ??= (async () => {
+    const res = await fetch("/api/validator-encryption-cert");
+    if (!res.ok) throw new Error(`Encryption cert fetch failed (${res.status})`);
+    return importX509(await res.text(), "RSA-OAEP-256");
+  })().catch((error: unknown) => {
+    browserEncryptionKeyPromise = null;
+    throw error;
+  });
+  return browserEncryptionKeyPromise;
+}
+
 /**
  * Adyen-style client encryption: JWE-compact token over
  * `{ email, generationtime }`, so the server action only ever forwards
  * the opaque token to the validator and never sees the plaintext email.
  */
 async function encryptEmailForValidator(email: string): Promise<string> {
-  browserEncryptionKeyPromise ??= importX509(VALIDATOR_ENCRYPTION_CERT_PEM, "RSA-OAEP-256");
-  const key = await browserEncryptionKeyPromise;
+  const key = await loadBrowserEncryptionKey();
   const payload = JSON.stringify({ email, generationtime: new Date().toISOString() });
   return await new CompactEncrypt(new TextEncoder().encode(payload))
     .setProtectedHeader({ alg: "RSA-OAEP-256", enc: "A256GCM", version: "1" })
