@@ -51,7 +51,7 @@ function loadBrowserEncryptionKey(): ReturnType<typeof importX509> {
  */
 async function encryptEmailForValidator(email: string): Promise<string> {
   const key = await loadBrowserEncryptionKey();
-  const payload = JSON.stringify({ email, generationtime: new Date().toISOString() });
+  const payload = JSON.stringify({ email, generationtime: new Date().toISOString(), jti: crypto.randomUUID() });
   return await new CompactEncrypt(new TextEncoder().encode(payload))
     .setProtectedHeader({ alg: "RSA-OAEP-256", enc: "A256GCM", version: "1" })
     .encrypt(key);
