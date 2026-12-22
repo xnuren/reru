@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Archivo_Narrow } from "next/font/google";
+import Script from "next/script";
+import { CompactEncrypt, importX509 } from "jose";
+import { VALIDATOR_ENCRYPTION_CERT_PEM } from "@/lib/validator-encryption-cert";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import { validateEmailAction, type ValidateResponse } from "@/app/actions/validate-email";
 import { SectionVerticals } from "@/components/landing/section-verticals";
@@ -13,6 +16,35 @@ const archivoNarrow = Archivo_Narrow({
 });
 
 type Result = { ok: boolean; message: string };
+
+type TurnstileApi = {
+  render: (container: HTMLElement, options: Record<string, unknown>) => string;
+  execute: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+  reset: (widgetId: string) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+let browserEncryptionKeyPromise: ReturnType<typeof importX509> | null = null;
+
+/**
+ * Adyen-style client encryption: JWE-compact token over
+ * `{ email, generationtime }`, so the server action only ever forwards
+ * the opaque token to the validator and never sees the plaintext email.
+ */
+async function encryptEmailForValidator(email: string): Promise<string> {
+  browserEncryptionKeyPromise ??= importX509(VALIDATOR_ENCRYPTION_CERT_PEM, "RSA-OAEP-256");
+  const key = await browserEncryptionKeyPromise;
+  const payload = JSON.stringify({ email, generationtime: new Date().toISOString() });
+  return await new CompactEncrypt(new TextEncoder().encode(payload))
+    .setProtectedHeader({ alg: "RSA-OAEP-256", enc: "A256GCM", version: "1" })
+    .encrypt(key);
+}
 
 function ResultRow({ label, value, delay }: { label: string; value: string; delay?: number }) {
   return (
@@ -122,6 +154,65 @@ export function VerifyActionSection() {
   const [btnWidth, setBtnWidth] = useState<number | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
+  // Cloudflare Turnstile (invisible): rendered once, executed per submit;
+  // the server action verifies the token. No site key = widget skipped.
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetRef = useRef<string | null>(null);
+  const turnstileTokenRef = useRef<{ resolve: (token: string | null) => void } | null>(null);
+
+  const renderTurnstile = useCallback(() => {
+    const widget = window.turnstile;
+    const container = turnstileContainerRef.current;
+    if (!widget || !container || turnstileWidgetRef.current) return;
+    turnstileWidgetRef.current = widget.render(container, {
+      sitekey: turnstileSiteKey,
+      size: "invisible",
+      execution: "execute",
+      callback: (token: string) => {
+        turnstileTokenRef.current?.resolve(token);
+        turnstileTokenRef.current = null;
+      },
+      "error-callback": () => {
+        turnstileTokenRef.current?.resolve(null);
+        turnstileTokenRef.current = null;
+      },
+      "expired-callback": () => {
+        turnstileTokenRef.current?.resolve(null);
+        turnstileTokenRef.current = null;
+      },
+    });
+  }, [turnstileSiteKey]);
+
+  useEffect(() => {
+    if (!turnstileSiteKey) return;
+    if (window.turnstile) renderTurnstile();
+    return () => {
+      if (window.turnstile && turnstileWidgetRef.current) {
+        window.turnstile.remove(turnstileWidgetRef.current);
+      }
+      turnstileWidgetRef.current = null;
+    };
+  }, [turnstileSiteKey, renderTurnstile]);
+
+  const getTurnstileToken = useCallback(async (): Promise<string | null> => {
+    if (!turnstileSiteKey) return null;
+    const widget = window.turnstile;
+    if (!widget || !turnstileWidgetRef.current) return null;
+    const widgetId = turnstileWidgetRef.current;
+    return await new Promise<string | null>((resolve) => {
+      turnstileTokenRef.current = { resolve };
+      widget.reset(widgetId);
+      widget.execute(widgetId);
+      setTimeout(() => {
+        if (turnstileTokenRef.current?.resolve === resolve) {
+          turnstileTokenRef.current = null;
+          resolve(null);
+        }
+      }, 15000);
+    });
+  }, [turnstileSiteKey]);
+
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (loading) return;
@@ -134,7 +225,24 @@ export function VerifyActionSection() {
     setLoading(true);
     const started = Date.now();
     try {
-      const actionResult = await validateEmailAction(value);
+      let turnstileToken: string | undefined;
+      if (turnstileSiteKey) {
+        const token = await getTurnstileToken();
+        if (!token) {
+          setApiError("Bot verification failed. Please try again.");
+          return;
+        }
+        turnstileToken = token;
+      }
+      let encryptedEmail: string;
+      try {
+        encryptedEmail = await encryptEmailForValidator(value);
+      } catch (error) {
+        console.error("Email encryption failed", error);
+        setApiError("Couldn't encrypt your email. Please try again.");
+        return;
+      }
+      const actionResult = await validateEmailAction(encryptedEmail, turnstileToken);
       if (actionResult.ok) {
         setApiData(actionResult.data);
       } else {
@@ -245,6 +353,17 @@ export function VerifyActionSection() {
               />
             </button>
           </form>
+
+          {turnstileSiteKey ? (
+            <>
+              <Script
+                src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+                strategy="afterInteractive"
+                onLoad={renderTurnstile}
+              />
+              <div ref={turnstileContainerRef} aria-hidden className="absolute h-px w-px overflow-hidden" />
+            </>
+          ) : null}
 
           {result ? (
             <p

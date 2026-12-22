@@ -1,6 +1,6 @@
 "use server";
 
-import { randomBytes, createHash } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { headers } from "next/headers";
 import { Pool } from "pg";
@@ -15,7 +15,7 @@ import { callValidator } from "@/lib/validator";
  * directly. Protection lives here, at the Next.js + Redis layer:
  * trusted client IP, first-party session cookie with a per-session
  * counter, per-IP counters/strikes/bans (Postgres + Redis), and a
- * short-hash abuse log (90-day TTL, no email stored). Sessions only
+ * abuse log (90-day TTL, no email stored). Sessions only
  * ever receive 429s — never a permanent ban from a browser signal
  * alone, since the cookie is rotatable from a raw client.
  */
@@ -235,10 +235,41 @@ async function getOrIssueSession(): Promise<{ id: string }> {
   return { id };
 }
 
-export async function validateEmailAction(emailInput: string): Promise<ValidateActionResult> {
+/** Cloudflare Turnstile verification. Skipped while TURNSTILE_SECRET_KEY is unset. */
+async function verifyTurnstile(token: string | undefined): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+  try {
+    const form = new FormData();
+    form.set("secret", secret);
+    form.set("response", token);
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: form,
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch (error) {
+    console.error("Turnstile siteverify failed", error);
+    return false;
+  }
+}
+
+export async function validateEmailAction(
+  emailInput: string,
+  turnstileToken?: string,
+): Promise<ValidateActionResult> {
   const session = await getOrIssueSession();
   const email = typeof emailInput === "string" ? emailInput.trim() : "";
   if (!email) return { ok: false, kind: "invalid", message: "Email is required." };
+
+  if (!(await verifyTurnstile(turnstileToken))) {
+    return { ok: false, kind: "unavailable", message: "Bot verification failed. Please try again." };
+  }
 
   const headersList = await headers();
   const ip = clientIp(headersList);
@@ -300,16 +331,13 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
       };
     }
 
-    // Abuse log: short UA hash + language only, never the email (90-day TTL).
+    // Abuse log: truncated user-agent + language only, never the email (90-day TTL).
     // Fire-and-forget: it runs alongside the Go probe instead of adding its
     // round-trip to the critical path.
-    const uaHash = createHash("sha256")
-      .update(headersList.get("user-agent") ?? "")
-      .digest("hex")
-      .slice(0, 16);
+    const ua = (headersList.get("user-agent") ?? "").slice(0, 64);
     const lang = (headersList.get("accept-language") ?? "").split(",")[0]?.trim().slice(0, 32) ?? "";
     const day = new Date().toISOString().slice(0, 10);
-    const record = JSON.stringify({ uaHash, lang, ts: new Date().toISOString() });
+    const record = JSON.stringify({ ua, lang, ts: new Date().toISOString() });
     void redisPipeline([
       ["RPUSH", `abuse:${ip}:${day}`, record],
       ["EXPIRE", `abuse:${ip}:${day}`, 90 * 24 * 60 * 60, "NX"],
@@ -317,21 +345,6 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
   }
 
   void logCheck(ip, true);
-
-  // Result cache: repeats of the same address skip the Go probes entirely
-  // (still counted above). Keyed by hash — the email itself is never stored.
-  const emailHash = createHash("sha256").update(email).digest("hex");
-  if (limiterOn) {
-    try {
-      const cached = await redisPipeline([["GET", `result:${emailHash}`]]);
-      const raw = cached?.[0]?.result;
-      if (typeof raw === "string" && raw) {
-        return { ok: true, data: JSON.parse(raw) as ValidateResponse };
-      }
-    } catch (error) {
-      console.error("Redis result cache read failed", error);
-    }
-  }
 
   try {
     const { status, text, retryAfter } = await callValidator(email, ip);
@@ -348,13 +361,6 @@ export async function validateEmailAction(emailInput: string): Promise<ValidateA
       return { ok: false, kind: "unavailable", message: "Validator unavailable. Please try again later." };
     }
     if (status === 200 && parsed) {
-      if (limiterOn) {
-        try {
-          await redisPipeline([["SET", `result:${emailHash}`, JSON.stringify(parsed), "EX", 600]]);
-        } catch (error) {
-          console.error("Redis result cache write failed", error);
-        }
-      }
       return { ok: true, data: parsed as ValidateResponse };
     }
     if (status === 403) {
