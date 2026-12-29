@@ -11,7 +11,7 @@ const DATA: LegalPageData = {
   eyebrow: "Legal",
   title: "Anti-Money Laundering Policy",
   intro:
-    "reru is a website and service operated by NUREN CLOUD PVT LTD (“NUREN,” “we,” or “us”). We are committed to keeping reru and its payments from being used for money laundering, fraud, terrorist financing, or other crime.",
+    "reru is a website and service operated by NUREN CLOUD PVT LTD (“NUREN,” “we,” or “us”), the parent company of reru. reru is a subsidiary of NUREN CLOUD PVT LTD. We are committed to keeping reru and its payments from being used for money laundering, fraud, terrorist financing, or other crime.",
   updated: "18 December 2026",
   sections: [
     {

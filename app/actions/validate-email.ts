@@ -263,85 +263,96 @@ export async function validateEmailAction(
   emailInput: string,
   turnstileToken?: string,
 ): Promise<ValidateActionResult> {
-  const session = await getOrIssueSession();
   const email = typeof emailInput === "string" ? emailInput.trim() : "";
   if (!email) return { ok: false, kind: "invalid", message: "Email is required." };
 
-  if (!(await verifyTurnstile(turnstileToken))) {
-    return { ok: false, kind: "unavailable", message: "Bot verification failed. Please try again." };
-  }
-
+  const sessionPromise = getOrIssueSession();
+  const turnstilePromise = verifyTurnstile(turnstileToken);
   const headersList = await headers();
+  const session = await sessionPromise;
   const ip = clientIp(headersList);
   const limiterOn = Boolean(
     process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
   );
   const bannedMessage = `Your IP address (${ip}) has been permanently blocked after repeated rate-limit violations. Contact ${CONTACT_EMAIL} with your IP address (${ip}) to remove restrictions.`;
 
-  if (!isDevelopment && (limiterOn || getPool())) {
-    if (await isBanned(ip)) {
-      await logCheck(ip, false);
-      return { ok: false, kind: "banned", message: bannedMessage };
-    }
-  }
-
-  if (limiterOn) {
-    let ipCount: number | null = null;
-    let sessionCount: number | null = null;
-    try {
-      const results = await redisPipeline([
-        ["INCR", `checks:${ip}`],
-        ["EXPIRE", `checks:${ip}`, WINDOW_SECONDS, "NX"],
-        ["INCR", `checks:session:${session.id}`],
-        ["EXPIRE", `checks:session:${session.id}`, WINDOW_SECONDS, "NX"],
-      ]);
-      ipCount = typeof results?.[0]?.result === "number" ? results[0].result : null;
-      sessionCount = typeof results?.[2]?.result === "number" ? results[2].result : null;
-    } catch (error) {
-      // Fail open: a Redis outage should not take the checker down.
-      console.error("Redis rate-limit increment failed", error);
-    }
-    const overIp = ipCount !== null && ipCount > CHECK_LIMIT;
-    const overSession = sessionCount !== null && sessionCount > CHECK_LIMIT;
-    if (overIp || overSession) {
-      const counterKey = overIp ? `checks:${ip}` : `checks:session:${session.id}`;
-      const strikeKey = overIp ? `strikes:${ip}` : `strikes:session:${session.id}`;
-      let strikes: number | null = null;
-      try {
-        strikes = await incrementWindow(strikeKey);
-      } catch (error) {
-        console.error("Redis strike increment failed", error);
-      }
-      // Only the IP path can become a permanent ban. Session strikes just
-      // keep returning 429: the cookie is rotatable from a raw client, so
-      // it is a correlation signal, never grounds for a permanent ban.
-      if (!isDevelopment && overIp && strikes !== null && strikes > MAX_STRIKES) {
-        await registerBan(ip, strikes);
+  // Bot check, ban check, and rate-limit counters run concurrently:
+  // latency is the slowest of the three instead of their sum. Tradeoff:
+  // failed bot checks still consume quota (counters already ran), and a
+  // ban verdict outranks a bot failure when both fire.
+  const gatePromise = (async (): Promise<ValidateActionResult | null> => {
+    if (!isDevelopment && (limiterOn || getPool())) {
+      if (await isBanned(ip)) {
         await logCheck(ip, false);
         return { ok: false, kind: "banned", message: bannedMessage };
       }
-      const retryAfter = await windowTtl(counterKey);
-      await logCheck(ip, false);
-      return {
-        ok: false,
-        kind: "rate_limited",
-        message: overIp
-          ? `Limit reached: ${CHECK_LIMIT} checks per IP per 24 hours. Please try again in ${formatDuration(retryAfter)}.${isDevelopment ? "" : ` Repeated violations can lead to a permanent IP ban — contact ${CONTACT_EMAIL} with your IP address (${ip}) for help.`}`
-          : `Limit reached: ${CHECK_LIMIT} checks per session per 24 hours. Please try again in ${formatDuration(retryAfter)}.${isDevelopment ? "" : ` Repeated violations can lead to a permanent ban — contact ${CONTACT_EMAIL} for help.`}`,
-      };
     }
 
-    // Abuse log: truncated user-agent + language only, never the email (90-day TTL).
-    // Fire-and-forget: it runs alongside the Go probe instead of adding its
-    // round-trip to the critical path.
-    const ua = (headersList.get("user-agent") ?? "").slice(0, 64);
-    const lang = (headersList.get("accept-language") ?? "").split(",")[0]?.trim().slice(0, 32) ?? "";
-    const day = new Date().toISOString().slice(0, 10);
-    const record = JSON.stringify({ ua, lang, ts: new Date().toISOString() });
-    void redisPipeline([
-      ["RPUSH", `abuse:${ip}:${day}`, record],
-      ["EXPIRE", `abuse:${ip}:${day}`, 90 * 24 * 60 * 60, "NX"],
-    ]).catch((error) => console.error("Abuse log failed", error));
+    if (limiterOn) {
+      let ipCount: number | null = null;
+      let sessionCount: number | null = null;
+      try {
+        const results = await redisPipeline([
+          ["INCR", `checks:${ip}`],
+          ["EXPIRE", `checks:${ip}`, WINDOW_SECONDS, "NX"],
+          ["INCR", `checks:session:${session.id}`],
+          ["EXPIRE", `checks:session:${session.id}`, WINDOW_SECONDS, "NX"],
+        ]);
+        ipCount = typeof results?.[0]?.result === "number" ? results[0].result : null;
+        sessionCount = typeof results?.[2]?.result === "number" ? results[2].result : null;
+      } catch (error) {
+        // Fail open: a Redis outage should not take the checker down.
+        console.error("Redis rate-limit increment failed", error);
+      }
+      const overIp = ipCount !== null && ipCount > CHECK_LIMIT;
+      const overSession = sessionCount !== null && sessionCount > CHECK_LIMIT;
+      if (overIp || overSession) {
+        const counterKey = overIp ? `checks:${ip}` : `checks:session:${session.id}`;
+        const strikeKey = overIp ? `strikes:${ip}` : `strikes:session:${session.id}`;
+        let strikes: number | null = null;
+        try {
+          strikes = await incrementWindow(strikeKey);
+        } catch (error) {
+          console.error("Redis strike increment failed", error);
+        }
+        // Only the IP path can become a permanent ban. Session strikes just
+        // keep returning 429: the cookie is rotatable from a raw client, so
+        // it is a correlation signal, never grounds for a permanent ban.
+        if (!isDevelopment && overIp && strikes !== null && strikes > MAX_STRIKES) {
+          await registerBan(ip, strikes);
+          await logCheck(ip, false);
+          return { ok: false, kind: "banned", message: bannedMessage };
+        }
+        const retryAfter = await windowTtl(counterKey);
+        await logCheck(ip, false);
+        return {
+          ok: false,
+          kind: "rate_limited",
+          message: overIp
+            ? `Limit reached: ${CHECK_LIMIT} checks per IP per 24 hours. Please try again in ${formatDuration(retryAfter)}.${isDevelopment ? "" : ` Repeated violations can lead to a permanent IP ban — contact ${CONTACT_EMAIL} with your IP address (${ip}) for help.`}`
+            : `Limit reached: ${CHECK_LIMIT} checks per session per 24 hours. Please try again in ${formatDuration(retryAfter)}.${isDevelopment ? "" : ` Repeated violations can lead to a permanent ban — contact ${CONTACT_EMAIL} for help.`}`,
+        };
+      }
+
+      // Abuse log: truncated user-agent + language only, never the email (90-day TTL).
+      // Fire-and-forget: it runs alongside the Go probe instead of adding its
+      // round-trip to the critical path.
+      const ua = (headersList.get("user-agent") ?? "").slice(0, 64);
+      const lang = (headersList.get("accept-language") ?? "").split(",")[0]?.trim().slice(0, 32) ?? "";
+      const day = new Date().toISOString().slice(0, 10);
+      const record = JSON.stringify({ ua, lang, ts: new Date().toISOString() });
+      void redisPipeline([
+        ["RPUSH", `abuse:${ip}:${day}`, record],
+        ["EXPIRE", `abuse:${ip}:${day}`, 90 * 24 * 60 * 60, "NX"],
+      ]).catch((error) => console.error("Abuse log failed", error));
+    }
+    return null;
+  })();
+
+  const [turnstileOk, gateResult] = await Promise.all([turnstilePromise, gatePromise]);
+  if (gateResult) return gateResult;
+  if (!turnstileOk) {
+    return { ok: false, kind: "unavailable", message: "Bot verification failed. Please try again." };
   }
 
   void logCheck(ip, true);

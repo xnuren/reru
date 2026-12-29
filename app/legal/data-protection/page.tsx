@@ -11,7 +11,7 @@ const DATA: LegalPageData = {
   eyebrow: "Legal",
   title: "Data Protection",
   intro:
-    "reru is a website and service operated by NUREN CLOUD PVT LTD (“NUREN,” “we,” or “us”). This notice explains how we handle information when you use reru.",
+    "reru is a website and service operated by NUREN CLOUD PVT LTD (“NUREN,” “we,” or “us”), the parent company of reru. reru is a subsidiary of NUREN CLOUD PVT LTD. This notice explains how we handle information when you use reru.",
   updated: "18 December 2026",
   sections: [
     {

@@ -11,7 +11,7 @@ const DATA: LegalPageData = {
   eyebrow: "Legal",
   title: "Terms & Conditions",
   intro:
-    "These terms govern your use of reru, a website and service operated by NUREN CLOUD PVT LTD (“NUREN,” “we,” or “us”), including our email validation, spam checking, warmup tools, API, and credits. By using reru, you agree to these terms.",
+    "These terms govern your use of reru, a website and service operated by NUREN CLOUD PVT LTD (“NUREN,” “we,” or “us”), the parent company of reru. reru is a subsidiary of NUREN CLOUD PVT LTD, including our email validation, spam checking, warmup tools, API, and credits. By using reru, you agree to these terms.",
   updated: "18 December 2026",
   sections: [
     {

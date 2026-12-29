@@ -137,6 +137,9 @@ export default function Footer01() {
             >
               reru
             </Link>
+            <p className={`${archivoNarrow.className} -mt-3 text-[11px] leading-relaxed tracking-[0.14em] text-black/50 uppercase dark:text-white/50`}>
+              A subsidiary of NUREN CLOUD PVT LTD
+            </p>
           </div>
 
           {/* Navigation */}
