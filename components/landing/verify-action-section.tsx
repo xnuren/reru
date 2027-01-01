@@ -151,7 +151,12 @@ function ResultCard({
   );
 }
 
-export function VerifyActionSection() {
+export function VerifyActionSection({
+  showVerticals = true,
+}: {
+  /** Set false when the host page already draws paired verticals (e.g. validator page). */
+  showVerticals?: boolean;
+} = {}) {
   const [result, setResult] = useState<Result | null>(null);
   const [email, setEmail] = useState("");
   const at = email.indexOf("@");
@@ -275,7 +280,7 @@ export function VerifyActionSection() {
     >
 
       <div className="relative mx-auto flex w-full max-w-[calc(100%-2.5rem)] flex-1 flex-col justify-end px-5 pt-12 pb-20 sm:max-w-[calc(100%-4rem)] sm:px-8 sm:pt-16 sm:pb-24 md:max-w-[calc(100%-5rem)] md:px-10 md:pt-20 md:pb-28">
-      <SectionVerticals fadeTop />
+      {showVerticals ? <SectionVerticals fadeTop /> : null}
         <div data-reveal className="flex w-full flex-col items-start py-8 text-left">
           {/* Horizontal dotted line above the block, full section width, intersecting the verticals */}
           <div

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { JetBrains_Mono, Manrope, Mona_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { LoadingScreen } from "@/components/landing/loading-screen";
+import { CookieConsent } from "@/components/landing/cookie-consent";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -75,6 +76,7 @@ export default function RootLayout({
         />
         <LoadingScreen />
         {children}
+        <CookieConsent />
       </body>
     </html>
   );

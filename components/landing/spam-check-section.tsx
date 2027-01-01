@@ -38,13 +38,10 @@ function randomHex(length: number) {
 
 const PROVIDERS = [
   { src: "/logos/mail/yahoo.svg", label: "Yahoo" },
-  { src: "/logos/mail/gmail.svg", label: "Gmail" },
-  { src: "/logos/mail/microsoftoutlook.svg", label: "Outlook" },
-  { src: "/logos/mail/protonmail.svg", label: "Proton" },
   { src: "/logos/mail/aol.svg", label: "AOL" },
+  { src: "/logos/mail/gmail.svg", label: "Gmail" },
+  { src: "/logos/mail/protonmail.svg", label: "Proton" },
   { src: "/logos/mail/zoho.svg", label: "Zoho Mail" },
-  { src: "/logos/mail/webde.svg", label: "Web.de" },
-  { src: "/logos/mail/gmx.svg", label: "GMX" },
 ] as const;
 
 export function SpamCheckSection() {
@@ -123,9 +120,9 @@ export function SpamCheckSection() {
           <h2 className="pt-4 font-[family-name:var(--font-manrope)] text-[26px] font-medium tracking-tight text-black dark:text-white sm:pt-0 sm:text-4xl">
             Test where your emails land
           </h2>
-          <div className="mt-4">
-            <p className={`${archivoNarrow.className} text-sm text-black/70 dark:text-white/70 uppercase`}>We test with these mail apps:</p>
-            <ul className="mt-2 flex flex-nowrap items-center gap-x-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className={`${archivoNarrow.className} text-sm text-black/70 dark:text-white/70 uppercase`}>Tested across:</p>
+            <ul className="flex flex-nowrap items-center gap-x-3">
               {PROVIDERS.map((provider) => (
                 <li key={provider.src} className="flex items-center">
                   <Image

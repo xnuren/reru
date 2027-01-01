@@ -14,6 +14,7 @@ import { SiteHeader } from "@/components/landing/site-header";
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
 import { SectionVerticals } from "@/components/landing/section-verticals";
 import { ValidatorChecks } from "@/components/landing/validator-checks";
+import { VerifyActionSection } from "@/components/landing/verify-action-section";
 import {
   ValidatorBento,
   type ValidatorBentoData,
@@ -272,6 +273,11 @@ export default function ValidatorPage() {
                     style={DOTTED_RULE_STYLE}
                   />
                 </section>
+
+              {/* Email checker demo (same block as the home page), above Why-validator */}
+              <div className="-mx-5 sm:-mx-8 md:-mx-10">
+                <VerifyActionSection />
+              </div>
 
               {/* Featured benefits bento: cheapest / most accurate / pay as you go */}
               <ValidatorBento data={VALIDATOR_BENTO} />

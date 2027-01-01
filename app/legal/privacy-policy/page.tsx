@@ -38,7 +38,7 @@ const DATA: LegalPageData = {
     {
       heading: "Cookies",
       paragraphs: [
-        "We use essential cookies to keep you signed in and the site working, and a small set of analytics cookies to understand which features are used. For the free email-check trial, we also set a first-party security cookie (reru_session) to prevent abuse of the trial; it lasts 30 days and is used only for fraud and abuse prevention. You can block or clear cookies in your browser settings; essential features may stop working if you do.",
+        "We use essential cookies to keep you signed in and the site working, and — only if you accept them in the cookie banner — a small set of analytics cookies to understand which features are used. For the free email-check trial, we also set a first-party security cookie (reru_session) to prevent abuse of the trial; it lasts 30 days and is used only for fraud and abuse prevention. When you first visit, the cookie banner asks for your choice; your decision is stored for 12 months so we do not ask again on every visit, and you can change it anytime via “Cookie Settings” in the footer. You can also block or clear cookies in your browser settings; essential features may stop working if you do.",
       ],
     },
     {

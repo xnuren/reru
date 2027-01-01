@@ -10,7 +10,18 @@ import { ValidateOfferHeading } from "@/components/landing/validate-offer-headin
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
 import Footer01 from "@/components/ui/footer-01";
 
-export default function Home() {
+// TEMPORARY SWITCH (reversible): "/" currently serves the validator page
+// (app/products/validator/page.tsx). The original home page is kept below
+// as the unexported HomeDisabled component. To bring the home page back:
+// delete the ValidatorPage import + the two re-exports at the bottom of
+// this file, and change `function HomeDisabled` back to
+// `export default function Home`.
+import ValidatorPage from "./products/validator/page";
+
+export { metadata } from "./products/validator/page";
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for re-enable
+function HomeDisabled() {
   return (
     <div className="relative z-10 flex min-h-screen flex-col">
       <SiteHeader />
@@ -41,3 +52,6 @@ export default function Home() {
     </div>
   );
 }
+
+// TEMPORARY: root "/" serves the validator page (see note at top).
+export default ValidatorPage;

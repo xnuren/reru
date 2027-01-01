@@ -168,8 +168,8 @@ function ArtPlacement() {
   );
 }
 
-/** Pre-warmed: layers of history under a ready-to-send inbox */
-function ArtPreWarmed() {
+/** DMARC monitoring: layers of reports under a protected domain */
+function ArtDmarcMonitoring() {
   return (
     <Art viewBox="-110 -112 220 180">
       <Box x={0} y={0} z={0} w={100} h={10} />
@@ -178,9 +178,9 @@ function ArtPreWarmed() {
       </g>
       <g className={`${LIFT} group-data-[active=true]:[transform:translateY(-14px)]`}>
         <Box x={0} y={0} z={48} w={100} h={10} />
-        {/* Envelope lying on the top layer */}
-        <OnTop x={0} y={0} z={58} points={[[-30, -20], [30, -20], [30, 20], [-30, 20], [-30, -20]]} />
-        <OnTop x={0} y={0} z={58} points={[[-30, -20], [0, 4], [30, -20]]} />
+        {/* Shield with a check lying on the top layer */}
+        <OnTop x={0} y={0} z={58} points={[[-18, -20], [18, -20], [18, 4], [0, 22], [-18, 4], [-18, -20]]} />
+        <OnTop x={0} y={0} z={58} points={[[-7, 6], [5, 9], [-2, -15]]} />
       </g>
     </Art>
   );
@@ -217,12 +217,12 @@ const SOLUTIONS: SolutionCard[] = [
     artClassName: "top-[16%] left-[8%] h-[118%] w-[124%]",
   },
   {
-    title: "Pre-warmed Inboxes",
+    title: "DMARC Monitoring",
     description:
-      "Inboxes that already have a sending history, so your team can start sending sooner.",
-    hoverLabel: "See warmed inboxes",
+      "Track DMARC reports to spot spoofing, failed alignment, and unauthorized senders using your domain.",
+    hoverLabel: "Monitor your domain",
     href: "#placement",
-    art: <ArtPreWarmed />,
+    art: <ArtDmarcMonitoring />,
     artClassName: "top-[40%] left-[28%] h-[120%] w-[120%]",
   },
 ];
@@ -234,7 +234,7 @@ export function SolutionsBento() {
     <div className="mx-6 mt-10 grid gap-0.5 md:mt-12 md:grid-cols-4 md:gap-[3px]">
       {SOLUTIONS.map((item) => {
         const active = activeTitle === item.title;
-        const isSoon = item.title === "Pre-warmed Inboxes";
+        const isSoon = item.title === "DMARC Monitoring";
 
         return (
           <article

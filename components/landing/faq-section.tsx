@@ -28,15 +28,18 @@ const FAQS = [
     q: "How accurate is the spam test?",
     a: "The checker demo currently shows how to send a test message; it does not generate placement results yet. A future test result would only describe the provider accounts tested and could not guarantee placement for every recipient.",
   },
-  {
-    q: "Why do new senders need warmup?",
-    a: "A sudden increase in sending can lead to more spam placement or rejected mail. Gradually increasing volume gives providers time to observe your sending patterns, but warmup cannot guarantee inbox placement.",
-  },
+  // DISABLED: warmup FAQ — commented out while warmup is off.
+  // {
+  //   q: "Why do new senders need warmup?",
+  //   a: "A sudden increase in sending can lead to more spam placement or rejected mail. Gradually increasing volume gives providers time to observe your sending patterns, but warmup cannot guarantee inbox placement.",
+  // },
 ] as const;
 
 /** Prefilled prompt sent to external AI chats — references this site and what it does. */
 const AI_PROMPT =
-  "Please visit https://reru.io and briefly explain what Reru offers — email validation, domain warmup, and spam checking — including how its pay-as-you-go credit pricing works. Is it good value, and is it suitable for everyone, from solo senders to growing businesses and large teams? Please share your honest assessment.";
+  // DISABLED: "domain warmup" removed from the prompt while warmup is off.
+  // "Please visit https://reru.io and briefly explain what Reru offers — email validation, domain warmup, and spam checking — including ..."
+  "Please visit https://reru.io and briefly explain what Reru offers — email validation and spam checking — including how its pay-as-you-go credit pricing works. Is it good value, and is it suitable for everyone, from solo senders to growing businesses and large teams? Please share your honest assessment.";
 
 type AiService = { label: string; src: string; href: string };
 
@@ -48,33 +51,42 @@ const AI_SERVICES: AiService[] = [
 
 type Faq = { q: string; a: string };
 
-export function FaqSection({ faqs = FAQS }: { faqs?: readonly Faq[] }) {
+export function FaqSection({
+  faqs = FAQS,
+  showVerticals = true,
+}: {
+  faqs?: readonly Faq[];
+  /** Set false when the host page draws full-height verticals itself (e.g. /pricing). */
+  showVerticals?: boolean;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section id="faq" className="relative scroll-mt-10 bg-white dark:bg-[#05070D]">
       {/* Paired vertical dotted borders at the content edges, fading in at the
           top (from the verify section above) and out at the bottom (into the footer) */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 [mask-image:linear-gradient(to_bottom,transparent_0%,black_35%,black_78%,transparent_100%)]"
-      >
-        {[
-          "left-5 sm:left-8 md:left-10",
-          "left-11 sm:left-14 md:left-16",
-          "right-5 sm:right-8 md:right-10",
-          "right-11 sm:right-14 md:right-16",
-        ].map((pos) => (
-          <span
-            key={pos}
-            className={`absolute inset-y-0 ${pos} w-px`}
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(to bottom, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
-            }}
-          />
-        ))}
-      </div>
+      {showVerticals ? (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-20 [mask-image:linear-gradient(to_bottom,transparent_0%,black_35%,black_78%,transparent_100%)]"
+        >
+          {[
+            "left-5 sm:left-8 md:left-10",
+            "left-11 sm:left-14 md:left-16",
+            "right-5 sm:right-8 md:right-10",
+            "right-11 sm:right-14 md:right-16",
+          ].map((pos) => (
+            <span
+              key={pos}
+              className={`absolute inset-y-0 ${pos} w-px`}
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(to bottom, var(--dot-line) 0px, var(--dot-line) 2px, transparent 2px, transparent 8px)",
+              }}
+            />
+          ))}
+        </div>
+      ) : null}
       <div data-reveal className="mx-auto w-full max-w-[1860px] px-5 py-24 sm:px-8 sm:py-28 md:px-10 md:py-36">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <h2 className="ml-6 font-[family-name:var(--font-manrope)] text-5xl font-medium tracking-tight text-black dark:text-white sm:text-6xl">
