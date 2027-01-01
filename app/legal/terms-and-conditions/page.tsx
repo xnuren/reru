@@ -39,7 +39,7 @@ const DATA: LegalPageData = {
     {
       heading: "Credits, fees, and billing",
       paragraphs: [
-        "Some features are free and others are prepaid with credits. Pricing is shown before you buy, and credit use is charged as described on the pricing page. Fees are non-refundable except where the law requires otherwise. We may change pricing for future purchases with notice on the pricing page.",
+        "Some features are free and others are prepaid with credits. Pricing is shown before you buy, and credit use is charged as described on the pricing page. Refunds are governed by our Refund Policy: unused credits may be refundable, and used credits are not refundable, except where the law requires otherwise. We may change pricing for future purchases with notice on the pricing page.",
       ],
     },
     {

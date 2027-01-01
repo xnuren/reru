@@ -237,6 +237,9 @@ export default function Footer01() {
             <a href="/legal/terms-and-conditions" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
               Terms of Use
             </a>
+            <a href="/legal/refund-policy" className="underline underline-offset-4 transition-colors hover:text-black dark:hover:text-white">
+              Refund Policy
+            </a>
           </div>
         </div>
 
